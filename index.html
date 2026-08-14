@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omar Tarek — Front-End &amp; .NET Developer</title>
+<meta name="description" content="Omar Tarek — Front-End Developer &amp; Junior Full-Stack .NET Developer. React, Angular, ASP.NET Core, TypeScript.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+<div class="noise-overlay" aria-hidden="true"></div>
+<canvas id="fx-canvas"></canvas>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#" class="nav__mark">OT<span class="nav__dot">.</span></a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav__actions">
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light mode" aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#work">Work</a>
+  <a href="#about">About</a>
+  <a href="#process">Process</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <p class="hero__bgtext" aria-hidden="true">DEVELOPER</p>
+
+    <div class="hero__inner">
+      <div class="hero__left">
+        <p class="hero__hello">Hello, I'm</p>
+        <h1 class="hero__name">OMAR<br>TAREK</h1>
+        <p class="hero__role">FRONT-END DEVELOPER &amp;<br>JUNIOR FULL-STACK .NET DEV</p>
+        <p class="hero__desc">
+          I build structured, high-performance interfaces in React and Angular, backed by
+          RESTful APIs in ASP.NET&nbsp;Core — with a mathematics background that keeps every
+          screen provably simple.
+        </p>
+        <a class="hero__avail" href="#contact">
+          <span class="hero__avail-dot"></span> Available for junior roles &amp; freelance
+        </a>
+
+        <a class="btn btn--cv" href="assets/Omar Tarek Seppaq Hassen.pdf" target="_blank" rel="noopener" download>
+          <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v8m0 0L5 7m3 3l3-3M3 12.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download CV
+        </a>
+      </div>
+
+      <div class="hero__photo">
+        <div class="hero__photo-glow" aria-hidden="true"></div>
+        <div class="hero__photo-canvas" id="hero-3d"></div>
+              <img src="assets/vb.png" alt="Portrait of Omar Tarek" width="1200" height="1600">
+        <!-- <img src="assets/omar-photo-cutout.png" alt="Portrait of Omar Tarek" width="900" height="2246"> -->
+      </div>
+
+      <div class="hero__stats">
+        <div class="stat">
+          <span class="stat__num">Mid.</span>
+          <span class="stat__label">YEAR — B.ED.<br>MATHEMATICS</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">10+</span>
+          <span class="stat__label">PROJECTS<br>BUILT</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">5</span>
+          <span class="stat__label">CERTIFICATIONS<br>AUC · ROUTE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SELECTED WORK ============ -->
+  <section class="section" id="work">
+    <div class="section__head">
+      <h2 class="section__title">Selected Work</h2>
+      <a class="section__all" href="https://github.com/omartarek70" target="_blank" rel="noopener">
+        View all on GitHub <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="work-grid" id="work-grid"><!-- injected --></div>
+  </section>
+
+  <!-- ============ EDUCATION / PROCESS / QUOTE ============ -->
+  <section class="section triptych" id="about">
+    <div class="triptych__col" id="edu-col">
+      <h3 class="triptych__title">Education &amp; Skills</h3>
+      <div class="edu-block">
+        <p class="edu-block__label">EDUCATION</p>
+        <div class="edu-item">
+          <div class="edu-item__row"><span>B.Ed. in Mathematics</span><span class="edu-item__period">Senior Year</span></div>
+          <p class="edu-item__org">Beni Suef University</p>
+        </div>
+        <div class="edu-item">
+          <div class="edu-item__row"><span>FRONT-END &amp; Angular Training</span><span class="edu-item__period">AUC</span></div>
+        </div>
+          <div class="edu-item">
+          <div class="edu-item__row"><span>Full Stack .NET Diploma</span><span class="edu-item__period">Route Academy</span></div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-item__row"><span>CCNA &amp; Network Security</span><span class="edu-item__period">AUC</span></div>
+        </div>
+      </div>
+      <div class="edu-block">
+        <p class="edu-block__label">SKILLS</p>
+        <div class="chip-row" id="chip-row"><!-- injected --></div>
+      </div>
+    </div>
+
+    <div class="triptych__col" id="process" >
+      <h3 class="triptych__title">Work Process</h3>
+      <ol class="process-list" id="process-list"><!-- injected --></ol>
+    </div>
+
+    <div class="triptych__col triptych__col--quote">
+      <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+      <p class="quote-text">Good code is a proof — every step should follow logically from the one before it.</p>
+      <p class="quote-sign">Omar</p>
+      <div class="quote-cta">
+        <p>LET'S BUILD<br>SOMETHING PRECISE.</p>
+        <a href="#contact" class="btn btn--light">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ BIG FOOTER ============ -->
+<footer class="footer" id="contact">
+  <p class="footer__bgtext" aria-hidden="true">CONTACT</p>
+
+  <div class="footer__top">
+    <p class="footer__eyebrow">Let's work together</p>
+    <h2 class="footer__title">START A<br>CONVERSATION</h2>
+    <p class="footer__lede">Open to junior front-end and full-stack&nbsp;.NET roles, and freelance front-end work — from Beni Suef, Egypt, or remote.</p>
+  </div>
+
+  <div class="footer__form-wrap">
+    <div class="footer__form-head">
+      <p class="footer__col-title">Send a message</p>
+      <p class="footer__form-sub">Fill this in and hit send — it opens straight in your email app, addressed to me.</p>
+    </div>
+    <form class="footer__form" id="contact-form" novalidate>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="cf-name">Name</label>
+          <input type="text" id="cf-name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="form-field">
+          <label for="cf-email">Your email</label>
+          <input type="email" id="cf-email" name="email" placeholder="you@example.com" required>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" rows="4" placeholder="What are you looking to build?" required></textarea>
+      </div>
+      <div class="footer__form-foot">
+        <button type="submit" class="btn btn--send">
+          Send email
+          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="footer__form-note" id="cf-note" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+
+  <div class="footer__grid">
+    <div class="footer__col">
+      <p class="footer__col-title">Direct</p>
+      <a href="mailto:omartarek2166@gmail.com">omartarek2166@gmail.com</a>
+      <a href="https://wa.me/201012608454" target="_blank" rel="noopener">+20 101 260 8454 — WhatsApp</a>
+      <a href="assets/Omar Tarek Seppaq Hassen.pdf" target="_blank" rel="noopener" download>Download CV</a>
+      <p class="footer__loc">Beni Suef, Egypt</p>
+    </div>
+    <div class="footer__col">
+      <p class="footer__col-title">Elsewhere</p>
+      <a href="https://github.com/omartarek70" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/omar-tarek-b2413a223" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/omartarekqq" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/share/1DYjX2455V/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <div class="footer__col">
+      <p class="footer__col-title">Site</p>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#">Back to top</a>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© <span id="year"></span> Omar Tarek Seppaq Hassen</span>
+    <span class="footer__coords">29.0661° N, 31.0994° E</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
