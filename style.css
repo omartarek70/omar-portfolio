@@ -326,7 +326,7 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
 @media (max-width: 1080px){
   .hero{ padding: 100px var(--edge) 60px; }
   .hero__inner{ min-height: auto; display:flex; flex-direction:column; align-items:center; text-align:center; gap: 30px; }
-  .hero__bgtext{ top: 8%; font-size: clamp(4.5rem, 22vw, 9rem); }
+  .hero__bgtext{ top: 104px; font-size: clamp(3rem, 16vw, 8rem); max-width: 94vw; }
   .hero__left{ position:relative; max-width: 440px; padding-top: 28vh; order:1; }
   .hero__photo{ position:relative; width: min(72%, 320px); order:0; margin: 50px auto 0; }
   .hero__photo img{ height:auto; width:100%; }
@@ -348,7 +348,7 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
   .footer__grid{ grid-template-columns:1fr; }
   .hero{ padding: 80px var(--edge) 40px; }
   .hero__inner{ gap: 24px; }
-  .hero__bgtext{ font-size: clamp(3.4rem, 20vw, 6rem); top:6%; }
+  .hero__bgtext{ top: 96px; font-size: min(16vw, 4.6rem); }
   .hero__left{ padding-top: 24vh; }
   .hero__photo{ width: min(72%, 300px); margin-top: 45px; }
   .footer{ padding-top:100px; }
@@ -610,12 +610,14 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
 
 /* ---------- ABOUT: IN-PAGE JUMP NAV ---------- */
 .jump{
+  max-width:1360px; margin-left:auto; margin-right:auto;
   display:flex; gap:8px; flex-wrap:nowrap;
   overflow-x:auto; overscroll-behavior-x:contain;
   -webkit-overflow-scrolling:touch;
   scrollbar-width:none; -ms-overflow-style:none;
   padding: 0 var(--edge) 14px;
-  margin: clamp(18px,3vw,28px) 0 clamp(28px,5vw,44px);
+  margin-top: clamp(18px,3vw,28px);
+  margin-bottom: clamp(28px,5vw,44px);
   border-bottom:1px solid var(--line);
 }
 .jump::-webkit-scrollbar{ display:none; }
@@ -633,4 +635,23 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
 #about, #process, #education, #certifications, #learning{ scroll-margin-top: 92px; }
 @media (max-width: 640px){
   #about, #process, #education, #certifications, #learning{ scroll-margin-top: 78px; }
+}
+
+/* ============================================================
+   DESIGN PASS — phone rhythm, tap targets, wordmark clearance
+   ============================================================ */
+@media (max-width: 640px){
+  .section{ padding: 72px var(--edge); }
+  .section__head{ margin-bottom: 34px; padding-bottom: 18px; }
+  .section--tight{ padding-top: 52px; padding-bottom: 22px; }
+  .btn, .btn--light, .btn--send{ min-height: 46px; }
+  .note{ padding: 32px 0 36px; }
+  .note__title{ margin-bottom: 14px; }
+  .page-head{ padding-bottom: 40px; }
+  .page-head__lede{ font-size: .98rem; }
+  .hero__bgtext{ top: 100px; font-size: min(15.5vw, 4.3rem); }
+  .hero__hello{ font-size: 1.6rem; }
+  .hero__desc{ font-size: .95rem; }
+  .cred__title{ font-size: 1.05rem; }
+  .learn{ padding: 24px 20px; }
 }
