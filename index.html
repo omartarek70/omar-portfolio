@@ -9,12 +9,12 @@
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f2ede2" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://omar-portfolio-self-nu.vercel.app/">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omar Tarek">
 <meta property="og:title" content="Omar Tarek | Full-Stack .NET Developer">
-<meta property="og:description" content="React and Angular front ends on ASP.NET Core Web APIs and SQL Server. Open to roles in Cairo, Giza or remote.">
+<meta property="og:description" content="Full-stack .NET developer. React and Angular front ends on ASP.NET Core Web APIs and SQL Server. CCNA certified. Open to roles in Cairo, Giza or remote.">
 <meta property="og:url" content="https://omar-portfolio-self-nu.vercel.app/">
 <meta property="og:image" content="https://omar-portfolio-self-nu.vercel.app/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -22,11 +22,10 @@
 <meta property="og:image:alt" content="Omar Tarek, Full-Stack .NET Developer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Omar Tarek | Full-Stack .NET Developer">
-<meta name="twitter:description" content="React and Angular front ends on ASP.NET Core Web APIs and SQL Server. Open to roles in Cairo, Giza or remote.">
+<meta name="twitter:description" content="Full-stack .NET developer. React and Angular front ends on ASP.NET Core Web APIs and SQL Server. CCNA certified. Open to roles in Cairo, Giza or remote.">
 <meta name="twitter:image" content="https://omar-portfolio-self-nu.vercel.app/assets/og-cover.png">
 
 <script>
-  /* Set the theme before first paint so a light-mode visitor never sees a dark flash. */
   try {
     var t = localStorage.getItem("ot-theme");
     if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
@@ -38,47 +37,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="preload" as="image" href="assets/vb.webp" type="image/webp" fetchpriority="high">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Omar Tarek",
-  "jobTitle": "Full-Stack .NET Developer",
-  "url": "https://omar-portfolio-self-nu.vercel.app/",
-  "email": "mailto:omartarek2166@gmail.com",
-  "telephone": "+201012608454",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Beni Suef",
-    "addressCountry": "EG"
-  },
-  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Beni Suef University" },
-  "knowsAbout": ["C#", "ASP.NET Core", "Entity Framework Core", "SQL Server", "REST APIs", "React", "Angular", "TypeScript", "JavaScript"],
-  "sameAs": [
-    "https://github.com/omartarek70",
-    "https://www.linkedin.com/in/omar-tarek-b2413a223"
-  ]
-}
-</script>
+<link rel="stylesheet" href="/style.css">
+<link rel="preload" as="image" href="/assets/vb.webp" type="image/webp" fetchpriority="high">
 </head>
 <body data-theme="dark">
 
-<a class="skip-link" href="#work">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <div class="noise-overlay" aria-hidden="true"></div>
 <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-<!-- ============ NAV ============ -->
 <header class="nav" id="nav">
-  <a href="#top" class="nav__mark">OT<span class="nav__dot">.</span></a>
+  <a href="/" class="nav__mark">OT<span class="nav__dot">.</span></a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#process">Process</a>
-    <a href="#contact">Contact</a>
+    <a href="/projects/">Work</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
   </nav>
   <div class="nav__actions">
     <button id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light mode" aria-pressed="false">
@@ -90,15 +64,13 @@
 </header>
 
 <div class="mobile-menu" id="mobile-menu" inert>
-  <a href="#work">Work</a>
-  <a href="#about">About</a>
-  <a href="#process">Process</a>
-  <a href="#contact">Contact</a>
+  <a href="/projects/">Work</a>
+  <a href="/about/">About</a>
+  <a href="/contact/">Contact</a>
 </div>
 
-<main id="top">
+<main id="main">
 
-  <!-- ============ HERO ============ -->
   <section class="hero" id="hero">
     <p class="hero__bgtext" aria-hidden="true">DEVELOPER</p>
 
@@ -110,12 +82,12 @@
         <p class="hero__desc">
           I build web applications end to end: React and Angular front ends on ASP.NET&nbsp;Core Web APIs and SQL Server. One year of freelance delivery, CCNA certified, and currently going deeper into DevOps and DevSecOps.
         </p>
-        <a class="hero__avail" href="#contact">
+        <a class="hero__avail" href="/contact/">
           <span class="hero__avail-dot"></span> Open to full-stack .NET roles. Cairo, Giza or remote.
         </a>
 
         <div class="hero__cta">
-          <a class="btn btn--cv" href="assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download>
+          <a class="btn btn--cv" href="/assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download>
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3l3-3M3 12.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download CV
           </a>
@@ -130,8 +102,8 @@
         <div class="hero__photo-glow" aria-hidden="true"></div>
         <div class="hero__photo-canvas" id="hero-3d" aria-hidden="true"></div>
         <picture>
-          <source srcset="assets/vb.webp" type="image/webp">
-          <img src="assets/vb.png" alt="Portrait of Omar Tarek" width="1024" height="1536" fetchpriority="high" decoding="async">
+          <source srcset="/assets/vb.webp" type="image/webp">
+          <img src="/assets/vb.png" alt="Portrait of Omar Tarek" width="1024" height="1536" fetchpriority="high" decoding="async">
         </picture>
       </div>
 
@@ -152,23 +124,22 @@
     </div>
   </section>
 
-  <!-- ============ SELECTED WORK ============ -->
+
   <section class="section" id="work">
     <div class="section__head">
       <h2 class="section__title">Selected Work</h2>
-      <a class="section__all" href="https://github.com/omartarek70" target="_blank" rel="noopener">
-        View all on GitHub <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <a class="section__all" href="/projects/">All projects
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
     <div class="work-grid">
-
       <article class="work-card reveal">
         <div class="work-card__visual" style="background:linear-gradient(135deg,#1f5c3f,#0a0a0a)">
           <span class="work-card__tag">Retail</span>
           <p class="work-card__visual-name" aria-hidden="true">FreshCart</p>
         </div>
         <div class="work-card__foot">
-          <span class="work-card__index">01</span>
+          <span class="work-card__index">00</span>
           <div class="work-card__meta">
             <h3><a href="https://omar-tareq.vercel.app" target="_blank" rel="noopener">FreshCart</a></h3>
             <p>Grocery storefront built with Next.js and Tailwind: products, categories, brands, cart, checkout, orders, login and registration.</p>
@@ -176,234 +147,93 @@
         </div>
         <div class="work-card__links">
           <a class="work-card__demo" href="https://omar-tareq.vercel.app" target="_blank" rel="noopener">Live demo</a>
-          <a class="work-card__repo" href="https://github.com/omartarek70/omar-tareq" target="_blank" rel="noopener" aria-label="View FreshCart code on GitHub">Code
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+          <a class="work-card__repo" href="https://github.com/omartarek70/omar-tareq" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-
       <article class="work-card reveal">
         <div class="work-card__visual" style="background:linear-gradient(135deg,#1c1c1c,#3a2020)">
           <span class="work-card__tag">Enterprise</span>
           <p class="work-card__visual-name" aria-hidden="true">ERP Management System</p>
         </div>
         <div class="work-card__foot">
-          <span class="work-card__index">02</span>
+          <span class="work-card__index">01</span>
           <div class="work-card__meta">
             <h3>ERP Management System</h3>
             <p>Angular + ASP.NET Core</p>
           </div>
         </div>
       </article>
-
       <article class="work-card reveal">
         <div class="work-card__visual" style="background:linear-gradient(135deg,#101820,#0a0a0a)">
           <span class="work-card__tag">Desktop</span>
           <p class="work-card__visual-name" aria-hidden="true">Pharmacy POS</p>
         </div>
         <div class="work-card__foot">
-          <span class="work-card__index">03</span>
+          <span class="work-card__index">02</span>
           <div class="work-card__meta">
             <h3>Pharmacy POS</h3>
             <p>Electron · SQLite</p>
           </div>
         </div>
       </article>
-
-      <article class="work-card reveal">
-        <div class="work-card__visual" style="background:linear-gradient(135deg,#1f2a1c,#0a0a0a)">
-          <span class="work-card__tag">Concept</span>
-          <p class="work-card__visual-name" aria-hidden="true">Clinic &amp; Pharmacy Platform</p>
-        </div>
-        <div class="work-card__foot">
-          <span class="work-card__index">04</span>
-          <div class="work-card__meta">
-            <h3>Clinic &amp; Pharmacy Platform</h3>
-            <p>Concept · Angular + NestJS</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-card reveal">
-        <div class="work-card__visual" style="background:linear-gradient(135deg,#22181c,#0a0a0a)">
-          <span class="work-card__tag">Retail</span>
-          <p class="work-card__visual-name" aria-hidden="true">E-Commerce Web App</p>
-        </div>
-        <div class="work-card__foot">
-          <span class="work-card__index">05</span>
-          <div class="work-card__meta">
-            <h3>E-Commerce Web App</h3>
-            <p>React + .NET</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-card reveal">
-        <div class="work-card__visual" style="background:linear-gradient(135deg,#181c24,#0a0a0a)">
-          <span class="work-card__tag">Social</span>
-          <p class="work-card__visual-name" aria-hidden="true">Linked Posts</p>
-        </div>
-        <div class="work-card__foot">
-          <span class="work-card__index">06</span>
-          <div class="work-card__meta">
-            <h3>Linked Posts</h3>
-            <p>React · JWT Auth</p>
-          </div>
-        </div>
-      </article>
-
     </div>
   </section>
 
-  <!-- ============ EDUCATION / PROCESS / QUOTE ============ -->
-  <section class="section triptych" id="about">
-    <div class="triptych__col" id="edu-col">
-      <h3 class="triptych__title">Education &amp; Skills</h3>
-      <div class="edu-block">
-        <p class="edu-block__label">EXPERIENCE</p>
-        <div class="edu-item">
-          <div class="edu-item__row"><span>Freelance Full-Stack Developer</span><span class="edu-item__period">2025 – Present</span></div>
-          <p class="edu-item__org">Self-employed</p>
-          <ul class="exp-list">
-            <li>Designed and built full-stack web applications with React and Angular front ends and ASP.NET Core Web API back ends.</li>
-            <li>Modeled relational database schemas in SQL Server and implemented data access with Entity Framework Core.</li>
-            <li>Implemented authentication and authorization flows, RESTful API integrations, and responsive, mobile-first UIs.</li>
-            <li>Owned the full delivery cycle for each project: requirements, architecture, implementation, testing, and deployment.</li>
-          </ul>
-        </div>
+  <section class="about-teaser">
+    <div class="about-teaser__grid">
+      <div>
+        <p class="footer__eyebrow">About</p>
+        <h2 class="about-teaser__title">FULL-STACK,<br>END TO END</h2>
       </div>
-      <div class="edu-block">
-        <p class="edu-block__label">EDUCATION</p>
-        <div class="edu-item">
-          <div class="edu-item__row"><span>B.Ed. in Mathematics</span><span class="edu-item__period">Graduated 2026</span></div>
-          <p class="edu-item__org">Beni Suef University</p>
-        </div>
-        <div class="edu-item">
-          <div class="edu-item__row"><span>FRONT-END &amp; Angular Training</span><span class="edu-item__period">AUC</span></div>
-        </div>
-          <div class="edu-item">
-          <div class="edu-item__row"><span>Full Stack .NET Diploma</span><span class="edu-item__period">Route Academy</span></div>
-        </div>
-        <div class="edu-item">
-          <div class="edu-item__row"><span>CCNA &amp; Network Security</span><span class="edu-item__period">AUC</span></div>
-        </div>
-      </div>
-      <div class="edu-block">
-        <p class="edu-block__label">SKILLS</p>
-        <div class="chip-row">
-          <span class="chip">C#</span>
-          <span class="chip">TypeScript</span>
-          <span class="chip">JavaScript</span>
-          <span class="chip">SQL</span>
-          <span class="chip">React.js</span>
-          <span class="chip">Angular</span>
-          <span class="chip">Redux Toolkit</span>
-          <span class="chip">RxJS</span>
-          <span class="chip">ASP.NET Core Web API</span>
-          <span class="chip">Entity Framework Core</span>
-          <span class="chip">LINQ</span>
-          <span class="chip">RESTful APIs</span>
-          <span class="chip">JWT &amp; Authentication</span>
-          <span class="chip">SQL Server</span>
-          <span class="chip">PostgreSQL (basic)</span>
-          <span class="chip">Git &amp; GitHub</span>
-          <span class="chip">Postman</span>
-          <span class="chip">Docker (fundamentals)</span>
-          <span class="chip">CCNA</span>
-        </div>
-        <p class="skills-learning">Currently learning: DevOps and DevSecOps, CI/CD, Azure fundamentals.</p>
-      </div>
-      <div class="edu-block">
-        <p class="edu-block__label">LANGUAGES</p>
-        <p class="skills-learning">Arabic, native. English, fluent (C1).</p>
+      <div>
+        <p>Full-stack .NET developer with one year of freelance experience building web applications end to end: React and Angular front ends backed by ASP.NET Core Web APIs and SQL Server.</p>
+        <p>Trained in front-end development at the American University in Cairo and full-stack .NET at Route Academy; CCNA certified. I write clean, structured code, and a maths background is what I reach for when a problem gets abstract.</p>
+        <a class="section__all" href="/about/">More about me
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
     </div>
+  </section>
 
-    <div class="triptych__col" id="process" >
-      <h3 class="triptych__title">Work Process</h3>
-      <ol class="process-list">
-        <li class="process-item reveal"><span class="process-item__num">01</span><div><h4>Understand</h4><p>Read the requirement precisely before touching a single component.</p></div></li>
-        <li class="process-item reveal"><span class="process-item__num">02</span><div><h4>Plan &amp; Architect</h4><p>Sketch the data flow and component structure end to end.</p></div></li>
-        <li class="process-item reveal"><span class="process-item__num">03</span><div><h4>Design UI</h4><p>Build the smallest correct piece — responsive, accessible, first.</p></div></li>
-        <li class="process-item reveal"><span class="process-item__num">04</span><div><h4>Build &amp; Test</h4><p>Wire the API, verify against edge cases, keep the diff clean.</p></div></li>
-        <li class="process-item reveal"><span class="process-item__num">05</span><div><h4>Deploy &amp; Iterate</h4><p>Ship, watch how it's used, tighten what needs tightening.</p></div></li>
-      </ol>
-    </div>
-
-    <div class="triptych__col triptych__col--quote">
-      <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-      <p class="quote-text">Good code is a proof — every step should follow logically from the one before it.</p>
-      <p class="quote-sign">Omar</p>
-      <div class="quote-cta">
-        <p>LET'S BUILD<br>SOMETHING PRECISE.</p>
-        <a href="#contact" class="btn btn--light">Get in touch</a>
+  <section class="cta-band">
+    <div class="cta-band__inner">
+      <div>
+        <p class="footer__eyebrow">Let's work together</p>
+        <h2 class="cta-band__title">START A<br>CONVERSATION</h2>
+      </div>
+      <div class="cta-band__right">
+        <p class="cta-band__lede">Open to full-stack&nbsp;.NET roles. Cairo, Giza or remote. Available immediately.</p>
+        
+      <div class="contact-quick">
+        <a class="contact-quick__item" href="mailto:omartarek2166@gmail.com">
+          <span class="contact-quick__label">Email</span>
+          <span class="contact-quick__value">omartarek2166@gmail.com</span>
+        </a>
+        <a class="contact-quick__item" href="https://wa.me/201012608454" target="_blank" rel="noopener">
+          <span class="contact-quick__label">WhatsApp</span>
+          <span class="contact-quick__value">+20 101 260 8454</span>
+        </a>
+        <button type="button" class="contact-quick__item contact-quick__copy" id="copy-email" data-email="omartarek2166@gmail.com">
+          <span class="contact-quick__label">Copy</span>
+          <span class="contact-quick__value" id="copy-email-label">Copy email address</span>
+        </button>
+      </div>
+        <a class="btn btn--send" href="/contact/">Send a message
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
     </div>
   </section>
 
 </main>
 
-<!-- ============ BIG FOOTER ============ -->
-<footer class="footer" id="contact">
-  <p class="footer__bgtext" aria-hidden="true">CONTACT</p>
-
-  <div class="footer__top">
-    <p class="footer__eyebrow">Let's work together</p>
-    <h2 class="footer__title">START A<br>CONVERSATION</h2>
-    <p class="footer__lede">Open to full-stack&nbsp;.NET roles. Cairo, Giza or remote. Available immediately.</p>
-
-    <div class="contact-quick">
-      <a class="contact-quick__item" href="mailto:omartarek2166@gmail.com">
-        <span class="contact-quick__label">Email</span>
-        <span class="contact-quick__value">omartarek2166@gmail.com</span>
-      </a>
-      <a class="contact-quick__item" href="https://wa.me/201012608454" target="_blank" rel="noopener">
-        <span class="contact-quick__label">WhatsApp</span>
-        <span class="contact-quick__value">+20 101 260 8454</span>
-      </a>
-      <button type="button" class="contact-quick__item contact-quick__copy" id="copy-email" data-email="omartarek2166@gmail.com">
-        <span class="contact-quick__label">Copy</span>
-        <span class="contact-quick__value" id="copy-email-label">Copy email address</span>
-      </button>
-    </div>
-  </div>
-
-  <div class="footer__form-wrap">
-    <div class="footer__form-head">
-      <p class="footer__col-title">Send a message</p>
-      <p class="footer__form-sub">This opens your email app with the message ready. No mail app? Write to omartarek2166@gmail.com or message me on WhatsApp.</p>
-    </div>
-    <form class="footer__form" id="contact-form" novalidate>
-      <div class="form-row">
-        <div class="form-field">
-          <label for="cf-name">Name</label>
-          <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
-        </div>
-        <div class="form-field">
-          <label for="cf-email">Your email</label>
-          <input type="email" id="cf-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
-        </div>
-      </div>
-      <div class="form-field">
-        <label for="cf-message">Message</label>
-        <textarea id="cf-message" name="message" rows="4" placeholder="What are you looking to build?" required aria-describedby="cf-note"></textarea>
-      </div>
-      <div class="footer__form-foot">
-        <button type="submit" class="btn btn--send">
-          Send email
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <p class="footer__form-note" id="cf-note" aria-live="polite"></p>
-      </div>
-    </form>
-  </div>
-
+<footer class="footer footer--compact">
   <div class="footer__grid">
     <div class="footer__col">
       <p class="footer__col-title">Direct</p>
       <a href="mailto:omartarek2166@gmail.com">omartarek2166@gmail.com</a>
       <a href="https://wa.me/201012608454" target="_blank" rel="noopener">+20 101 260 8454 — WhatsApp</a>
-      <a href="assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download>Download CV</a>
+      <a href="/assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download>Download CV</a>
       <p class="footer__loc">Beni Suef, Egypt</p>
     </div>
     <div class="footer__col">
@@ -415,10 +245,10 @@
     </div>
     <div class="footer__col">
       <p class="footer__col-title">Site</p>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#process">Process</a>
-      <a href="#top">Back to top</a>
+      <a href="/projects/">Work</a>
+      <a href="/about/">About</a>
+      <a href="/about/#certifications">Credentials</a>
+      <a href="/contact/">Contact</a>
     </div>
   </div>
 
@@ -429,6 +259,6 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="script.js" defer></script>
+<script src="/script.js" defer></script>
 </body>
 </html>

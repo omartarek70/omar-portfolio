@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Omar Tarek — Full-Stack .NET Developer</title>
+<meta name="description" content="Get in touch with Omar Tarek, full-stack .NET developer: email, WhatsApp or the contact form. Open to roles in Cairo, Giza or remote.">
+<meta name="author" content="Omar Tarek">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2ede2" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://omar-portfolio-self-nu.vercel.app/contact/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omar Tarek">
+<meta property="og:title" content="Contact | Omar Tarek — Full-Stack .NET Developer">
+<meta property="og:description" content="Get in touch with Omar Tarek, full-stack .NET developer: email, WhatsApp or the contact form. Open to roles in Cairo, Giza or remote.">
+<meta property="og:url" content="https://omar-portfolio-self-nu.vercel.app/contact/">
+<meta property="og:image" content="https://omar-portfolio-self-nu.vercel.app/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Omar Tarek, Full-Stack .NET Developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact | Omar Tarek — Full-Stack .NET Developer">
+<meta name="twitter:description" content="Get in touch with Omar Tarek, full-stack .NET developer: email, WhatsApp or the contact form. Open to roles in Cairo, Giza or remote.">
+<meta name="twitter:image" content="https://omar-portfolio-self-nu.vercel.app/assets/og-cover.png">
+
+<script>
+  try {
+    var t = localStorage.getItem("ot-theme");
+    if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-theme="dark">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="noise-overlay" aria-hidden="true"></div>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a href="/" class="nav__mark">OT<span class="nav__dot">.</span></a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="/projects/">Work</a>
+    <a href="/about/">About</a>
+    <a href="/contact/" aria-current="page">Contact</a>
+  </nav>
+  <div class="nav__actions">
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light mode" aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" inert>
+  <a href="/projects/">Work</a>
+  <a href="/about/">About</a>
+  <a href="/contact/" aria-current="page">Contact</a>
+</div>
+
+<main id="main">
+  <header class="page-head">
+    <p class="page-head__eyebrow">Let's work together</p>
+    <h1 class="page-head__title">Start A<br>Conversation</h1>
+    <p class="page-head__lede">Open to full-stack&nbsp;.NET roles. Cairo, Giza or remote. Available immediately.</p>
+  </header>
+
+  <section class="section section--tight" id="contact">
+    <div class="contact-page__grid">
+      <div>
+        <p class="footer__col-title">Direct</p>
+        
+      <div class="contact-quick">
+        <a class="contact-quick__item" href="mailto:omartarek2166@gmail.com">
+          <span class="contact-quick__label">Email</span>
+          <span class="contact-quick__value">omartarek2166@gmail.com</span>
+        </a>
+        <a class="contact-quick__item" href="https://wa.me/201012608454" target="_blank" rel="noopener">
+          <span class="contact-quick__label">WhatsApp</span>
+          <span class="contact-quick__value">+20 101 260 8454</span>
+        </a>
+        <button type="button" class="contact-quick__item contact-quick__copy" id="copy-email" data-email="omartarek2166@gmail.com">
+          <span class="contact-quick__label">Copy</span>
+          <span class="contact-quick__value" id="copy-email-label">Copy email address</span>
+        </button>
+      </div>
+        <p class="skills-learning">Beni Suef, Egypt · usually replies the same day.</p>
+      </div>
+
+      <div class="footer__form-wrap footer__form-wrap--inline">
+        <div class="footer__form-head">
+          <p class="footer__col-title">Send a message</p>
+          <p class="footer__form-sub">This opens your email app with the message ready. No mail app? Write to omartarek2166@gmail.com or message me on WhatsApp.</p>
+        </div>
+        <form class="footer__form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="cf-name">Name</label>
+              <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="cf-email">Your email</label>
+              <input type="email" id="cf-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" placeholder="What are you looking to build?" required aria-describedby="cf-note"></textarea>
+          </div>
+          <div class="footer__form-foot">
+            <button type="submit" class="btn btn--send">
+              Send email
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="footer__form-note" id="cf-note" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer footer--compact">
+  <div class="footer__grid">
+    <div class="footer__col">
+      <p class="footer__col-title">Direct</p>
+      <a href="mailto:omartarek2166@gmail.com">omartarek2166@gmail.com</a>
+      <a href="https://wa.me/201012608454" target="_blank" rel="noopener">+20 101 260 8454 — WhatsApp</a>
+      <a href="/assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download>Download CV</a>
+      <p class="footer__loc">Beni Suef, Egypt</p>
+    </div>
+    <div class="footer__col">
+      <p class="footer__col-title">Elsewhere</p>
+      <a href="https://github.com/omartarek70" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/omar-tarek-b2413a223" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/omartarekqq" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/share/1DYjX2455V/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <div class="footer__col">
+      <p class="footer__col-title">Site</p>
+      <a href="/projects/">Work</a>
+      <a href="/about/">About</a>
+      <a href="/about/#certifications">Credentials</a>
+      <a href="/contact/">Contact</a>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© <span id="year"></span> Omar Tarek Seppaq Hassen</span>
+    <span class="footer__coords">29.0661° N, 31.0994° E</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="/script.js" defer></script>
+</body>
+</html>
