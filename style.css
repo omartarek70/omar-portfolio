@@ -655,3 +655,12 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
   .cred__title{ font-size: 1.05rem; }
   .learn{ padding: 24px 20px; }
 }
+
+/* Phone: contact cards keep their natural height instead of stretching */
+@media (max-width: 900px){
+  .contact-page__grid .contact-quick__item{ flex: 0 0 auto; min-height: 56px; }
+}
+@media (max-width: 640px){
+  .section--flush{ padding-top: 0; }
+  .section__head--bare{ margin-bottom: 26px; }
+}
