@@ -576,3 +576,10 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
 @media (max-width: 900px){
   .contact-page__grid{ grid-template-columns:1fr; gap:36px; }
 }
+
+/* Final polish */
+.page-head{ padding-bottom: 56px; }
+.section--tight{ padding-top: 64px; padding-bottom: 24px; }
+.cta-band__inner{ align-items: start; }
+.section--flush{ padding-top: 20px; }
+.section__head--bare{ justify-content: flex-end; border-bottom: none; padding-bottom: 0; margin-bottom: 34px; }
