@@ -607,3 +607,30 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
   .looking-grid{ grid-template-columns:1fr; gap:24px; }
 }
 .form-hint{ font-family: var(--font-mono); font-size:.72rem; color: var(--ink-faint); line-height:1.6; margin:4px 0 0; max-width: 52ch; }
+
+/* ---------- ABOUT: IN-PAGE JUMP NAV ---------- */
+.jump{
+  display:flex; gap:8px; flex-wrap:nowrap;
+  overflow-x:auto; overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none; -ms-overflow-style:none;
+  padding: 0 var(--edge) 14px;
+  margin: clamp(18px,3vw,28px) 0 clamp(28px,5vw,44px);
+  border-bottom:1px solid var(--line);
+}
+.jump::-webkit-scrollbar{ display:none; }
+.jump a{
+  flex:0 0 auto; display:inline-flex; align-items:center; min-height:44px;
+  padding:0 16px; border:1px solid var(--line-strong); border-radius:999px;
+  font-family:var(--font-mono); font-size:.74rem; letter-spacing:.06em;
+  text-transform:uppercase; white-space:nowrap; text-decoration:none;
+  color:var(--ink-dim);
+  transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+}
+.jump a:hover, .jump a:focus-visible{ color:var(--ink); border-color:var(--red); }
+.jump a[aria-current="true"]{ color:var(--ink); border-color:var(--red); background:var(--red-soft); }
+
+#about, #process, #education, #certifications, #learning{ scroll-margin-top: 92px; }
+@media (max-width: 640px){
+  #about, #process, #education, #certifications, #learning{ scroll-margin-top: 78px; }
+}

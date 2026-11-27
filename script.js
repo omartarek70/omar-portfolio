@@ -261,3 +261,22 @@ window.addEventListener("scroll", () => {
     navTick = false;
   });
 }, { passive: true });
+
+/* ---------- ABOUT: JUMP NAV CURRENT SECTION ---------- */
+const jumpLinks = Array.from(document.querySelectorAll(".jump a"));
+if (jumpLinks.length) {
+  const targets = jumpLinks
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+  const setCurrent = () => {
+    const line = window.innerHeight * 0.35;
+    let active = targets[0];
+    targets.forEach((t) => { if (t.getBoundingClientRect().top <= line) active = t; });
+    jumpLinks.forEach((a) => {
+      if (a.getAttribute("href") === "#" + active.id) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  };
+  setCurrent();
+  window.addEventListener("scroll", setCurrent, { passive: true });
+}

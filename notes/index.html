@@ -39,7 +39,6 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<meta name="robots" content="noindex">
 </head>
 <body data-theme="dark">
 
@@ -53,6 +52,7 @@
   <nav class="nav__links" aria-label="Primary">
     <a href="/projects/">Work</a>
     <a href="/about/">About</a>
+    <a href="/notes/" aria-current="page">Writing</a>
     <a href="/contact/">Contact</a>
   </nav>
   <div class="nav__actions">
@@ -67,6 +67,7 @@
 <div class="mobile-menu" id="mobile-menu" inert>
   <a href="/projects/">Work</a>
   <a href="/about/">About</a>
+  <a href="/notes/" aria-current="page">Writing</a>
   <a href="/contact/">Contact</a>
 </div>
 
@@ -79,15 +80,25 @@
 
   <section class="section section--flush" id="notes">
     <div class="notes-list">
-      <article class="note note--draft reveal">
+      <article class="note reveal">
         <p class="note__meta">FreshCart</p>
         <h2 class="note__title">What a grocery storefront teaches you about cart state</h2>
-        <p class="note__draft">Draft in review.</p>
+        <div class="note__body">
+        <p>A cart looks like a list. It behaves like a small accounting system, and the first time I built one properly, that gap is what cost me time.</p>
+        <p>FreshCart is a grocery storefront in Next.js and Tailwind: products, categories and brands on one side, then the cart, checkout and orders, with login and registration around all of it. The catalogue was the easy part. A product is a row; a category is a relationship; both fit a schema without arguing.</p>
+        <p>The cart is where the design starts to matter. Every line needs a quantity, a price that was true when it was added, and a rule for what happens when the same product is added twice. Checkout then has to survive a cart that changed in another tab, and an order has to be a record of what was actually bought, not a pointer to whatever the catalogue says today.</p>
+        <p>The lesson I keep: decide early whether the cart is a view of the catalogue or its own stored thing. Everything downstream, from pricing to order history, follows that one decision.</p>
+        </div>
       </article>
-      <article class="note note--draft reveal">
+      <article class="note reveal">
         <p class="note__meta">ERP</p>
         <h2 class="note__title">Splitting an ERP into modules that don't leak</h2>
-        <p class="note__draft">Draft in review.</p>
+        <div class="note__body">
+        <p>An ERP system is a set of modules that all want the same data, which is exactly why the boundaries have to be drawn before the first screen is built.</p>
+        <p>On the Angular and ASP.NET Core build, the work split naturally into a front end of typed modules talking to RESTful APIs, and a SQL Server schema designed up front. Angular is comfortable here: a module per area, services behind it, and the API as the only way in.</p>
+        <p>What made the difference was treating the database as the source of truth for the shape of things, and the API as the only door. Once a screen had to go through an endpoint, the modules stopped reaching into each other, and a change in one area stopped breaking another.</p>
+        <p>The honest cost is up-front work. Modeling relationships before you have a UI feels slow, and it is slower for the first week. It pays back the first time a requirement changes and you find the change lives in one table and one endpoint instead of five screens.</p>
+        </div>
       </article>
     </div>
   </section>
@@ -114,6 +125,7 @@
       <a href="/projects/">Work</a>
       <a href="/about/">About</a>
       <a href="/about/#certifications">Credentials</a>
+      <a href="/notes/">Writing</a>
       <a href="/contact/">Contact</a>
     </div>
   </div>
