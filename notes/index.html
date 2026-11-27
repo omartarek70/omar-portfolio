@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writing | Omar Tarek — Full-Stack .NET Developer</title>
+<meta name="description" content="Notes on building web applications: cart state in a Next.js storefront, and keeping the modules of an ERP system apart.">
+<meta name="author" content="Omar Tarek">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2ede2" media="(prefers-color-scheme: light)">
+<meta name="google-site-verification" content="V5SGjXXRrb2TFNhkaFvxrTcFkFrPlDNboLu8UUaGyCE">
+<link rel="canonical" href="https://omar-portfolio-self-nu.vercel.app/notes/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omar Tarek">
+<meta property="og:title" content="Writing | Omar Tarek — Full-Stack .NET Developer">
+<meta property="og:description" content="Notes on building web applications: cart state in a Next.js storefront, and keeping the modules of an ERP system apart.">
+<meta property="og:url" content="https://omar-portfolio-self-nu.vercel.app/notes/">
+<meta property="og:image" content="https://omar-portfolio-self-nu.vercel.app/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Omar Tarek, Full-Stack .NET Developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Writing | Omar Tarek — Full-Stack .NET Developer">
+<meta name="twitter:description" content="Notes on building web applications: cart state in a Next.js storefront, and keeping the modules of an ERP system apart.">
+<meta name="twitter:image" content="https://omar-portfolio-self-nu.vercel.app/assets/og-cover.png">
+
+<script>
+  try {
+    var t = localStorage.getItem("ot-theme");
+    if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<meta name="robots" content="noindex">
+</head>
+<body data-theme="dark">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="noise-overlay" aria-hidden="true"></div>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a href="/" class="nav__mark">OT<span class="nav__dot">.</span></a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="/projects/">Work</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <div class="nav__actions">
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light mode" aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" inert>
+  <a href="/projects/">Work</a>
+  <a href="/about/">About</a>
+  <a href="/contact/">Contact</a>
+</div>
+
+<main id="main">
+  <header class="page-head">
+    <p class="page-head__eyebrow">Writing</p>
+    <h1 class="page-head__title">Notes</h1>
+    <p class="page-head__lede">Short pieces on things I've built and the decisions behind them. No tutorials, no hot takes — just what the work taught me.</p>
+  </header>
+
+  <section class="section section--flush" id="notes">
+    <div class="notes-list">
+      <article class="note note--draft reveal">
+        <p class="note__meta">FreshCart</p>
+        <h2 class="note__title">What a grocery storefront teaches you about cart state</h2>
+        <p class="note__draft">Draft in review.</p>
+      </article>
+      <article class="note note--draft reveal">
+        <p class="note__meta">ERP</p>
+        <h2 class="note__title">Splitting an ERP into modules that don't leak</h2>
+        <p class="note__draft">Draft in review.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer footer--compact">
+  <div class="footer__grid">
+    <div class="footer__col">
+      <p class="footer__col-title">Direct</p>
+      <a href="mailto:omartarek2166@gmail.com">omartarek2166@gmail.com</a>
+      <a href="https://wa.me/201012608454" target="_blank" rel="noopener">+20 101 260 8454 — WhatsApp</a>
+      <a href="/assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download>Download CV</a>
+      <p class="footer__loc">Beni Suef, Egypt</p>
+    </div>
+    <div class="footer__col">
+      <p class="footer__col-title">Elsewhere</p>
+      <a href="https://github.com/omartarek70" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/omar-tarek-b2413a223" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/omartarekqq" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/share/1DYjX2455V/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <div class="footer__col">
+      <p class="footer__col-title">Site</p>
+      <a href="/projects/">Work</a>
+      <a href="/about/">About</a>
+      <a href="/about/#certifications">Credentials</a>
+      <a href="/contact/">Contact</a>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© <span id="year"></span> Omar Tarek Seppaq Hassen</span>
+    <span class="footer__coords">29.0661° N, 31.0994° E</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="/script.js" defer></script>
+</body>
+</html>
