@@ -354,3 +354,20 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
   .btn--cv{ margin-left:auto; margin-right:auto; }
 }
 
+
+
+/* ---------- Portfolio fixes ---------- */
+.exp-list{ margin:10px 0 0; padding-left:18px; color: var(--ink-dim); font-size:.9rem; line-height:1.5; }
+.exp-list li{ margin:0 0 6px; }
+.skills-learning{ margin:12px 0 0; color: var(--ink-dim); font-size:.9rem; }
+.work-card__links{ display:flex; align-items:center; gap:12px; }
+.work-card__demo{ font-size:.8rem; text-decoration:underline; }
+/* Desktop: hero no taller than the screen */
+.hero{ min-height: min(100svh, 820px); padding-bottom: 60px; }
+.hero__left{ padding-top: clamp(80px, 14vh, 150px); }
+/* Phone and tablet: name, role and CV button first, photo after */
+@media (max-width: 1080px){
+  .hero__left{ order: 0; padding-top: 12vh; }
+  .hero__photo{ order: 1; width: min(56%, 240px); margin: 24px auto 0; }
+  .hero__stats{ order: 2; }
+}

@@ -8,7 +8,7 @@ function pad2(n) { n = String(n); return n.length < 2 ? "0" + n : n; }
 
 /* ---------- CONTENT DATA ---------- */
 const WORK = [
-  { name: "FreshCart", tagline: "E-Commerce · Next.js", grad: "linear-gradient(135deg,#1f5c3f,#0a0a0a)", tag: "Retail" },
+  { name: "FreshCart", tagline: "Grocery storefront built with Next.js and Tailwind: products, categories, brands, cart, checkout, orders, login and registration.", repo: "https://github.com/omartarek70/omar-tareq", demo: "https://omar-tareq.vercel.app", grad: "linear-gradient(135deg,#1f5c3f,#0a0a0a)", tag: "Retail" },
   { name: "ERP Management System", tagline: "Angular + ASP.NET Core", grad: "linear-gradient(135deg,#1c1c1c,#3a2020)", tag: "Enterprise" },
   { name: "Pharmacy POS", tagline: "Electron · SQLite", grad: "linear-gradient(135deg,#101820,#0a0a0a)", tag: "Desktop" },
   { name: "Clinic & Pharmacy Platform", tagline: "Concept · Angular + NestJS", grad: "linear-gradient(135deg,#1f2a1c,#0a0a0a)", tag: "Concept" },
@@ -17,32 +17,11 @@ const WORK = [
 ];
 
 const SKILLS = [
-  "React.js",
-  "Angular",
-  "TypeScript",
-  "C#",
-  "ASP.NET Core",
-  "ASP.NET Core Web API",
-  "LINQ",
-  "Entity Framework Core",
-  "Dapper",
-  "SQL Server",
-  "PostgreSQL",
-  "Redis",
-  "Database Design & Indexing",
-  "Clean Architecture",
-  "SOLID Principles",
-  "Design Patterns",
-  "RESTful APIs",
-  "JWT & Authentication",
-  "OAuth2 & Identity Server",
-  "xUnit",
-  "NUnit",
-  "Git & GitHub",
-  "Docker",
-  "CI/CD Pipelines",
-  "Azure / Cloud Fundamentals",
-  "Swagger / OpenAPI",
+  "C#", "TypeScript", "JavaScript", "SQL",
+  "React.js", "Angular", "Redux Toolkit", "RxJS",
+  "ASP.NET Core Web API", "Entity Framework Core", "LINQ", "RESTful APIs", "JWT & Authentication",
+  "SQL Server", "PostgreSQL (basic)",
+  "Git & GitHub", "Postman", "Docker (fundamentals)",
   "CCNA"
 ];
 
@@ -70,9 +49,7 @@ WORK.forEach((w, i) => {
         <h3>${w.name}</h3>
         <p>${w.tagline}</p>
       </div>
-      <a class="work-card__arrow" href="https://github.com/omartarek70" target="_blank" rel="noopener" aria-label="View ${w.name} on GitHub">
-        <svg viewBox="0 0 16 16" fill="none"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      ${w.repo ? `<span class="work-card__links"><a class="work-card__demo" href="${w.demo}" target="_blank" rel="noopener">Live demo</a><a class="work-card__arrow" href="${w.repo}" target="_blank" rel="noopener" aria-label="View ${w.name} code on GitHub"><svg viewBox="0 0 16 16" fill="none"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>` : ""}
     </div>`;
   workGrid.appendChild(el);
 });
@@ -247,7 +224,7 @@ if (contactForm) {
 
     window.location.href = mailtoLink;
     contactNote.dataset.state = "ok";
-    contactNote.textContent = "Opening your email app…";
+    contactNote.textContent = "Your email app should open with the message ready. If nothing opens, write to omartarek2166@gmail.com or use WhatsApp.";
   });
 }
 
