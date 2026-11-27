@@ -5,27 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Omar Tarek | Full-Stack .NET Developer</title>
 <meta name="description" content="Full-stack .NET developer. React and Angular front ends on ASP.NET Core Web APIs and SQL Server. CCNA certified. Open to roles in Cairo, Giza or remote.">
+<meta name="author" content="Omar Tarek">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2ede2" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://omar-portfolio-self-nu.vercel.app/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Omar Tarek">
 <meta property="og:title" content="Omar Tarek | Full-Stack .NET Developer">
 <meta property="og:description" content="React and Angular front ends on ASP.NET Core Web APIs and SQL Server. Open to roles in Cairo, Giza or remote.">
 <meta property="og:url" content="https://omar-portfolio-self-nu.vercel.app/">
 <meta property="og:image" content="https://omar-portfolio-self-nu.vercel.app/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Omar Tarek, Full-Stack .NET Developer">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Omar Tarek | Full-Stack .NET Developer">
+<meta name="twitter:description" content="React and Angular front ends on ASP.NET Core Web APIs and SQL Server. Open to roles in Cairo, Giza or remote.">
+<meta name="twitter:image" content="https://omar-portfolio-self-nu.vercel.app/assets/og-cover.png">
+
+<script>
+  /* Set the theme before first paint so a light-mode visitor never sees a dark flash. */
+  try {
+    var t = localStorage.getItem("ot-theme");
+    if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/vb.webp" type="image/webp" fetchpriority="high">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Omar Tarek",
+  "jobTitle": "Full-Stack .NET Developer",
+  "url": "https://omar-portfolio-self-nu.vercel.app/",
+  "email": "mailto:omartarek2166@gmail.com",
+  "telephone": "+201012608454",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Beni Suef",
+    "addressCountry": "EG"
+  },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Beni Suef University" },
+  "knowsAbout": ["C#", "ASP.NET Core", "Entity Framework Core", "SQL Server", "REST APIs", "React", "Angular", "TypeScript", "JavaScript"],
+  "sameAs": [
+    "https://github.com/omartarek70",
+    "https://www.linkedin.com/in/omar-tarek-b2413a223"
+  ]
+}
+</script>
 </head>
 <body data-theme="dark">
 
+<a class="skip-link" href="#work">Skip to content</a>
+
 <div class="noise-overlay" aria-hidden="true"></div>
-<canvas id="fx-canvas"></canvas>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
-  <a href="#" class="nav__mark">OT<span class="nav__dot">.</span></a>
+  <a href="#top" class="nav__mark">OT<span class="nav__dot">.</span></a>
   <nav class="nav__links" aria-label="Primary">
     <a href="#work">Work</a>
     <a href="#about">About</a>
@@ -34,14 +82,14 @@
   </nav>
   <div class="nav__actions">
     <button id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light mode" aria-pressed="false">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
     </button>
-    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
 </header>
 
-<div class="mobile-menu" id="mobile-menu">
+<div class="mobile-menu" id="mobile-menu" inert>
   <a href="#work">Work</a>
   <a href="#about">About</a>
   <a href="#process">Process</a>
@@ -66,17 +114,25 @@
           <span class="hero__avail-dot"></span> Open to full-stack .NET roles. Cairo, Giza or remote.
         </a>
 
-        <a class="btn btn--cv" href="assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download>
-          <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v8m0 0L5 7m3 3l3-3M3 12.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Download CV
-        </a>
+        <div class="hero__cta">
+          <a class="btn btn--cv" href="assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3l3-3M3 12.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download CV
+          </a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/omar-tarek-b2413a223" target="_blank" rel="noopener">
+            LinkedIn
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
       </div>
 
       <div class="hero__photo">
         <div class="hero__photo-glow" aria-hidden="true"></div>
-        <div class="hero__photo-canvas" id="hero-3d"></div>
-              <img src="assets/vb.png" alt="Portrait of Omar Tarek" width="1200" height="1600">
-        <!-- <img src="assets/omar-photo-cutout.png" alt="Portrait of Omar Tarek" width="900" height="2246"> -->
+        <div class="hero__photo-canvas" id="hero-3d" aria-hidden="true"></div>
+        <picture>
+          <source srcset="assets/vb.webp" type="image/webp">
+          <img src="assets/vb.png" alt="Portrait of Omar Tarek" width="1024" height="1536" fetchpriority="high" decoding="async">
+        </picture>
       </div>
 
       <div class="hero__stats">
@@ -101,10 +157,102 @@
     <div class="section__head">
       <h2 class="section__title">Selected Work</h2>
       <a class="section__all" href="https://github.com/omartarek70" target="_blank" rel="noopener">
-        View all on GitHub <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        View all on GitHub <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
-    <div class="work-grid" id="work-grid"><!-- injected --></div>
+    <div class="work-grid">
+
+      <article class="work-card reveal">
+        <div class="work-card__visual" style="background:linear-gradient(135deg,#1f5c3f,#0a0a0a)">
+          <span class="work-card__tag">Retail</span>
+          <p class="work-card__visual-name" aria-hidden="true">FreshCart</p>
+        </div>
+        <div class="work-card__foot">
+          <span class="work-card__index">01</span>
+          <div class="work-card__meta">
+            <h3><a href="https://omar-tareq.vercel.app" target="_blank" rel="noopener">FreshCart</a></h3>
+            <p>Grocery storefront built with Next.js and Tailwind: products, categories, brands, cart, checkout, orders, login and registration.</p>
+          </div>
+        </div>
+        <div class="work-card__links">
+          <a class="work-card__demo" href="https://omar-tareq.vercel.app" target="_blank" rel="noopener">Live demo</a>
+          <a class="work-card__repo" href="https://github.com/omartarek70/omar-tareq" target="_blank" rel="noopener" aria-label="View FreshCart code on GitHub">Code
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="work-card reveal">
+        <div class="work-card__visual" style="background:linear-gradient(135deg,#1c1c1c,#3a2020)">
+          <span class="work-card__tag">Enterprise</span>
+          <p class="work-card__visual-name" aria-hidden="true">ERP Management System</p>
+        </div>
+        <div class="work-card__foot">
+          <span class="work-card__index">02</span>
+          <div class="work-card__meta">
+            <h3>ERP Management System</h3>
+            <p>Angular + ASP.NET Core</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-card reveal">
+        <div class="work-card__visual" style="background:linear-gradient(135deg,#101820,#0a0a0a)">
+          <span class="work-card__tag">Desktop</span>
+          <p class="work-card__visual-name" aria-hidden="true">Pharmacy POS</p>
+        </div>
+        <div class="work-card__foot">
+          <span class="work-card__index">03</span>
+          <div class="work-card__meta">
+            <h3>Pharmacy POS</h3>
+            <p>Electron · SQLite</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-card reveal">
+        <div class="work-card__visual" style="background:linear-gradient(135deg,#1f2a1c,#0a0a0a)">
+          <span class="work-card__tag">Concept</span>
+          <p class="work-card__visual-name" aria-hidden="true">Clinic &amp; Pharmacy Platform</p>
+        </div>
+        <div class="work-card__foot">
+          <span class="work-card__index">04</span>
+          <div class="work-card__meta">
+            <h3>Clinic &amp; Pharmacy Platform</h3>
+            <p>Concept · Angular + NestJS</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-card reveal">
+        <div class="work-card__visual" style="background:linear-gradient(135deg,#22181c,#0a0a0a)">
+          <span class="work-card__tag">Retail</span>
+          <p class="work-card__visual-name" aria-hidden="true">E-Commerce Web App</p>
+        </div>
+        <div class="work-card__foot">
+          <span class="work-card__index">05</span>
+          <div class="work-card__meta">
+            <h3>E-Commerce Web App</h3>
+            <p>React + .NET</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-card reveal">
+        <div class="work-card__visual" style="background:linear-gradient(135deg,#181c24,#0a0a0a)">
+          <span class="work-card__tag">Social</span>
+          <p class="work-card__visual-name" aria-hidden="true">Linked Posts</p>
+        </div>
+        <div class="work-card__foot">
+          <span class="work-card__index">06</span>
+          <div class="work-card__meta">
+            <h3>Linked Posts</h3>
+            <p>React · JWT Auth</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
   </section>
 
   <!-- ============ EDUCATION / PROCESS / QUOTE ============ -->
@@ -142,7 +290,27 @@
       </div>
       <div class="edu-block">
         <p class="edu-block__label">SKILLS</p>
-        <div class="chip-row" id="chip-row"><!-- injected --></div>
+        <div class="chip-row">
+          <span class="chip">C#</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">SQL</span>
+          <span class="chip">React.js</span>
+          <span class="chip">Angular</span>
+          <span class="chip">Redux Toolkit</span>
+          <span class="chip">RxJS</span>
+          <span class="chip">ASP.NET Core Web API</span>
+          <span class="chip">Entity Framework Core</span>
+          <span class="chip">LINQ</span>
+          <span class="chip">RESTful APIs</span>
+          <span class="chip">JWT &amp; Authentication</span>
+          <span class="chip">SQL Server</span>
+          <span class="chip">PostgreSQL (basic)</span>
+          <span class="chip">Git &amp; GitHub</span>
+          <span class="chip">Postman</span>
+          <span class="chip">Docker (fundamentals)</span>
+          <span class="chip">CCNA</span>
+        </div>
         <p class="skills-learning">Currently learning: DevOps and DevSecOps, CI/CD, Azure fundamentals.</p>
       </div>
       <div class="edu-block">
@@ -153,7 +321,13 @@
 
     <div class="triptych__col" id="process" >
       <h3 class="triptych__title">Work Process</h3>
-      <ol class="process-list" id="process-list"><!-- injected --></ol>
+      <ol class="process-list">
+        <li class="process-item reveal"><span class="process-item__num">01</span><div><h4>Understand</h4><p>Read the requirement precisely before touching a single component.</p></div></li>
+        <li class="process-item reveal"><span class="process-item__num">02</span><div><h4>Plan &amp; Architect</h4><p>Sketch the data flow and component structure end to end.</p></div></li>
+        <li class="process-item reveal"><span class="process-item__num">03</span><div><h4>Design UI</h4><p>Build the smallest correct piece — responsive, accessible, first.</p></div></li>
+        <li class="process-item reveal"><span class="process-item__num">04</span><div><h4>Build &amp; Test</h4><p>Wire the API, verify against edge cases, keep the diff clean.</p></div></li>
+        <li class="process-item reveal"><span class="process-item__num">05</span><div><h4>Deploy &amp; Iterate</h4><p>Ship, watch how it's used, tighten what needs tightening.</p></div></li>
+      </ol>
     </div>
 
     <div class="triptych__col triptych__col--quote">
@@ -177,6 +351,21 @@
     <p class="footer__eyebrow">Let's work together</p>
     <h2 class="footer__title">START A<br>CONVERSATION</h2>
     <p class="footer__lede">Open to full-stack&nbsp;.NET roles. Cairo, Giza or remote. Available immediately.</p>
+
+    <div class="contact-quick">
+      <a class="contact-quick__item" href="mailto:omartarek2166@gmail.com">
+        <span class="contact-quick__label">Email</span>
+        <span class="contact-quick__value">omartarek2166@gmail.com</span>
+      </a>
+      <a class="contact-quick__item" href="https://wa.me/201012608454" target="_blank" rel="noopener">
+        <span class="contact-quick__label">WhatsApp</span>
+        <span class="contact-quick__value">+20 101 260 8454</span>
+      </a>
+      <button type="button" class="contact-quick__item contact-quick__copy" id="copy-email" data-email="omartarek2166@gmail.com">
+        <span class="contact-quick__label">Copy</span>
+        <span class="contact-quick__value" id="copy-email-label">Copy email address</span>
+      </button>
+    </div>
   </div>
 
   <div class="footer__form-wrap">
@@ -188,21 +377,21 @@
       <div class="form-row">
         <div class="form-field">
           <label for="cf-name">Name</label>
-          <input type="text" id="cf-name" name="name" placeholder="Your name" required>
+          <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
         </div>
         <div class="form-field">
           <label for="cf-email">Your email</label>
-          <input type="email" id="cf-email" name="email" placeholder="you@example.com" required>
+          <input type="email" id="cf-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
         </div>
       </div>
       <div class="form-field">
         <label for="cf-message">Message</label>
-        <textarea id="cf-message" name="message" rows="4" placeholder="What are you looking to build?" required></textarea>
+        <textarea id="cf-message" name="message" rows="4" placeholder="What are you looking to build?" required aria-describedby="cf-note"></textarea>
       </div>
       <div class="footer__form-foot">
         <button type="submit" class="btn btn--send">
           Send email
-          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <p class="footer__form-note" id="cf-note" aria-live="polite"></p>
       </div>
@@ -229,7 +418,7 @@
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#process">Process</a>
-      <a href="#">Back to top</a>
+      <a href="#top">Back to top</a>
     </div>
   </div>
 
@@ -239,7 +428,7 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="script.js" defer></script>
 </body>
 </html>

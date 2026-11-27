@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://omar-portfolio-self-nu.vercel.app/sitemap.xml
