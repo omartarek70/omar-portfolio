@@ -97,35 +97,23 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
     const RED = 0xe2342b;
     const light = document.documentElement.getAttribute('data-theme') === 'light';
     const INK = light ? 0x1b1815 : 0xf3f1ea;
-    // code-brackets sculpture </> : dark metal bodies + red wireframe skins
+    // thin-line OT monogram sculpture (matches the nav logo): tube O + tube T
     scene.add(new THREE.AmbientLight(0xffffff, 0.35));
     const key = new THREE.PointLight(0xff5a4d, 2.2, 30); key.position.set(4, 3, 5); scene.add(key);
     const rim = new THREE.PointLight(0xffffff, 1.1, 30); rim.position.set(-5, -2, 3); scene.add(rim);
     const shell = new THREE.Group();
     group.add(shell);
-    function chevron(sign) {
-      const sh = new THREE.Shape();
-      sh.moveTo(-1.05 * sign, 0); sh.lineTo(-0.15 * sign, 0.95); sh.lineTo(0.12 * sign, 0.95);
-      sh.lineTo(-0.78 * sign, 0); sh.lineTo(0.12 * sign, -0.95); sh.lineTo(-0.15 * sign, -0.95);
-      sh.closePath();
-      return new THREE.ExtrudeGeometry(sh, { depth: 0.42, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 2 });
-    }
-    const metal = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, metalness: 0.85, roughness: 0.25, flatShading: true });
-    const wire = new THREE.MeshBasicMaterial({ color: RED, wireframe: true, transparent: true, opacity: 0.35 });
-    [[-1.05, 1], [1.05, -1]].forEach(([x, sign]) => {
-      const g = chevron(sign);
-      g.center();
-      const solid = new THREE.Mesh(g, metal);
-      solid.position.x = x;
-      const skin = new THREE.Mesh(g, wire);
-      skin.position.x = x; skin.scale.setScalar(1.06);
-      shell.add(solid); shell.add(skin);
-    });
-    const slash = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.5, 0.42),
-      new THREE.MeshStandardMaterial({ color: RED, metalness: 0.5, roughness: 0.3 }));
-    slash.rotation.z = -0.28;
-    shell.add(slash);
-    shell.scale.setScalar(0.92);
+    const tubeMat = new THREE.MeshStandardMaterial({ color: RED, metalness: 0.75, roughness: 0.28 });
+    const oRing = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.055, 24, 96), tubeMat);
+    oRing.position.set(-0.28, 0, 0);
+    shell.add(oRing);
+    const tBar = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.08, 20), tubeMat);
+    tBar.rotation.z = Math.PI / 2; tBar.position.set(0.78, 0.34, 0);
+    shell.add(tBar);
+    const tStem = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.58, 20), tubeMat);
+    tStem.position.set(0.78, -0.44, 0);
+    shell.add(tStem);
+    shell.scale.setScalar(1.8);
     const core = new THREE.Group(); shell.add(core); // no-op target for the legacy rotation lines
     // orbit rings
     const rings = [];
