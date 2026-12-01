@@ -97,17 +97,36 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
     const RED = 0xe2342b;
     const light = document.documentElement.getAttribute('data-theme') === 'light';
     const INK = light ? 0x1b1815 : 0xf3f1ea;
-    // wireframe shell
-    const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(2.1, 1),
-      new THREE.MeshBasicMaterial({ color: RED, wireframe: true, transparent: true, opacity: 0.32 }));
-    group.add(shell);
-    // lit core
+    // code-brackets sculpture </> : dark metal bodies + red wireframe skins
     scene.add(new THREE.AmbientLight(0xffffff, 0.35));
     const key = new THREE.PointLight(0xff5a4d, 2.2, 30); key.position.set(4, 3, 5); scene.add(key);
     const rim = new THREE.PointLight(0xffffff, 1.1, 30); rim.position.set(-5, -2, 3); scene.add(rim);
-    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 0),
-      new THREE.MeshStandardMaterial({ color: 0x1a1a1a, metalness: 0.85, roughness: 0.25, flatShading: true }));
-    group.add(core);
+    const shell = new THREE.Group();
+    group.add(shell);
+    function chevron(sign) {
+      const sh = new THREE.Shape();
+      sh.moveTo(-1.05 * sign, 0); sh.lineTo(-0.15 * sign, 0.95); sh.lineTo(0.12 * sign, 0.95);
+      sh.lineTo(-0.78 * sign, 0); sh.lineTo(0.12 * sign, -0.95); sh.lineTo(-0.15 * sign, -0.95);
+      sh.closePath();
+      return new THREE.ExtrudeGeometry(sh, { depth: 0.42, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 2 });
+    }
+    const metal = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, metalness: 0.85, roughness: 0.25, flatShading: true });
+    const wire = new THREE.MeshBasicMaterial({ color: RED, wireframe: true, transparent: true, opacity: 0.35 });
+    [[-1.05, 1], [1.05, -1]].forEach(([x, sign]) => {
+      const g = chevron(sign);
+      g.center();
+      const solid = new THREE.Mesh(g, metal);
+      solid.position.x = x;
+      const skin = new THREE.Mesh(g, wire);
+      skin.position.x = x; skin.scale.setScalar(1.06);
+      shell.add(solid); shell.add(skin);
+    });
+    const slash = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.5, 0.42),
+      new THREE.MeshStandardMaterial({ color: RED, metalness: 0.5, roughness: 0.3 }));
+    slash.rotation.z = -0.28;
+    shell.add(slash);
+    shell.scale.setScalar(0.92);
+    const core = new THREE.Group(); shell.add(core); // no-op target for the legacy rotation lines
     // orbit rings
     const rings = [];
     [2.7, 3.15, 3.6].forEach((r, i) => {
@@ -149,7 +168,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
       if (!reduceMotion) {
         clock += 0.016;
         px += (tx - px) * 0.05; py += (ty - py) * 0.05;
-        shell.rotation.y += 0.0028; shell.rotation.x += 0.0011;
+        shell.rotation.y = Math.sin(clock * 0.25) * 0.22; shell.rotation.x = Math.sin(clock * 0.18) * 0.06;
         core.rotation.y -= 0.006; core.rotation.x += 0.003;
         rings.forEach((r, i) => { r.rotation.z += 0.002 * (i + 1) * (i % 2 ? -1 : 1); });
         cubes.forEach((c) => {
