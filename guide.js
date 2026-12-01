@@ -217,19 +217,33 @@
     announced[id] = now;
     show(id, { auto: true });
   }
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var id = en.target.getAttribute("data-guide");
-        if (!id) return;
-        if (en.isIntersecting) {
-          clearTimeout(dwellTimer);
-          dwellTimer = setTimeout(function () { if (loaderDone) tryAnnounce(id); }, 550);
-        }
-      });
-    }, { rootMargin: "-42% 0px -42% 0px", threshold: 0 });
-    document.querySelectorAll("[data-guide]").forEach(function (el) { io.observe(el); });
+  // Announce the section that actually sits at the middle of the viewport
+  // (one timer, re-checked at fire time so text never lags behind the page).
+  var guideEls = Array.prototype.slice.call(document.querySelectorAll("[data-guide]")).filter(function (el) {
+    return el.getAttribute("data-guide").indexOf("p_") !== 0; // project cards speak on click only
+  });
+  function activeSection() {
+    if (window.scrollY < 120) {
+      var first = guideEls[0];
+      return first ? first.getAttribute("data-guide") : null;
+    }
+    var mid = window.innerHeight / 2, best = null, bestArea = Infinity;
+    guideEls.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid && r.height < bestArea) { best = el; bestArea = r.height; }
+    });
+    return best ? best.getAttribute("data-guide") : null;
   }
+  function scheduleCheck() {
+    clearTimeout(dwellTimer);
+    dwellTimer = setTimeout(function () {
+      if (!loaderDone) return;
+      var id = activeSection();
+      if (id) tryAnnounce(id);
+    }, 700);
+  }
+  window.addEventListener("scroll", scheduleCheck, { passive: true });
+  window.addEventListener("resize", scheduleCheck);
 
   // clicking a project card explains it (links stay links)
   document.querySelectorAll('.work-card[data-guide^="p_"]').forEach(function (card) {
