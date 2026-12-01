@@ -86,18 +86,75 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
     renderer.setSize(w, h);
     mount.appendChild(renderer.domElement);
 
-    const geo = new THREE.IcosahedronGeometry(2.1, 0);
-    const mat = new THREE.MeshBasicMaterial({ color: 0xe2342b, wireframe: true, transparent: true, opacity: 0.5 });
-    const mesh = new THREE.Mesh(geo, mat);
-    scene.add(mesh);
+    const group = new THREE.Group();
+    scene.add(group);
+    const RED = 0xe2342b;
+    const light = document.documentElement.getAttribute('data-theme') === 'light';
+    const INK = light ? 0x1b1815 : 0xf3f1ea;
+    // wireframe shell
+    const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(2.1, 1),
+      new THREE.MeshBasicMaterial({ color: RED, wireframe: true, transparent: true, opacity: 0.32 }));
+    group.add(shell);
+    // lit core
+    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+    const key = new THREE.PointLight(0xff5a4d, 2.2, 30); key.position.set(4, 3, 5); scene.add(key);
+    const rim = new THREE.PointLight(0xffffff, 1.1, 30); rim.position.set(-5, -2, 3); scene.add(rim);
+    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 0),
+      new THREE.MeshStandardMaterial({ color: 0x1a1a1a, metalness: 0.85, roughness: 0.25, flatShading: true }));
+    group.add(core);
+    // orbit rings
+    const rings = [];
+    [2.7, 3.15, 3.6].forEach((r, i) => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.012, 8, 120),
+        new THREE.MeshBasicMaterial({ color: i === 1 ? RED : INK, transparent: true, opacity: i === 1 ? 0.7 : 0.25 }));
+      ring.rotation.x = Math.PI / 2 + i * 0.5; ring.rotation.y = i * 0.7;
+      group.add(ring); rings.push(ring);
+    });
+    // floating "code blocks"
+    const cubes = [];
+    for (let i = 0; i < 14; i++) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.22),
+        new THREE.MeshStandardMaterial({ color: i % 3 === 0 ? RED : 0x2a2a2a, metalness: 0.6, roughness: 0.35 }));
+      const ang = (i / 14) * Math.PI * 2, rad = 2.9 + (i % 4) * 0.28;
+      m.userData = { ang, rad, y: (Math.random() - 0.5) * 3.2, sp: 0.15 + Math.random() * 0.25 };
+      group.add(m); cubes.push(m);
+    }
+    // particle halo
+    const N = 260, pos = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const u = Math.random() * 2 - 1, t = Math.random() * Math.PI * 2, r = 3.8 + Math.random() * 1.6;
+      const q = Math.sqrt(1 - u * u);
+      pos[i*3] = r * q * Math.cos(t); pos[i*3+1] = r * u; pos[i*3+2] = r * q * Math.sin(t);
+    }
+    const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: INK, size: 0.03, transparent: true, opacity: 0.6 }));
+    group.add(pts);
+
+    let px = 0, py = 0, tx = 0, ty = 0, sy = 0, clock = 0;
+    window.addEventListener("pointermove", (e) => {
+      tx = (e.clientX / window.innerWidth - 0.5) * 2; ty = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+    window.addEventListener("scroll", () => { sy = Math.min(window.scrollY / 800, 1.5); }, { passive: true });
 
     let raf = null, inView = true;
 
     function frame() {
       raf = null;
       if (!reduceMotion) {
-        mesh.rotation.y += 0.0028;
-        mesh.rotation.x += 0.0011;
+        clock += 0.016;
+        px += (tx - px) * 0.05; py += (ty - py) * 0.05;
+        shell.rotation.y += 0.0028; shell.rotation.x += 0.0011;
+        core.rotation.y -= 0.006; core.rotation.x += 0.003;
+        rings.forEach((r, i) => { r.rotation.z += 0.002 * (i + 1) * (i % 2 ? -1 : 1); });
+        cubes.forEach((c) => {
+          const d = c.userData, a = d.ang + clock * d.sp;
+          c.position.set(Math.cos(a) * d.rad, d.y + Math.sin(clock + d.ang) * 0.15, Math.sin(a) * d.rad);
+          c.rotation.x += 0.01; c.rotation.y += 0.013;
+        });
+        pts.rotation.y += 0.0007;
+        group.rotation.y = px * 0.5 + sy * 1.2;
+        group.rotation.x = py * 0.3;
+        const sc = 0.62 * (1 - Math.min(sy, 1) * 0.12); group.scale.set(sc, sc, sc);
       }
       renderer.render(scene, camera);
       if (inView && pageVisible()) raf = requestAnimationFrame(frame);
@@ -125,10 +182,10 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   }
 
   if (typeof THREE !== "undefined") {
-    (window.requestIdleCallback || window.setTimeout)(start, 200);
+    setTimeout(start, 200);
   } else {
     // three.js is deferred; wait for it without blocking the page.
-    window.addEventListener("load", () => (window.requestIdleCallback || window.setTimeout)(start, 300));
+    window.addEventListener("load", () => setTimeout(start, 300));
   }
 })();
 
@@ -280,3 +337,23 @@ if (jumpLinks.length) {
   setCurrent();
   window.addEventListener("scroll", setCurrent, { passive: true });
 }
+
+/* ============================================================
+   3D TILT — project cards lean toward the pointer (desktop only).
+   ============================================================ */
+(function cardTilt() {
+  if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  document.querySelectorAll(".work-grid > *").forEach((card) => {
+    card.style.transformStyle = "preserve-3d";
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transition = "transform .08s linear";
+      card.style.transform = "perspective(900px) rotateY(" + (x * 10) + "deg) rotateX(" + (-y * 10) + "deg) translateZ(8px)";
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.transition = "transform .5s cubic-bezier(.16,.8,.24,1)";
+      card.style.transform = "";
+    });
+  });
+})();
