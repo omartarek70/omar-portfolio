@@ -79,178 +79,122 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
 (function heroThree() {
   const mount = document.getElementById("hero-3d");
   if (!mount) return;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function start() {
     if (typeof THREE === "undefined") return;
     const w = mount.clientWidth || 400, h = mount.clientHeight || 500;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
-    camera.position.set(0, 0, 7);
+    camera.position.set(0, 0, 6);
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h);
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = document.documentElement.getAttribute('data-theme') === 'light' ? 0.9 : 1.1;
     mount.appendChild(renderer.domElement);
 
-    // studio environment for reflections (PMREM from a tiny scene)
-    const envScene = new THREE.Scene();
-    const envGeo = new THREE.SphereGeometry(30, 24, 16);
-    const envMat = new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true });
-    const pos = envGeo.attributes.position;
-    const colors = [];
-    const cTop = new THREE.Color(0x2a2d33), cBot = new THREE.Color(0x0a0a0c), cRed = new THREE.Color(0x7a120c);
-    for (let i = 0; i < pos.count; i++) {
-      const y = pos.getY(i) / 30;
-      const c = cTop.clone().lerp(cBot, (y + 1) / 2);
-      if (y < -0.25) c.lerp(cRed, Math.min(1, (-y - 0.25) * 1.6) * 0.8); // red glow from below, echoes site palette
-      colors.push(c.r, c.g, c.b);
-    }
-    envGeo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
-    envScene.add(new THREE.Mesh(envGeo, envMat));
-    function softbox(x, y, z, sx, sy, intensity) {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(sx, sy),
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(intensity, intensity, intensity) }));
-      m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m);
-    }
-    softbox(6, 8, 6, 7, 4, 3.4);    // key window
-    softbox(-8, 3, 2, 5, 8, 1.6);   // rim strip
-    softbox(2, -7, 4, 6, 2.5, 0.9); // low bounce
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envMap = pmrem.fromScene(envScene, 0.04).texture;
-
-    scene.add(new THREE.AmbientLight(0xffffff, 0.25));
-    const key = new THREE.PointLight(0xffffff, 1.1, 40); key.position.set(5, 4, 6); scene.add(key);
-    const rim = new THREE.PointLight(0xff5a4a, 1.6, 40); rim.position.set(-6, -3, 4); scene.add(rim);
-    const sparkle = new THREE.PointLight(0xffffff, 2.2, 30); scene.add(sparkle); // orbits for living highlights
-
-    // --- the big liquid drop ---
-    const profile = [];
-    const SEG = 64;
-    for (let i = 0; i <= SEG; i++) {
-      const u = i / SEG;
-      const r = 1.85 * Math.sin(Math.PI * Math.pow(u, 0.62));
-      profile.push(new THREE.Vector2(Math.max(r, 0.001), -1.9 + 3.9 * u));
-    }
-    const dropGeo = new THREE.LatheGeometry(profile, 64);
-    dropGeo.computeVertexNormals();
-    const base = dropGeo.attributes.position.array.slice();
-    const waterMat = new THREE.MeshPhysicalMaterial({
-      color: 0xf4fbff, metalness: 0, roughness: 0.04,
-      transmission: 1.0, thickness: 2.8, ior: 1.33,
-      attenuationColor: new THREE.Color(0x9fd0f5), attenuationDistance: 2.3,
-      clearcoat: 1.0, clearcoatRoughness: 0.06,
-      envMap: envMap, envMapIntensity: document.documentElement.getAttribute('data-theme') === 'light' ? 0.85 : 1.5,
-      specularIntensity: 1.2
-    });
-    const drop = new THREE.Mesh(dropGeo, waterMat);
     const group = new THREE.Group();
-    group.add(drop);
     scene.add(group);
-
-    // soft contact shadow
-    const shC = document.createElement("canvas"); shC.width = shC.height = 256;
-    const sg = shC.getContext("2d");
-    const grad = sg.createRadialGradient(128, 128, 8, 128, 128, 128);
-    grad.addColorStop(0, "rgba(0,0,0,0.42)"); grad.addColorStop(1, "rgba(0,0,0,0)");
-    sg.fillStyle = grad; sg.fillRect(0, 0, 256, 256);
-    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 5.4),
-      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shC), transparent: true, depthWrite: false }));
-    shadow.rotation.x = -Math.PI / 2; shadow.position.y = -2.06; scene.add(shadow);
-
-    // orbiting beads that merge in and out of the main drop
-    const beads = [];
-    const beadMat = waterMat.clone(); beadMat.thickness = 0.9;
-    for (let i = 0; i < 5; i++) {
-      const b = new THREE.Mesh(new THREE.SphereGeometry(0.14 + Math.random() * 0.1, 24, 18), beadMat);
-      b.userData = { a: (i / 5) * Math.PI * 2, r: 2.35 + Math.random() * 0.55, sp: 0.22 + Math.random() * 0.2, yo: (Math.random() - 0.5) * 2.2, state: "orbit", t: 0 };
-      beads.push(b); scene.add(b);
+    const RED = 0xe2342b;
+    const light = document.documentElement.getAttribute('data-theme') === 'light';
+    const INK = light ? 0x1b1815 : 0xf3f1ea;
+    // wireframe shell
+    const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(2.1, 1),
+      new THREE.MeshBasicMaterial({ color: RED, wireframe: true, transparent: true, opacity: 0.32 }));
+    group.add(shell);
+    // lit core
+    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+    const key = new THREE.PointLight(0xff5a4d, 2.2, 30); key.position.set(4, 3, 5); scene.add(key);
+    const rim = new THREE.PointLight(0xffffff, 1.1, 30); rim.position.set(-5, -2, 3); scene.add(rim);
+    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 0),
+      new THREE.MeshStandardMaterial({ color: 0x1a1a1a, metalness: 0.85, roughness: 0.25, flatShading: true }));
+    group.add(core);
+    // orbit rings
+    const rings = [];
+    [2.7, 3.15, 3.6].forEach((r, i) => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.012, 8, 120),
+        new THREE.MeshBasicMaterial({ color: i === 1 ? RED : INK, transparent: true, opacity: i === 1 ? 0.7 : 0.25 }));
+      ring.rotation.x = Math.PI / 2 + i * 0.5; ring.rotation.y = i * 0.7;
+      group.add(ring); rings.push(ring);
+    });
+    // floating "code blocks"
+    const cubes = [];
+    for (let i = 0; i < 14; i++) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.22),
+        new THREE.MeshStandardMaterial({ color: i % 3 === 0 ? RED : 0x2a2a2a, metalness: 0.6, roughness: 0.35 }));
+      const ang = (i / 14) * Math.PI * 2, rad = 2.9 + (i % 4) * 0.28;
+      m.userData = { ang, rad, y: (Math.random() - 0.5) * 3.2, sp: 0.15 + Math.random() * 0.25 };
+      group.add(m); cubes.push(m);
     }
+    // particle halo
+    const N = 260, pos = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const u = Math.random() * 2 - 1, t = Math.random() * Math.PI * 2, r = 3.8 + Math.random() * 1.6;
+      const q = Math.sqrt(1 - u * u);
+      pos[i*3] = r * q * Math.cos(t); pos[i*3+1] = r * u; pos[i*3+2] = r * q * Math.sin(t);
+    }
+    const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: INK, size: 0.03, transparent: true, opacity: 0.6 }));
+    group.add(pts);
 
-    // interaction state
-    let targetRX = 0, targetRY = 0, excite = 0, lastX = null, lastY = null;
+    let px = 0, py = 0, tx = 0, ty = 0, sy = 0, clock = 0;
     window.addEventListener("pointermove", (e) => {
-      const nx = (e.clientX / window.innerWidth) * 2 - 1;
-      const ny = (e.clientY / window.innerHeight) * 2 - 1;
-      targetRY = nx * 0.35; targetRX = ny * 0.22;
-      if (lastX !== null) excite = Math.min(1.6, excite + (Math.abs(e.clientX - lastX) + Math.abs(e.clientY - lastY)) * 0.004);
-      lastX = e.clientX; lastY = e.clientY;
+      tx = (e.clientX / window.innerWidth - 0.5) * 2; ty = (e.clientY / window.innerHeight - 0.5) * 2;
     }, { passive: true });
+    window.addEventListener("scroll", () => { sy = Math.min(window.scrollY / 800, 1.5); }, { passive: true });
 
-    let visible = true;
-    const io = new IntersectionObserver((en) => { visible = en[0].isIntersecting; }, { threshold: 0.02 });
-    io.observe(mount);
+    let raf = null, inView = true;
 
-    const v = new THREE.Vector3();
-    function morph(t) {
-      const p = dropGeo.attributes.position;
-      const amp = 0.10 + excite * 0.16;
-      // drip cycle: every ~6.5s the bottom stretches, releases with a jiggle
-      const cyc = (t % 6.5) / 6.5;
-      const drip = cyc < 0.5 ? Math.sin(cyc * Math.PI * 2) * Math.pow(1 - cyc * 2, 0.4) : Math.sin(cyc * Math.PI * 14) * Math.exp(-(cyc - 0.5) * 9) * 0.35;
-      for (let i = 0; i < p.count; i++) {
-        v.set(base[i * 3], base[i * 3 + 1], base[i * 3 + 2]);
-        const n = Math.sin(v.y * 2.1 + t * 1.7) * Math.sin(v.x * 1.9 + t * 1.3) * Math.sin(v.z * 2.3 + t * 1.1);
-        const n2 = Math.sin(v.y * 4.7 - t * 2.6) * Math.sin(v.x * 4.1 + t * 2.2);
-        const grow = 1 + n * amp * 0.5 + n2 * amp * 0.22;
-        let x = v.x * grow, z = v.z * grow, y = v.y;
-        // surface-tension pull: lower half stretches with drip
-        const lowf = Math.max(0, (-v.y - 0.4) / 1.5);
-        y -= drip * lowf * 0.85;
-        x *= 1 - drip * lowf * 0.18; z *= 1 - drip * lowf * 0.18;
-        p.setXYZ(i, x, y, z);
-      }
-      p.needsUpdate = true;
-      dropGeo.computeVertexNormals();
-      return drip;
-    }
-
-    const clock = new THREE.Clock();
-    let raf = null;
     function frame() {
-      raf = requestAnimationFrame(frame);
-      if (!visible || document.hidden) return;
-      const t = clock.getElapsedTime();
-      excite = Math.max(0, excite - 0.012);
-      const drip = morph(reduced ? t * 0.25 : t);
-      group.rotation.x += (targetRX - group.rotation.x) * 0.05;
-      group.rotation.y += (targetRY + t * 0.05 - group.rotation.y) * 0.05;
-      sparkle.position.set(Math.cos(t * 0.7) * 5, 3 + Math.sin(t * 0.5) * 1.5, Math.sin(t * 0.7) * 5);
-      for (const b of beads) {
-        const u = b.userData;
-        if (u.state === "orbit") {
-          u.a += u.sp * 0.016;
-          b.position.set(Math.cos(u.a) * u.r, u.yo + Math.sin(t * 0.8 + u.a) * 0.25, Math.sin(u.a) * u.r);
-          const s = 1 + Math.sin(t * 3 + u.a * 4) * 0.08; b.scale.set(s, 1 / s, s);
-          if (Math.random() < 0.0018 && !reduced) { u.state = "fall"; u.t = 0; }
-        } else if (u.state === "fall") {
-          u.t += 0.016;
-          b.position.y -= 0.06 + u.t * 0.05;
-          b.scale.y = Math.min(1.8, b.scale.y + 0.05); b.scale.x = b.scale.z = Math.max(0.6, b.scale.x - 0.02);
-          if (b.position.y < -2.0) { u.state = "merge"; u.t = 0; b.visible = false; drop.scale.setScalar(1.045); }
-        } else if (u.state === "merge") {
-          u.t += 0.016;
-          drop.scale.setScalar(1 + Math.sin(Math.min(u.t * 6, Math.PI)) * 0.045);
-          if (u.t > 1.2) { u.state = "orbit"; u.a = Math.random() * Math.PI * 2; b.visible = true; b.scale.set(1, 1, 1); drop.scale.setScalar(1); }
-        }
+      raf = null;
+      if (!reduceMotion) {
+        clock += 0.016;
+        px += (tx - px) * 0.05; py += (ty - py) * 0.05;
+        shell.rotation.y += 0.0028; shell.rotation.x += 0.0011;
+        core.rotation.y -= 0.006; core.rotation.x += 0.003;
+        rings.forEach((r, i) => { r.rotation.z += 0.002 * (i + 1) * (i % 2 ? -1 : 1); });
+        cubes.forEach((c) => {
+          const d = c.userData, a = d.ang + clock * d.sp;
+          c.position.set(Math.cos(a) * d.rad, d.y + Math.sin(clock + d.ang) * 0.15, Math.sin(a) * d.rad);
+          c.rotation.x += 0.01; c.rotation.y += 0.013;
+        });
+        pts.rotation.y += 0.0007;
+        group.rotation.y = px * 0.5 + sy * 1.2;
+        group.rotation.x = py * 0.3;
+        const sc = 0.62 * (1 - Math.min(sy, 1) * 0.12); group.scale.set(sc, sc, sc);
       }
       renderer.render(scene, camera);
+      if (inView && pageVisible()) raf = requestAnimationFrame(frame);
     }
-    frame();
+    function play() {
+      if (raf === null && inView && pageVisible()) raf = requestAnimationFrame(frame);
+    }
+    function pause() {
+      if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
+    }
+    play();
+
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      inView ? play() : pause();
+    }, { threshold: 0 }).observe(mount);
+    document.addEventListener("visibilitychange", () => (pageVisible() ? play() : pause()));
 
     window.addEventListener("resize", () => {
-      const w2 = mount.clientWidth || 400, h2 = mount.clientHeight || 500;
-      camera.aspect = w2 / h2; camera.updateProjectionMatrix();
-      renderer.setSize(w2, h2);
+      const nw = mount.clientWidth || w, nh = mount.clientHeight || h;
+      camera.aspect = nw / nh; camera.updateProjectionMatrix();
+      renderer.setSize(nw, nh);
+      if (raf === null) renderer.render(scene, camera);
     });
   }
 
-  if (document.readyState === "complete" || document.readyState === "interactive") start();
-  else document.addEventListener("DOMContentLoaded", start);
+  if (typeof THREE !== "undefined") {
+    setTimeout(start, 200);
+  } else {
+    // three.js is deferred; wait for it without blocking the page.
+    window.addEventListener("load", () => setTimeout(start, 300));
+  }
 })();
+
 
 /* Rain that turns into code: drops fall with gravity, merge mid-air, splash and
    splatter on the water shape / portrait / floor, and where they land they
@@ -273,7 +217,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   const GRAV = 1500; // px/s^2
 
   let W = 0, H = 0, dpr = 1;
-  let colliders = { drop: null, portrait: null };
+  let colliders = { portrait: null };
 
   function measure() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -282,13 +226,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
     canvas.style.width = W + "px"; canvas.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const hr = hero.getBoundingClientRect();
-    const ph = hero.querySelector(".hero__photo");
     const pic = hero.querySelector(".hero__photo picture");
-    if (ph) {
-      const r = ph.getBoundingClientRect();
-      const cx = r.left - hr.left + r.width / 2, cy = r.top - hr.top + r.height * 0.52;
-      colliders.drop = { x: cx, y: cy, r: Math.min(r.width, r.height) * 0.46 };
-    }
     if (pic) {
       const r = pic.getBoundingClientRect();
       colliders.portrait = { x0: r.left - hr.left, y0: r.top - hr.top, x1: r.right - hr.left, y1: r.bottom - hr.top };
@@ -297,7 +235,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   measure();
   window.addEventListener("resize", measure);
 
-  const drops = [], splats = [], glyphs = [], ripples = [];
+  const drops = [], splats = [], glyphs = [];
 
   function spawn() {
     if (drops.length >= MAX_DROPS) return;
@@ -361,16 +299,9 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
         }
       }
       let hit = null;
-      const c = colliders.drop;
-      if (c) { const dx = d.x - c.x, dy = d.y - c.y; if (dx * dx + dy * dy < c.r * c.r) hit = "water"; }
       const pr = colliders.portrait;
       if (!hit && pr && d.x > pr.x0 && d.x < pr.x1 && d.y > pr.y0 && d.y < pr.y1) hit = "portrait";
       if (!hit && d.y > H - 8) hit = "floor";
-      if (hit === "water") {
-        ripples.push({ x: d.x, y: d.y, r: d.r * 2, life: 1 });
-        toGlyphs(d.x, d.y, 2, 6);
-        drops.splice(i, 1); continue;
-      }
       if (hit === "portrait") { splash(d.x, d.y, d.r); toGlyphs(d.x, d.y, 2, 14); drops.splice(i, 1); continue; }
       if (hit === "floor") {
         if (d.r > 3.4 && d.vy > 500) { // one bounce for fat fast drops
@@ -397,15 +328,6 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
       if (s.life <= 0 || s.y > H) { splats.splice(i, 1); continue; }
       ctx.fillStyle = themeInk(0.7 * s.life);
       const sr = s.r * s.life; if (sr > 0 && isFinite(sr)) { ctx.beginPath(); ctx.arc(s.x, s.y, sr, 0, Math.PI * 2); ctx.fill(); }
-    }
-
-    // ripple rings on the water shape
-    for (let i = ripples.length - 1; i >= 0; i--) {
-      const r = ripples[i];
-      r.r += 60 * dt; r.life -= dt * 1.6;
-      if (r.life <= 0) { ripples.splice(i, 1); continue; }
-      ctx.strokeStyle = themeInk(0.5 * r.life); ctx.lineWidth = 1.2;
-      if (r.r > 0 && isFinite(r.r)) { ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); ctx.stroke(); }
     }
 
     // code glyphs fall on and fade
