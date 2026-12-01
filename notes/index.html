@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +10,9 @@
 <meta name="theme-color" content="#f2ede2" media="(prefers-color-scheme: light)">
 <meta name="google-site-verification" content="V5SGjXXRrb2TFNhkaFvxrTcFkFrPlDNboLu8UUaGyCE">
 <link rel="canonical" href="https://omar-portfolio-self-nu.vercel.app/notes/">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omar Tarek">
@@ -34,6 +36,19 @@
   } catch (e) {}
 </script>
 
+<script>
+  try {
+    var L = localStorage.getItem("ot-lang");
+    if (!L) { var n = (navigator.language || "en").slice(0,2).toLowerCase(); L = ["ar","en","fr","de","es","it","tr","zh"].indexOf(n) >= 0 ? n : "en"; }
+    document.documentElement.setAttribute("lang", L);
+    document.documentElement.setAttribute("dir", L === "ar" ? "rtl" : "ltr");
+    if (L === "ar") {
+      var f = document.createElement("link"); f.rel = "stylesheet";
+      f.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap";
+      document.head.appendChild(f);
+    }
+  } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -42,64 +57,64 @@
 </head>
 <body data-theme="dark">
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="misc.skip">Skip to content</a>
 
 <div class="noise-overlay" aria-hidden="true"></div>
 <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
 <header class="nav" id="nav">
-  <a href="/" class="nav__mark">OT<span class="nav__dot">.</span></a>
+  <a href="/" class="nav__mark" aria-label="Omar Tarek - home"><img src="/assets/ot-mark.png" alt="OT" class="nav__mark-img"></a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="/">Home</a>
-    <a href="/projects/">Work</a>
-    <a href="/about/">About</a>
-    <a href="/notes/" aria-current="page">Writing</a>
-    <a href="/contact/">Contact</a>
+    <a href="/" data-i18n="nav.home">Home</a>
+    <a href="/projects/" data-i18n="nav.work">Work</a>
+    <a href="/about/" data-i18n="nav.about">About</a>
+    <a href="/notes/" aria-current="page" data-i18n="nav.writing">Writing</a>
+    <a href="/contact/" data-i18n="nav.contact">Contact</a>
   </nav>
   <div class="nav__actions">
-    <button id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light mode" aria-pressed="false">
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light mode" data-i18n-aria="misc.theme" aria-pressed="false">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
     </button>
-    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    <button class="nav__burger" id="nav-burger" aria-label="Open menu" data-i18n-aria="misc.menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
 </header>
 
 <div class="mobile-menu" id="mobile-menu" inert>
-  <a href="/">Home</a>
-  <a href="/projects/">Work</a>
-  <a href="/about/">About</a>
-  <a href="/notes/" aria-current="page">Writing</a>
-  <a href="/contact/">Contact</a>
+  <a href="/" data-i18n="nav.home">Home</a>
+  <a href="/projects/" data-i18n="nav.work">Work</a>
+  <a href="/about/" data-i18n="nav.about">About</a>
+  <a href="/notes/" aria-current="page" data-i18n="nav.writing">Writing</a>
+  <a href="/contact/" data-i18n="nav.contact">Contact</a>
 </div>
 
 <main id="main">
-  <header class="page-head">
-    <p class="page-head__eyebrow">Writing</p>
-    <h1 class="page-head__title">Notes</h1>
-    <p class="page-head__lede">Short pieces on things I've built and the decisions behind them. No tutorials, no hot takes — just what the work taught me.</p>
+  <header class="page-head" data-guide="notes_head">
+    <p class="page-head__eyebrow" data-i18n="nav.writing">Writing</p>
+    <h1 class="page-head__title" data-i18n="notes.title">Notes</h1>
+    <p class="page-head__lede" data-i18n="notes.lede">Short pieces on things I've built and the decisions behind them. No tutorials, no hot takes — just what the work taught me.</p>
   </header>
 
   <section class="section section--flush" id="notes">
     <div class="notes-list">
-      <article class="note reveal">
+      <article class="note reveal" data-guide="notes_n1">
         <p class="note__meta">FreshCart</p>
-        <h2 class="note__title">What a grocery storefront teaches you about cart state</h2>
+        <h2 class="note__title" data-i18n="notes.n1_title">What a grocery storefront teaches you about cart state</h2>
         <div class="note__body">
-        <p>A cart looks like a list. It behaves like a small accounting system, and the first time I built one properly, that gap is what cost me time.</p>
-        <p>FreshCart is a grocery storefront in Next.js and Tailwind: products, categories and brands on one side, then the cart, checkout and orders, with login and registration around all of it. The catalogue was the easy part. A product is a row; a category is a relationship; both fit a schema without arguing.</p>
-        <p>The cart is where the design starts to matter. Every line needs a quantity, a price that was true when it was added, and a rule for what happens when the same product is added twice. Checkout then has to survive a cart that changed in another tab, and an order has to be a record of what was actually bought, not a pointer to whatever the catalogue says today.</p>
-        <p>The lesson I keep: decide early whether the cart is a view of the catalogue or its own stored thing. Everything downstream, from pricing to order history, follows that one decision.</p>
+        <p data-i18n="notes.n1_p1">A cart looks like a list. It behaves like a small accounting system, and the first time I built one properly, that gap is what cost me time.</p>
+        <p data-i18n="notes.n1_p2">FreshCart is a grocery storefront in Next.js and Tailwind: products, categories and brands on one side, then the cart, checkout and orders, with login and registration around all of it. The catalogue was the easy part. A product is a row; a category is a relationship; both fit a schema without arguing.</p>
+        <p data-i18n="notes.n1_p3">The cart is where the design starts to matter. Every line needs a quantity, a price that was true when it was added, and a rule for what happens when the same product is added twice. Checkout then has to survive a cart that changed in another tab, and an order has to be a record of what was actually bought, not a pointer to whatever the catalogue says today.</p>
+        <p data-i18n="notes.n1_p4">The lesson I keep: decide early whether the cart is a view of the catalogue or its own stored thing. Everything downstream, from pricing to order history, follows that one decision.</p>
         </div>
       </article>
-      <article class="note reveal">
+      <article class="note reveal" data-guide="notes_n2">
         <p class="note__meta">ERP</p>
-        <h2 class="note__title">Splitting an ERP into modules that don't leak</h2>
+        <h2 class="note__title" data-i18n="notes.n2_title">Splitting an ERP into modules that don't leak</h2>
         <div class="note__body">
-        <p>An ERP system is a set of modules that all want the same data, which is exactly why the boundaries have to be drawn before the first screen is built.</p>
-        <p>On the Angular and ASP.NET Core build, the work split naturally into a front end of typed modules talking to RESTful APIs, and a SQL Server schema designed up front. Angular is comfortable here: a module per area, services behind it, and the API as the only way in.</p>
-        <p>What made the difference was treating the database as the source of truth for the shape of things, and the API as the only door. Once a screen had to go through an endpoint, the modules stopped reaching into each other, and a change in one area stopped breaking another.</p>
-        <p>The honest cost is up-front work. Modeling relationships before you have a UI feels slow, and it is slower for the first week. It pays back the first time a requirement changes and you find the change lives in one table and one endpoint instead of five screens.</p>
+        <p data-i18n="notes.n2_p1">An ERP system is a set of modules that all want the same data, which is exactly why the boundaries have to be drawn before the first screen is built.</p>
+        <p data-i18n="notes.n2_p2">On the Angular and ASP.NET Core build, the work split naturally into a front end of typed modules talking to RESTful APIs, and a SQL Server schema designed up front. Angular is comfortable here: a module per area, services behind it, and the API as the only way in.</p>
+        <p data-i18n="notes.n2_p3">What made the difference was treating the database as the source of truth for the shape of things, and the API as the only door. Once a screen had to go through an endpoint, the modules stopped reaching into each other, and a change in one area stopped breaking another.</p>
+        <p data-i18n="notes.n2_p4">The honest cost is up-front work. Modeling relationships before you have a UI feels slow, and it is slower for the first week. It pays back the first time a requirement changes and you find the change lives in one table and one endpoint instead of five screens.</p>
         </div>
       </article>
     </div>
@@ -109,26 +124,26 @@
 <footer class="footer footer--compact">
   <div class="footer__grid">
     <div class="footer__col">
-      <p class="footer__col-title">Direct</p>
+      <p class="footer__col-title" data-i18n="foot.direct">Direct</p>
       <a href="mailto:omartarek2166@gmail.com">omartarek2166@gmail.com</a>
       <a href="https://wa.me/201012608454" target="_blank" rel="noopener">+20 101 260 8454 — WhatsApp</a>
-      <a href="/assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download>Download CV</a>
-      <p class="footer__loc">Beni Suef, Egypt</p>
+      <a href="/assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download data-i18n="misc.cv">Download CV</a>
+      <p class="footer__loc" data-i18n="foot.loc">Beni Suef, Egypt</p>
     </div>
     <div class="footer__col">
-      <p class="footer__col-title">Elsewhere</p>
+      <p class="footer__col-title" data-i18n="foot.elsewhere">Elsewhere</p>
       <a href="https://github.com/omartarek70" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/omar-tarek-b2413a223" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.instagram.com/omartarekqq" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/share/1DYjX2455V/" target="_blank" rel="noopener">Facebook</a>
     </div>
     <div class="footer__col">
-      <p class="footer__col-title">Site</p>
-      <a href="/projects/">Work</a>
-      <a href="/about/">About</a>
-      <a href="/about/#certifications">Credentials</a>
-      <a href="/notes/">Writing</a>
-      <a href="/contact/">Contact</a>
+      <p class="footer__col-title" data-i18n="foot.site">Site</p>
+      <a href="/projects/" data-i18n="nav.work">Work</a>
+      <a href="/about/" data-i18n="nav.about">About</a>
+      <a href="/about/#certifications" data-i18n="foot.creds">Credentials</a>
+      <a href="/notes/" data-i18n="nav.writing">Writing</a>
+      <a href="/contact/" data-i18n="nav.contact">Contact</a>
     </div>
   </div>
 
@@ -139,6 +154,16 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="/i18n/core.js" defer></script>
+<script src="/i18n/en.js" defer></script>
+<script src="/i18n/ar.js" defer></script>
+<script src="/i18n/fr.js" defer></script>
+<script src="/i18n/de.js" defer></script>
+<script src="/i18n/es.js" defer></script>
+<script src="/i18n/it.js" defer></script>
+<script src="/i18n/tr.js" defer></script>
+<script src="/i18n/zh.js" defer></script>
 <script src="/script.js" defer></script>
+<script src="/guide.js" defer></script>
 </body>
 </html>

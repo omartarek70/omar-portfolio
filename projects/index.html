@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projects | Omar Tarek — Full-Stack .NET Developer</title>
-<meta name="description" content="Public projects by Omar Tarek: a Next.js grocery storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular tutoring site and a nutrition app.">
+<meta name="description" content="Public projects by Omar Tarek: a Next.js grocery storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular tutoring site, a nutrition app, and five multi-page brand sites.">
 <meta name="author" content="Omar Tarek">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f2ede2" media="(prefers-color-scheme: light)">
 <meta name="google-site-verification" content="V5SGjXXRrb2TFNhkaFvxrTcFkFrPlDNboLu8UUaGyCE">
 <link rel="canonical" href="https://omar-portfolio-self-nu.vercel.app/projects/">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omar Tarek">
 <meta property="og:title" content="Projects | Omar Tarek — Full-Stack .NET Developer">
-<meta property="og:description" content="Public projects by Omar Tarek: a Next.js grocery storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular tutoring site and a nutrition app.">
+<meta property="og:description" content="Public projects by Omar Tarek: a Next.js grocery storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular tutoring site, a nutrition app, and five multi-page brand sites.">
 <meta property="og:url" content="https://omar-portfolio-self-nu.vercel.app/projects/">
 <meta property="og:image" content="https://omar-portfolio-self-nu.vercel.app/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +25,7 @@
 <meta property="og:image:alt" content="Omar Tarek, Full-Stack .NET Developer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Projects | Omar Tarek — Full-Stack .NET Developer">
-<meta name="twitter:description" content="Public projects by Omar Tarek: a Next.js grocery storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular tutoring site and a nutrition app.">
+<meta name="twitter:description" content="Public projects by Omar Tarek: a Next.js grocery storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular tutoring site, a nutrition app, and five multi-page brand sites.">
 <meta name="twitter:image" content="https://omar-portfolio-self-nu.vercel.app/assets/og-cover.png">
 
 <script>
@@ -34,6 +36,19 @@
   } catch (e) {}
 </script>
 
+<script>
+  try {
+    var L = localStorage.getItem("ot-lang");
+    if (!L) { var n = (navigator.language || "en").slice(0,2).toLowerCase(); L = ["ar","en","fr","de","es","it","tr","zh"].indexOf(n) >= 0 ? n : "en"; }
+    document.documentElement.setAttribute("lang", L);
+    document.documentElement.setAttribute("dir", L === "ar" ? "rtl" : "ltr");
+    if (L === "ar") {
+      var f = document.createElement("link"); f.rel = "stylesheet";
+      f.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap";
+      document.head.appendChild(f);
+    }
+  } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -42,61 +57,61 @@
 </head>
 <body data-theme="dark">
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="misc.skip">Skip to content</a>
 
 <div class="noise-overlay" aria-hidden="true"></div>
 <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
 <header class="nav" id="nav">
-  <a href="/" class="nav__mark">OT<span class="nav__dot">.</span></a>
+  <a href="/" class="nav__mark" aria-label="Omar Tarek - home"><img src="/assets/ot-mark.png" alt="OT" class="nav__mark-img"></a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="/">Home</a>
-    <a href="/projects/" aria-current="page">Work</a>
-    <a href="/about/">About</a>
-    <a href="/notes/">Writing</a>
-    <a href="/contact/">Contact</a>
+    <a href="/" data-i18n="nav.home">Home</a>
+    <a href="/projects/" aria-current="page" data-i18n="nav.work">Work</a>
+    <a href="/about/" data-i18n="nav.about">About</a>
+    <a href="/notes/" data-i18n="nav.writing">Writing</a>
+    <a href="/contact/" data-i18n="nav.contact">Contact</a>
   </nav>
   <div class="nav__actions">
-    <button id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light mode" aria-pressed="false">
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light mode" data-i18n-aria="misc.theme" aria-pressed="false">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
     </button>
-    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    <button class="nav__burger" id="nav-burger" aria-label="Open menu" data-i18n-aria="misc.menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
 </header>
 
 <div class="mobile-menu" id="mobile-menu" inert>
-  <a href="/">Home</a>
-  <a href="/projects/" aria-current="page">Work</a>
-  <a href="/about/">About</a>
-  <a href="/notes/">Writing</a>
-  <a href="/contact/">Contact</a>
+  <a href="/" data-i18n="nav.home">Home</a>
+  <a href="/projects/" aria-current="page" data-i18n="nav.work">Work</a>
+  <a href="/about/" data-i18n="nav.about">About</a>
+  <a href="/notes/" data-i18n="nav.writing">Writing</a>
+  <a href="/contact/" data-i18n="nav.contact">Contact</a>
 </div>
 
 <main id="main">
-  <header class="page-head">
-    <p class="page-head__eyebrow">Portfolio</p>
-    <h1 class="page-head__title">Selected Work</h1>
-    <p class="page-head__lede">Thirteen public builds: a Next.js storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular tutoring site and a nutrition app. Every card links to the code and to a live demo; the SaaS demos run on a mock of their API, and each card says so.</p>
+  <header class="page-head" data-guide="projects_head">
+    <p class="page-head__eyebrow" data-i18n="projects.eyebrow">Portfolio</p>
+    <h1 class="page-head__title" data-i18n="home.work_title">Selected Work</h1>
+    <p class="page-head__lede" data-i18n="projects.lede">Eighteen public builds: a Next.js storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular tutoring site, a nutrition app, and five multi-page brand sites. Every card links to the code and to a live demo; the SaaS demos run on a mock of their API, and each card says so.</p>
   </header>
 
   <section class="section section--flush" id="work">
     <div class="section__head section__head--bare">
-      <a class="section__all" href="https://github.com/omartarek70" target="_blank" rel="noopener">More on GitHub
+      <a class="section__all" href="https://github.com/omartarek70" target="_blank" rel="noopener"><span data-i18n="projects.more">More on GitHub</span>
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
     <div class="work-grid">
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_freshcart">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/freshcart.webp" alt="FreshCart storefront home page" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">Retail</span>
+          <span class="work-card__tag" data-i18n="proj.freshcart.tag">Retail</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">01</span>
           <div class="work-card__meta">
             <h3><a href="https://omar-tareq.vercel.app" target="_blank" rel="noopener">FreshCart</a></h3>
-            <p>Grocery storefront in Next.js and Tailwind: products, categories, brands, cart, checkout, orders, and login and registration.</p>
+            <p data-i18n="proj.freshcart.desc">Grocery storefront in Next.js and Tailwind: products, categories, brands, cart, checkout, orders, and login and registration.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -104,16 +119,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/omar-tareq" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_gympulse">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/gympulse.webp" alt="GymPulse retention and revenue reports" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">SaaS demo</span>
+          <span class="work-card__tag" data-i18n="proj.gympulse.tag">SaaS demo</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">02</span>
           <div class="work-card__meta">
             <h3><a href="https://gympulse-green.vercel.app" target="_blank" rel="noopener">GymPulse</a></h3>
-            <p>Gym and fitness management: front desk check-in, memberships, freezes, class booking with a waitlist and retention reports. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.</p>
+            <p data-i18n="proj.gympulse.desc">Gym and fitness management: front desk check-in, memberships, freezes, class booking with a waitlist and retention reports. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -121,16 +136,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/gympulse" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_dinedesk">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/dinedesk.webp" alt="DineDesk sales and margin reports" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">SaaS demo</span>
+          <span class="work-card__tag" data-i18n="proj.dinedesk.tag">SaaS demo</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">03</span>
           <div class="work-card__meta">
             <h3><a href="https://dinedesk-tau.vercel.app" target="_blank" rel="noopener">DineDesk</a></h3>
-            <p>Restaurant and cafe management: floor plan, orders, kitchen display, reservations, split bills and owner reports. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.</p>
+            <p data-i18n="proj.dinedesk.desc">Restaurant and cafe management: floor plan, orders, kitchen display, reservations, split bills and owner reports. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -138,16 +153,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/dinedesk" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_smartpos">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/smartpos.webp" alt="SmartPOS point of sale with a cart" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">SaaS demo</span>
+          <span class="work-card__tag" data-i18n="proj.smartpos.tag">SaaS demo</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">04</span>
           <div class="work-card__meta">
             <h3><a href="https://smartpos-eight-alpha.vercel.app" target="_blank" rel="noopener">SmartPOS</a></h3>
-            <p>Retail POS and ERP for furniture, clothing and wholesale shops: point of sale, inventory, purchases, customer debts and reports. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API, offline sales included.</p>
+            <p data-i18n="proj.smartpos.desc">Retail POS and ERP for furniture, clothing and wholesale shops: point of sale, inventory, purchases, customer debts and reports. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API, offline sales included.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -155,16 +170,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/smartpos" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_cliniccare">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/cliniccare.webp" alt="ClinicCare appointments list" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">SaaS demo</span>
+          <span class="work-card__tag" data-i18n="proj.cliniccare.tag">SaaS demo</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">05</span>
           <div class="work-card__meta">
             <h3><a href="https://cliniccare-seven.vercel.app" target="_blank" rel="noopener">ClinicCare</a></h3>
-            <p>Clinic management: appointments with check-in, patient files, billing and reminders. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.</p>
+            <p data-i18n="proj.cliniccare.desc">Clinic management: appointments with check-in, patient files, billing and reminders. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -172,16 +187,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/cliniccare" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_servicedesk">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/servicedesk.webp" alt="ServiceDesk operations dashboard" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">SaaS demo</span>
+          <span class="work-card__tag" data-i18n="proj.servicedesk.tag">SaaS demo</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">06</span>
           <div class="work-card__meta">
             <h3><a href="https://servicedesk-khaki.vercel.app" target="_blank" rel="noopener">ServiceDesk</a></h3>
-            <p>Maintenance operations: customer requests, dispatcher assignment, technician visits with parts, and a customer signature to close the job. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.</p>
+            <p data-i18n="proj.servicedesk.desc">Maintenance operations: customer requests, dispatcher assignment, technician visits with parts, and a customer signature to close the job. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -189,16 +204,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/servicedesk" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_propertyhub">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/propertyhub.webp" alt="PropertyHub management dashboard" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">SaaS demo</span>
+          <span class="work-card__tag" data-i18n="proj.propertyhub.tag">SaaS demo</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">07</span>
           <div class="work-card__meta">
             <h3><a href="https://propertyhub-nine-puce.vercel.app" target="_blank" rel="noopener">PropertyHub</a></h3>
-            <p>Property management: units, leases with renewals, rent collection with arrears, maintenance requests and owner statements. Angular front end; the live demo runs on a TypeScript mock of the API with seeded data.</p>
+            <p data-i18n="proj.propertyhub.desc">Property management: units, leases with renewals, rent collection with arrears, maintenance requests and owner statements. Angular front end; the live demo runs on a TypeScript mock of the API with seeded data.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -206,16 +221,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/propertyhub" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_fleetflow">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/fleetflow.webp" alt="FleetFlow logistics dashboard" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">SaaS demo</span>
+          <span class="work-card__tag" data-i18n="proj.fleetflow.tag">SaaS demo</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">08</span>
           <div class="work-card__meta">
             <h3><a href="https://fleetflow-drab.vercel.app" target="_blank" rel="noopener">FleetFlow</a></h3>
-            <p>Logistics workspace: shipments with enforced status transitions, driver and vehicle assignment with capacity checks, a live dashboard and public tracking. Angular front end; the live demo runs on a TypeScript mock of the API with seeded data.</p>
+            <p data-i18n="proj.fleetflow.desc">Logistics workspace: shipments with enforced status transitions, driver and vehicle assignment with capacity checks, a live dashboard and public tracking. Angular front end; the live demo runs on a TypeScript mock of the API with seeded data.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -223,16 +238,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/fleetflow" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_peopledesk">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/peopledesk.webp" alt="PeopleDesk payroll run with deductions and net pay" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">SaaS demo</span>
+          <span class="work-card__tag" data-i18n="proj.peopledesk.tag">SaaS demo</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">09</span>
           <div class="work-card__meta">
             <h3><a href="https://peopledesk-delta.vercel.app" target="_blank" rel="noopener">PeopleDesk</a></h3>
-            <p>HR and payroll: employee records, leave requests with balances and approvals, attendance, and monthly payroll runs that produce payslips. React front end; the live demo runs on a TypeScript mock of the API with seeded data, and its tax brackets are demo values.</p>
+            <p data-i18n="proj.peopledesk.desc">HR and payroll: employee records, leave requests with balances and approvals, attendance, and monthly payroll runs that produce payslips. React front end; the live demo runs on a TypeScript mock of the API with seeded data, and its tax brackets are demo values.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -240,16 +255,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/peopledesk" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_rentride">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/rentride.webp" alt="RentRide bookings list with statuses and deposits" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">SaaS demo</span>
+          <span class="work-card__tag" data-i18n="proj.rentride.tag">SaaS demo</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">10</span>
           <div class="work-card__meta">
             <h3><a href="https://rentride-alpha.vercel.app" target="_blank" rel="noopener">RentRide</a></h3>
-            <p>Car rental and fleet: availability search across a twelve-car fleet, bookings with licence and overlap checks, pickup and return with fee and deposit settlement, and maintenance blocks. React and Vite front end; the live demo runs on a TypeScript mock of the API, and the repo carries the real ASP.NET Core backend.</p>
+            <p data-i18n="proj.rentride.desc">Car rental and fleet: availability search across a twelve-car fleet, bookings with licence and overlap checks, pickup and return with fee and deposit settlement, and maintenance blocks. React and Vite front end; the live demo runs on a TypeScript mock of the API, and the repo carries the real ASP.NET Core backend.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -257,16 +272,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/rentride" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_edudesk">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/edudesk.webp" alt="EduDesk course roster with attendance, payments and balances" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">SaaS demo</span>
+          <span class="work-card__tag" data-i18n="proj.edudesk.tag">SaaS demo</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">11</span>
           <div class="work-card__meta">
             <h3><a href="https://edudesk-one.vercel.app" target="_blank" rel="noopener">EduDesk</a></h3>
-            <p>School and training center: courses with capacity and weekly schedules, enrollment with clash checks, installment payments, withdrawals with refunds, and class attendance with a per-student rate. React and Vite front end; the live demo runs on a TypeScript mock of the API, and the repo carries the real ASP.NET Core backend.</p>
+            <p data-i18n="proj.edudesk.desc">School and training center: courses with capacity and weekly schedules, enrollment with clash checks, installment payments, withdrawals with refunds, and class attendance with a per-student rate. React and Vite front end; the live demo runs on a TypeScript mock of the API, and the repo carries the real ASP.NET Core backend.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -274,16 +289,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/edudesk" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_physics">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/physics.webp" alt="Sign-in screen of the physics tutoring site" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">Angular</span>
+          <span class="work-card__tag" data-i18n="proj.physics.tag">Angular</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">12</span>
           <div class="work-card__meta">
             <h3><a href="https://omartarek-nine.vercel.app" target="_blank" rel="noopener">Physics Tutoring Site</a></h3>
-            <p>Tutoring site in Angular 20: login and registration, guarded routes, grade and subject pages, and a booking flow for first, second and third secondary. The demo opens on the sign-in screen.</p>
+            <p data-i18n="proj.physics.desc">Tutoring site in Angular 20: login and registration, guarded routes, grade and subject pages, and a booking flow for first, second and third secondary. The demo opens on the sign-in screen.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -291,16 +306,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/omartarek" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_nutriplan">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/nutriplan.webp" alt="NutriPlan recipes screen" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">Web app</span>
+          <span class="work-card__tag" data-i18n="proj.nutriplan.tag">Web app</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">13</span>
           <div class="work-card__meta">
             <h3><a href="https://omartarek70.github.io/omar/" target="_blank" rel="noopener">NutriPlan</a></h3>
-            <p>Nutrition app in plain HTML, CSS and JavaScript: recipes by cuisine and meal type, a product scanner section, a food log and a member profile.</p>
+            <p data-i18n="proj.nutriplan.desc">Nutrition app in plain HTML, CSS and JavaScript: recipes by cuisine and meal type, a product scanner section, a food log and a member profile.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -308,16 +323,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/omar" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_archstone">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/archstone.webp" alt="Archstone studio site home page with a full-bleed architectural hero" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">Multi-page site</span>
+          <span class="work-card__tag" data-i18n="proj.archstone.tag">Multi-page site</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">14</span>
           <div class="work-card__meta">
             <h3><a href="https://archstone-build.vercel.app" target="_blank" rel="noopener">Archstone</a></h3>
-            <p>Design and build studio, rebuilt as a full Next.js 16 multi-page site: 20 pages, including four service detail pages, a project archive with case studies, pricing, a journal, FAQ, careers and contact. Static export with an app router, scroll reveals and an accessible accordion. Original brand, copy and code.</p>
+            <p data-i18n="proj.archstone.desc">Design and build studio, rebuilt as a full Next.js 16 multi-page site: 20 pages, including four service detail pages, a project archive with case studies, pricing, a journal, FAQ, careers and contact. Static export with an app router, scroll reveals and an accessible accordion. Original brand, copy and code.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -325,16 +340,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/archstone-build" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_aevum">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/aevum.webp" alt="Aevum watch house home page with a full-bleed movement macro" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">Multi-page site</span>
+          <span class="work-card__tag" data-i18n="proj.aevum.tag">Multi-page site</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">15</span>
           <div class="work-card__meta">
             <h3><a href="https://aevum-timepieces.vercel.app" target="_blank" rel="noopener">Aevum</a></h3>
-            <p>Mechanical watch house, rebuilt as a full Next.js 16 multi-page site: 20 pages, with a detail page for each of four calibres, the pinned scroll-driven exploded movement anatomy, the atelier, servicing, journal, FAQ and contact. Original brand, copy and code.</p>
+            <p data-i18n="proj.aevum.desc">Mechanical watch house, rebuilt as a full Next.js 16 multi-page site: 20 pages, with a detail page for each of four calibres, the pinned scroll-driven exploded movement anatomy, the atelier, servicing, journal, FAQ and contact. Original brand, copy and code.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -342,16 +357,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/aevum-timepieces" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_nocturne">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/nocturne.webp" alt="Nocturne perfume house home page with a dark cinematic hero" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">Multi-page site</span>
+          <span class="work-card__tag" data-i18n="proj.nocturne.tag">Multi-page site</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">16</span>
           <div class="work-card__meta">
             <h3><a href="https://nocturne-parfum.vercel.app" target="_blank" rel="noopener">Nocturne</a></h3>
-            <p>Dark cinematic perfume house, rebuilt as a full Next.js 16 multi-page site: 20 pages, with a detail page for each of four extraits, the notes pyramid, the blending ritual, sampling, journal, FAQ and contact. Original brand, copy and code.</p>
+            <p data-i18n="proj.nocturne.desc">Dark cinematic perfume house, rebuilt as a full Next.js 16 multi-page site: 20 pages, with a detail page for each of four extraits, the notes pyramid, the blending ritual, sampling, journal, FAQ and contact. Original brand, copy and code.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -359,16 +374,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/nocturne-parfum" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_solenne">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/solenne.webp" alt="Maison Solenne jewellery home page with a gold-on-black spotlight hero" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">Multi-page site</span>
+          <span class="work-card__tag" data-i18n="proj.solenne.tag">Multi-page site</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">17</span>
           <div class="work-card__meta">
             <h3><a href="https://solenne-jewels.vercel.app" target="_blank" rel="noopener">Maison Solenne</a></h3>
-            <p>Fine jewellery maison, rebuilt as a full Next.js 16 multi-page site: 20 pages, with a page for each of four collections, the annotated centrepiece ring, the atelier, bespoke commissions, journal and an appointment contact page. Original brand, copy and code.</p>
+            <p data-i18n="proj.solenne.desc">Fine jewellery maison, rebuilt as a full Next.js 16 multi-page site: 20 pages, with a page for each of four collections, the annotated centrepiece ring, the atelier, bespoke commissions, journal and an appointment contact page. Original brand, copy and code.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -376,16 +391,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/solenne-jewels" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_daydrift">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/daydrift.webp" alt="Daydrift planner home page with a calm sage hero and phone mockup" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">Multi-page site</span>
+          <span class="work-card__tag" data-i18n="proj.daydrift.tag">Multi-page site</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">18</span>
           <div class="work-card__meta">
             <h3><a href="https://daydrift-app.vercel.app" target="_blank" rel="noopener">Daydrift</a></h3>
-            <p>Calm day-planner app, rebuilt as a full Next.js 16 multi-page site: 14 pages, with a page for each of four features, how it works, pricing, journal posts, help and contact, plus an animated FAQ accordion and a working contact form layout. Original brand, copy and code.</p>
+            <p data-i18n="proj.daydrift.desc">Calm day-planner app, rebuilt as a full Next.js 16 multi-page site: 14 pages, with a page for each of four features, how it works, pricing, journal posts, help and contact, plus an animated FAQ accordion and a working contact form layout. Original brand, copy and code.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -396,30 +411,30 @@
     </div>
   </section>
 
-  <section class="cta-band">
+  <section class="cta-band" data-guide="cta">
     <div class="cta-band__inner">
       <div>
-        <p class="footer__eyebrow">Let's work together</p>
-        <h2 class="cta-band__title">START A<br>CONVERSATION</h2>
+        <p class="footer__eyebrow" data-i18n="cta.eyebrow">Let's work together</p>
+        <h2 class="cta-band__title" data-i18n-html="cta.title">START A<br>CONVERSATION</h2>
       </div>
       <div class="cta-band__right">
-        <p class="cta-band__lede">Open to full-stack&nbsp;.NET roles. Cairo, Giza or remote. Available immediately.</p>
+        <p class="cta-band__lede" data-i18n="cta.lede">Open to full-stack&nbsp;.NET roles. Cairo, Giza or remote. Available immediately.</p>
         
       <div class="contact-quick">
         <a class="contact-quick__item" href="mailto:omartarek2166@gmail.com">
-          <span class="contact-quick__label">Email</span>
+          <span class="contact-quick__label" data-i18n="cta.email">Email</span>
           <span class="contact-quick__value">omartarek2166@gmail.com</span>
         </a>
         <a class="contact-quick__item" href="https://wa.me/201012608454" target="_blank" rel="noopener">
-          <span class="contact-quick__label">WhatsApp</span>
+          <span class="contact-quick__label" data-i18n="cta.wa">WhatsApp</span>
           <span class="contact-quick__value">+20 101 260 8454</span>
         </a>
         <button type="button" class="contact-quick__item contact-quick__copy" id="copy-email" data-email="omartarek2166@gmail.com">
-          <span class="contact-quick__label">Copy</span>
-          <span class="contact-quick__value" id="copy-email-label">Copy email address</span>
+          <span class="contact-quick__label" data-i18n="cta.copy">Copy</span>
+          <span class="contact-quick__value" id="copy-email-label" data-i18n="cta.copy_value">Copy email address</span>
         </button>
       </div>
-        <a class="btn btn--send" href="/contact/">Send a message
+        <a class="btn btn--send" href="/contact/"><span data-i18n="cta.send">Send a message</span>
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
@@ -431,26 +446,26 @@
 <footer class="footer footer--compact">
   <div class="footer__grid">
     <div class="footer__col">
-      <p class="footer__col-title">Direct</p>
+      <p class="footer__col-title" data-i18n="foot.direct">Direct</p>
       <a href="mailto:omartarek2166@gmail.com">omartarek2166@gmail.com</a>
       <a href="https://wa.me/201012608454" target="_blank" rel="noopener">+20 101 260 8454 — WhatsApp</a>
-      <a href="/assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download>Download CV</a>
-      <p class="footer__loc">Beni Suef, Egypt</p>
+      <a href="/assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download data-i18n="misc.cv">Download CV</a>
+      <p class="footer__loc" data-i18n="foot.loc">Beni Suef, Egypt</p>
     </div>
     <div class="footer__col">
-      <p class="footer__col-title">Elsewhere</p>
+      <p class="footer__col-title" data-i18n="foot.elsewhere">Elsewhere</p>
       <a href="https://github.com/omartarek70" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/omar-tarek-b2413a223" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.instagram.com/omartarekqq" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/share/1DYjX2455V/" target="_blank" rel="noopener">Facebook</a>
     </div>
     <div class="footer__col">
-      <p class="footer__col-title">Site</p>
-      <a href="/projects/">Work</a>
-      <a href="/about/">About</a>
-      <a href="/about/#certifications">Credentials</a>
-      <a href="/notes/">Writing</a>
-      <a href="/contact/">Contact</a>
+      <p class="footer__col-title" data-i18n="foot.site">Site</p>
+      <a href="/projects/" data-i18n="nav.work">Work</a>
+      <a href="/about/" data-i18n="nav.about">About</a>
+      <a href="/about/#certifications" data-i18n="foot.creds">Credentials</a>
+      <a href="/notes/" data-i18n="nav.writing">Writing</a>
+      <a href="/contact/" data-i18n="nav.contact">Contact</a>
     </div>
   </div>
 
@@ -461,6 +476,16 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="/i18n/core.js" defer></script>
+<script src="/i18n/en.js" defer></script>
+<script src="/i18n/ar.js" defer></script>
+<script src="/i18n/fr.js" defer></script>
+<script src="/i18n/de.js" defer></script>
+<script src="/i18n/es.js" defer></script>
+<script src="/i18n/it.js" defer></script>
+<script src="/i18n/tr.js" defer></script>
+<script src="/i18n/zh.js" defer></script>
 <script src="/script.js" defer></script>
+<script src="/guide.js" defer></script>
 </body>
 </html>

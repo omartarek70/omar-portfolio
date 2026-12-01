@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +10,9 @@
 <meta name="theme-color" content="#f2ede2" media="(prefers-color-scheme: light)">
 <meta name="google-site-verification" content="V5SGjXXRrb2TFNhkaFvxrTcFkFrPlDNboLu8UUaGyCE">
 <link rel="canonical" href="https://omar-portfolio-self-nu.vercel.app/contact/">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omar Tarek">
@@ -34,6 +36,19 @@
   } catch (e) {}
 </script>
 
+<script>
+  try {
+    var L = localStorage.getItem("ot-lang");
+    if (!L) { var n = (navigator.language || "en").slice(0,2).toLowerCase(); L = ["ar","en","fr","de","es","it","tr","zh"].indexOf(n) >= 0 ? n : "en"; }
+    document.documentElement.setAttribute("lang", L);
+    document.documentElement.setAttribute("dir", L === "ar" ? "rtl" : "ltr");
+    if (L === "ar") {
+      var f = document.createElement("link"); f.rel = "stylesheet";
+      f.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap";
+      document.head.appendChild(f);
+    }
+  } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -42,48 +57,48 @@
 </head>
 <body data-theme="dark">
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="misc.skip">Skip to content</a>
 
 <div class="noise-overlay" aria-hidden="true"></div>
 <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
 <header class="nav" id="nav">
-  <a href="/" class="nav__mark">OT<span class="nav__dot">.</span></a>
+  <a href="/" class="nav__mark" aria-label="Omar Tarek - home"><img src="/assets/ot-mark.png" alt="OT" class="nav__mark-img"></a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="/">Home</a>
-    <a href="/projects/">Work</a>
-    <a href="/about/">About</a>
-    <a href="/notes/">Writing</a>
-    <a href="/contact/" aria-current="page">Contact</a>
+    <a href="/" data-i18n="nav.home">Home</a>
+    <a href="/projects/" data-i18n="nav.work">Work</a>
+    <a href="/about/" data-i18n="nav.about">About</a>
+    <a href="/notes/" data-i18n="nav.writing">Writing</a>
+    <a href="/contact/" aria-current="page" data-i18n="nav.contact">Contact</a>
   </nav>
   <div class="nav__actions">
-    <button id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light mode" aria-pressed="false">
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light mode" data-i18n-aria="misc.theme" aria-pressed="false">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
     </button>
-    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    <button class="nav__burger" id="nav-burger" aria-label="Open menu" data-i18n-aria="misc.menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
 </header>
 
 <div class="mobile-menu" id="mobile-menu" inert>
-  <a href="/">Home</a>
-  <a href="/projects/">Work</a>
-  <a href="/about/">About</a>
-  <a href="/notes/">Writing</a>
-  <a href="/contact/" aria-current="page">Contact</a>
+  <a href="/" data-i18n="nav.home">Home</a>
+  <a href="/projects/" data-i18n="nav.work">Work</a>
+  <a href="/about/" data-i18n="nav.about">About</a>
+  <a href="/notes/" data-i18n="nav.writing">Writing</a>
+  <a href="/contact/" aria-current="page" data-i18n="nav.contact">Contact</a>
 </div>
 
 <main id="main">
-  <header class="page-head">
-    <p class="page-head__eyebrow">Let's work together</p>
-    <h1 class="page-head__title">Start A<br>Conversation</h1>
-    <p class="page-head__lede">Open to full-stack&nbsp;.NET roles. Cairo, Giza or remote. Available immediately.</p>
+  <header class="page-head" data-guide="contact_head">
+    <p class="page-head__eyebrow" data-i18n="cta.eyebrow">Let's work together</p>
+    <h1 class="page-head__title" data-i18n-html="contact.title">Start A<br>Conversation</h1>
+    <p class="page-head__lede" data-i18n="cta.lede">Open to full-stack&nbsp;.NET roles. Cairo, Giza or remote. Available immediately.</p>
   </header>
 
-  <section class="section section--tight" id="contact">
+  <section class="section section--tight" id="contact" data-guide="contact_form">
     <div class="contact-page__grid">
       <div>
-        <p class="footer__col-title">Direct</p>
+        <p class="footer__col-title" data-i18n="foot.direct">Direct</p>
         
       <div class="contact-quick">
         <a class="contact-quick__item" href="mailto:omartarek2166@gmail.com">
@@ -99,37 +114,37 @@
           <span class="contact-quick__value" id="copy-email-label">Copy email address</span>
         </button>
       </div>
-        <p class="skills-learning">Beni Suef, Egypt · usually replies the same day.</p>
+        <p class="skills-learning" data-i18n="contact.note">Beni Suef, Egypt · usually replies the same day.</p>
       </div>
 
       <div class="footer__form-wrap footer__form-wrap--inline">
         <div class="footer__form-head">
-          <p class="footer__col-title">Send a message</p>
-          <p class="footer__form-sub">This opens your email app with the message ready. No mail app? Write to omartarek2166@gmail.com or message me on WhatsApp.</p>
+          <p class="footer__col-title" data-i18n="cta.send">Send a message</p>
+          <p class="footer__form-sub" data-i18n="contact.form_sub">This opens your email app with the message ready. No mail app? Write to omartarek2166@gmail.com or message me on WhatsApp.</p>
         </div>
         <form class="footer__form" id="contact-form" novalidate>
           <div class="form-row">
             <div class="form-field">
-              <label for="cf-name">Name</label>
-              <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
+              <label for="cf-name" data-i18n="contact.name">Name</label>
+              <input type="text" id="cf-name" name="name" placeholder="Your name" data-i18n-ph="contact.name_ph" autocomplete="name" required>
             </div>
             <div class="form-field">
-              <label for="cf-email">Your email</label>
+              <label for="cf-email" data-i18n="contact.email">Your email</label>
               <input type="email" id="cf-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
             </div>
           </div>
           <div class="form-field">
-            <label for="cf-message">Message</label>
-            <textarea id="cf-message" name="message" rows="5" placeholder="What are you looking to build?" required aria-describedby="cf-note"></textarea>
+            <label for="cf-message" data-i18n="contact.msg">Message</label>
+            <textarea id="cf-message" name="message" rows="5" placeholder="What are you looking to build?" data-i18n-ph="contact.msg_ph" required aria-describedby="cf-note"></textarea>
           </div>
           <div class="footer__form-foot">
             <button type="submit" class="btn btn--send">
-              Send email
+              <span data-i18n="contact.send">Send email</span>
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <p class="footer__form-note" id="cf-note" aria-live="polite"></p>
           </div>
-          <p class="form-hint">Nothing is sent from this page. The button opens your email app with the message already written — you press send there.</p>
+          <p class="form-hint" data-i18n="contact.hint">Nothing is sent from this page. The button opens your email app with the message already written — you press send there.</p>
         </form>
       </div>
     </div>
@@ -139,26 +154,26 @@
 <footer class="footer footer--compact">
   <div class="footer__grid">
     <div class="footer__col">
-      <p class="footer__col-title">Direct</p>
+      <p class="footer__col-title" data-i18n="foot.direct">Direct</p>
       <a href="mailto:omartarek2166@gmail.com">omartarek2166@gmail.com</a>
       <a href="https://wa.me/201012608454" target="_blank" rel="noopener">+20 101 260 8454 — WhatsApp</a>
-      <a href="/assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download>Download CV</a>
-      <p class="footer__loc">Beni Suef, Egypt</p>
+      <a href="/assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download data-i18n="misc.cv">Download CV</a>
+      <p class="footer__loc" data-i18n="foot.loc">Beni Suef, Egypt</p>
     </div>
     <div class="footer__col">
-      <p class="footer__col-title">Elsewhere</p>
+      <p class="footer__col-title" data-i18n="foot.elsewhere">Elsewhere</p>
       <a href="https://github.com/omartarek70" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/omar-tarek-b2413a223" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.instagram.com/omartarekqq" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/share/1DYjX2455V/" target="_blank" rel="noopener">Facebook</a>
     </div>
     <div class="footer__col">
-      <p class="footer__col-title">Site</p>
-      <a href="/projects/">Work</a>
-      <a href="/about/">About</a>
-      <a href="/about/#certifications">Credentials</a>
-      <a href="/notes/">Writing</a>
-      <a href="/contact/">Contact</a>
+      <p class="footer__col-title" data-i18n="foot.site">Site</p>
+      <a href="/projects/" data-i18n="nav.work">Work</a>
+      <a href="/about/" data-i18n="nav.about">About</a>
+      <a href="/about/#certifications" data-i18n="foot.creds">Credentials</a>
+      <a href="/notes/" data-i18n="nav.writing">Writing</a>
+      <a href="/contact/" data-i18n="nav.contact">Contact</a>
     </div>
   </div>
 
@@ -169,6 +184,16 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="/i18n/core.js" defer></script>
+<script src="/i18n/en.js" defer></script>
+<script src="/i18n/ar.js" defer></script>
+<script src="/i18n/fr.js" defer></script>
+<script src="/i18n/de.js" defer></script>
+<script src="/i18n/es.js" defer></script>
+<script src="/i18n/it.js" defer></script>
+<script src="/i18n/tr.js" defer></script>
+<script src="/i18n/zh.js" defer></script>
 <script src="/script.js" defer></script>
+<script src="/guide.js" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +10,9 @@
 <meta name="theme-color" content="#f2ede2" media="(prefers-color-scheme: light)">
 <meta name="google-site-verification" content="V5SGjXXRrb2TFNhkaFvxrTcFkFrPlDNboLu8UUaGyCE">
 <link rel="canonical" href="https://omar-portfolio-self-nu.vercel.app/">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omar Tarek">
@@ -34,6 +36,19 @@
   } catch (e) {}
 </script>
 
+<script>
+  try {
+    var L = localStorage.getItem("ot-lang");
+    if (!L) { var n = (navigator.language || "en").slice(0,2).toLowerCase(); L = ["ar","en","fr","de","es","it","tr","zh"].indexOf(n) >= 0 ? n : "en"; }
+    document.documentElement.setAttribute("lang", L);
+    document.documentElement.setAttribute("dir", L === "ar" ? "rtl" : "ltr");
+    if (L === "ar") {
+      var f = document.createElement("link"); f.rel = "stylesheet";
+      f.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap";
+      document.head.appendChild(f);
+    }
+  } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -43,58 +58,58 @@
 </head>
 <body data-theme="dark">
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="misc.skip">Skip to content</a>
 
 <div class="noise-overlay" aria-hidden="true"></div>
 <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
 <header class="nav" id="nav">
-  <a href="/" class="nav__mark">OT<span class="nav__dot">.</span></a>
+  <a href="/" class="nav__mark" aria-label="Omar Tarek - home"><img src="/assets/ot-mark.png" alt="OT" class="nav__mark-img"></a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="/" aria-current="page">Home</a>
-    <a href="/projects/">Work</a>
-    <a href="/about/">About</a>
-    <a href="/notes/">Writing</a>
-    <a href="/contact/">Contact</a>
+    <a href="/" aria-current="page" data-i18n="nav.home">Home</a>
+    <a href="/projects/" data-i18n="nav.work">Work</a>
+    <a href="/about/" data-i18n="nav.about">About</a>
+    <a href="/notes/" data-i18n="nav.writing">Writing</a>
+    <a href="/contact/" data-i18n="nav.contact">Contact</a>
   </nav>
   <div class="nav__actions">
-    <button id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light mode" aria-pressed="false">
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light mode" data-i18n-aria="misc.theme" aria-pressed="false">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
     </button>
-    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    <button class="nav__burger" id="nav-burger" aria-label="Open menu" data-i18n-aria="misc.menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
 </header>
 
 <div class="mobile-menu" id="mobile-menu" inert>
-  <a href="/" aria-current="page">Home</a>
-  <a href="/projects/">Work</a>
-  <a href="/about/">About</a>
-  <a href="/notes/">Writing</a>
-  <a href="/contact/">Contact</a>
+  <a href="/" aria-current="page" data-i18n="nav.home">Home</a>
+  <a href="/projects/" data-i18n="nav.work">Work</a>
+  <a href="/about/" data-i18n="nav.about">About</a>
+  <a href="/notes/" data-i18n="nav.writing">Writing</a>
+  <a href="/contact/" data-i18n="nav.contact">Contact</a>
 </div>
 
 <main id="main">
 
-  <section class="hero" id="hero">
+  <section class="hero" id="hero" data-guide="hero">
     <p class="hero__bgtext" aria-hidden="true">DEVELOPER</p>
 
     <div class="hero__inner">
       <div class="hero__left">
-        <p class="hero__hello">Hello, I'm</p>
-        <h1 class="hero__name">OMAR<br>TAREK</h1>
-        <p class="hero__role">FULL-STACK .NET DEVELOPER<br>ASP.NET CORE · C# · SQL SERVER</p>
-        <p class="hero__desc">
+        <p class="hero__hello" data-i18n="home.hello">Hello, I'm</p>
+        <h1 class="hero__name" data-i18n-html="home.name">OMAR<br>TAREK</h1>
+        <p class="hero__role" data-i18n-html="home.role">FULL-STACK .NET DEVELOPER<br>ASP.NET CORE · C# · SQL SERVER</p>
+        <p class="hero__desc" data-i18n="home.desc">
           I build web applications end to end: React and Angular front ends on ASP.NET&nbsp;Core Web APIs and SQL Server. One year of building my own projects, CCNA certified, and currently going deeper into DevOps and DevSecOps.
         </p>
         <a class="hero__avail" href="/contact/">
-          <span class="hero__avail-dot"></span> Open to full-stack .NET roles. Cairo, Giza or remote.
+          <span class="hero__avail-dot"></span> <span data-i18n="home.avail">Open to full-stack .NET roles. Cairo, Giza or remote.</span>
         </a>
 
         <div class="hero__cta">
           <a class="btn btn--cv" href="/assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download>
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3l3-3M3 12.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Download CV
+            <span data-i18n="misc.cv">Download CV</span>
           </a>
           <a class="btn btn--ghost" href="https://www.linkedin.com/in/omar-tarek-b2413a223" target="_blank" rel="noopener">
             LinkedIn
@@ -115,39 +130,39 @@
       <div class="hero__stats">
         <div class="stat">
           <span class="stat__num">2026</span>
-          <span class="stat__label">B.ED.<br>MATHEMATICS</span>
+          <span class="stat__label" data-i18n-html="home.stat1">B.ED.<br>MATHEMATICS</span>
         </div>
         <div class="stat">
           <span class="stat__num">18</span>
-          <span class="stat__label">PUBLIC<br>PROJECTS</span>
+          <span class="stat__label" data-i18n-html="home.stat2">PUBLIC<br>PROJECTS</span>
         </div>
         <div class="stat">
           <span class="stat__num">3</span>
-          <span class="stat__label">CERTIFICATIONS<br>CCNA · AUC · ROUTE</span>
+          <span class="stat__label" data-i18n-html="home.stat3">CERTIFICATIONS<br>CCNA · AUC · ROUTE</span>
         </div>
       </div>
     </div>
   </section>
 
 
-  <section class="section" id="work">
+  <section class="section" id="work" data-guide="work">
     <div class="section__head">
-      <h2 class="section__title">Selected Work</h2>
-      <a class="section__all" href="/projects/">All projects
+      <h2 class="section__title" data-i18n="home.work_title">Selected Work</h2>
+      <a class="section__all" href="/projects/"><span data-i18n="home.all">All projects</span>
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
     <div class="work-grid">
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_freshcart">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/freshcart.webp" alt="FreshCart storefront home page" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">Retail</span>
+          <span class="work-card__tag" data-i18n="proj.freshcart.tag">Retail</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">01</span>
           <div class="work-card__meta">
             <h3><a href="https://omar-tareq.vercel.app" target="_blank" rel="noopener">FreshCart</a></h3>
-            <p>Grocery storefront in Next.js and Tailwind: products, categories, brands, cart, checkout, orders, and login and registration.</p>
+            <p data-i18n="proj.freshcart.desc">Grocery storefront in Next.js and Tailwind: products, categories, brands, cart, checkout, orders, and login and registration.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -155,16 +170,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/omar-tareq" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_gympulse">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/gympulse.webp" alt="GymPulse retention and revenue reports" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">SaaS demo</span>
+          <span class="work-card__tag" data-i18n="proj.gympulse.tag">SaaS demo</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">02</span>
           <div class="work-card__meta">
             <h3><a href="https://gympulse-green.vercel.app" target="_blank" rel="noopener">GymPulse</a></h3>
-            <p>Gym and fitness management: front desk check-in, memberships, freezes, class booking with a waitlist and retention reports. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.</p>
+            <p data-i18n="proj.gympulse.desc">Gym and fitness management: front desk check-in, memberships, freezes, class booking with a waitlist and retention reports. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -172,16 +187,16 @@
           <a class="work-card__repo" href="https://github.com/omartarek70/gympulse" target="_blank" rel="noopener">Code<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="work-card reveal">
+      <article class="work-card reveal" data-guide="p_dinedesk">
         <div class="work-card__visual work-card__visual--shot">
           <img class="work-card__shot" src="/assets/shots/dinedesk.webp" alt="DineDesk sales and margin reports" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="work-card__tag">SaaS demo</span>
+          <span class="work-card__tag" data-i18n="proj.dinedesk.tag">SaaS demo</span>
         </div>
         <div class="work-card__foot">
           <span class="work-card__index">03</span>
           <div class="work-card__meta">
             <h3><a href="https://dinedesk-tau.vercel.app" target="_blank" rel="noopener">DineDesk</a></h3>
-            <p>Restaurant and cafe management: floor plan, orders, kitchen display, reservations, split bills and owner reports. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.</p>
+            <p data-i18n="proj.dinedesk.desc">Restaurant and cafe management: floor plan, orders, kitchen display, reservations, split bills and owner reports. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.</p>
           </div>
         </div>
         <div class="work-card__links">
@@ -192,70 +207,70 @@
     </div>
   </section>
 
-  <section class="about-teaser">
+  <section class="about-teaser" data-guide="about_teaser">
     <div class="about-teaser__grid">
       <div>
-        <p class="footer__eyebrow">About</p>
-        <h2 class="about-teaser__title">FULL-STACK,<br>END TO END</h2>
+        <p class="footer__eyebrow" data-i18n="home.about_eyebrow">About</p>
+        <h2 class="about-teaser__title" data-i18n-html="home.about_title">FULL-STACK,<br>END TO END</h2>
       </div>
       <div>
-        <p>Full-stack .NET developer with a year of building my own web applications end to end: React and Angular front ends backed by ASP.NET Core Web APIs and SQL Server.</p>
-        <p>Trained in front-end development at the American University in Cairo and full-stack .NET at Route Academy; CCNA certified. I write clean, structured code, and a maths background is what I reach for when a problem gets abstract.</p>
-        <a class="section__all" href="/about/">More about me
+        <p data-i18n="home.about_p1">Full-stack .NET developer with a year of building my own web applications end to end: React and Angular front ends backed by ASP.NET Core Web APIs and SQL Server.</p>
+        <p data-i18n="home.about_p2">Trained in front-end development at the American University in Cairo and full-stack .NET at Route Academy; CCNA certified. I write clean, structured code, and a maths background is what I reach for when a problem gets abstract.</p>
+        <a class="section__all" href="/about/"><span data-i18n="home.about_more">More about me</span>
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="section section--tight" id="looking">
+  <section class="section section--tight" id="looking" data-guide="looking">
     <div class="section__head">
-      <h2 class="section__title">What I'm Looking For</h2>
+      <h2 class="section__title" data-i18n="home.looking_title">What I'm Looking For</h2>
     </div>
     <div class="looking-grid">
       <div class="looking reveal">
-        <p class="looking__label">Role</p>
-        <p class="looking__value">Full-stack .NET developer</p>
-        <p class="looking__note">ASP.NET Core back ends with React or Angular front ends.</p>
+        <p class="looking__label" data-i18n="home.look1_label">Role</p>
+        <p class="looking__value" data-i18n="home.look1_value">Full-stack .NET developer</p>
+        <p class="looking__note" data-i18n="home.look1_note">ASP.NET Core back ends with React or Angular front ends.</p>
       </div>
       <div class="looking reveal">
-        <p class="looking__label">Location</p>
-        <p class="looking__value">Cairo, Giza or remote</p>
-        <p class="looking__note">Onsite or hybrid in Cairo and Giza, remote from anywhere.</p>
+        <p class="looking__label" data-i18n="home.look2_label">Location</p>
+        <p class="looking__value" data-i18n="home.look2_value">Cairo, Giza or remote</p>
+        <p class="looking__note" data-i18n="home.look2_note">Onsite or hybrid in Cairo and Giza, remote from anywhere.</p>
       </div>
       <div class="looking reveal">
-        <p class="looking__label">Availability</p>
-        <p class="looking__value">Available immediately</p>
-        <p class="looking__note">Full-time, on a team that reviews code and ships.</p>
+        <p class="looking__label" data-i18n="home.look3_label">Availability</p>
+        <p class="looking__value" data-i18n="home.look3_value">Available immediately</p>
+        <p class="looking__note" data-i18n="home.look3_note">Full-time, on a team that reviews code and ships.</p>
       </div>
     </div>
   </section>
 
 
-  <section class="cta-band">
+  <section class="cta-band" data-guide="cta">
     <div class="cta-band__inner">
       <div>
-        <p class="footer__eyebrow">Let's work together</p>
-        <h2 class="cta-band__title">START A<br>CONVERSATION</h2>
+        <p class="footer__eyebrow" data-i18n="cta.eyebrow">Let's work together</p>
+        <h2 class="cta-band__title" data-i18n-html="cta.title">START A<br>CONVERSATION</h2>
       </div>
       <div class="cta-band__right">
-        <p class="cta-band__lede">Open to full-stack&nbsp;.NET roles. Cairo, Giza or remote. Available immediately.</p>
+        <p class="cta-band__lede" data-i18n="cta.lede">Open to full-stack&nbsp;.NET roles. Cairo, Giza or remote. Available immediately.</p>
         
       <div class="contact-quick">
         <a class="contact-quick__item" href="mailto:omartarek2166@gmail.com">
-          <span class="contact-quick__label">Email</span>
+          <span class="contact-quick__label" data-i18n="cta.email">Email</span>
           <span class="contact-quick__value">omartarek2166@gmail.com</span>
         </a>
         <a class="contact-quick__item" href="https://wa.me/201012608454" target="_blank" rel="noopener">
-          <span class="contact-quick__label">WhatsApp</span>
+          <span class="contact-quick__label" data-i18n="cta.wa">WhatsApp</span>
           <span class="contact-quick__value">+20 101 260 8454</span>
         </a>
         <button type="button" class="contact-quick__item contact-quick__copy" id="copy-email" data-email="omartarek2166@gmail.com">
-          <span class="contact-quick__label">Copy</span>
-          <span class="contact-quick__value" id="copy-email-label">Copy email address</span>
+          <span class="contact-quick__label" data-i18n="cta.copy">Copy</span>
+          <span class="contact-quick__value" id="copy-email-label" data-i18n="cta.copy_value">Copy email address</span>
         </button>
       </div>
-        <a class="btn btn--send" href="/contact/">Send a message
+        <a class="btn btn--send" href="/contact/"><span data-i18n="cta.send">Send a message</span>
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
@@ -267,26 +282,26 @@
 <footer class="footer footer--compact">
   <div class="footer__grid">
     <div class="footer__col">
-      <p class="footer__col-title">Direct</p>
+      <p class="footer__col-title" data-i18n="foot.direct">Direct</p>
       <a href="mailto:omartarek2166@gmail.com">omartarek2166@gmail.com</a>
       <a href="https://wa.me/201012608454" target="_blank" rel="noopener">+20 101 260 8454 — WhatsApp</a>
-      <a href="/assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download>Download CV</a>
-      <p class="footer__loc">Beni Suef, Egypt</p>
+      <a href="/assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download data-i18n="misc.cv">Download CV</a>
+      <p class="footer__loc" data-i18n="foot.loc">Beni Suef, Egypt</p>
     </div>
     <div class="footer__col">
-      <p class="footer__col-title">Elsewhere</p>
+      <p class="footer__col-title" data-i18n="foot.elsewhere">Elsewhere</p>
       <a href="https://github.com/omartarek70" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/omar-tarek-b2413a223" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.instagram.com/omartarekqq" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/share/1DYjX2455V/" target="_blank" rel="noopener">Facebook</a>
     </div>
     <div class="footer__col">
-      <p class="footer__col-title">Site</p>
-      <a href="/projects/">Work</a>
-      <a href="/about/">About</a>
-      <a href="/about/#certifications">Credentials</a>
-      <a href="/notes/">Writing</a>
-      <a href="/contact/">Contact</a>
+      <p class="footer__col-title" data-i18n="foot.site">Site</p>
+      <a href="/projects/" data-i18n="nav.work">Work</a>
+      <a href="/about/" data-i18n="nav.about">About</a>
+      <a href="/about/#certifications" data-i18n="foot.creds">Credentials</a>
+      <a href="/notes/" data-i18n="nav.writing">Writing</a>
+      <a href="/contact/" data-i18n="nav.contact">Contact</a>
     </div>
   </div>
 
@@ -296,7 +311,17 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.147.0/three.min.js" defer></script>
+<script src="/i18n/core.js" defer></script>
+<script src="/i18n/en.js" defer></script>
+<script src="/i18n/ar.js" defer></script>
+<script src="/i18n/fr.js" defer></script>
+<script src="/i18n/de.js" defer></script>
+<script src="/i18n/es.js" defer></script>
+<script src="/i18n/it.js" defer></script>
+<script src="/i18n/tr.js" defer></script>
+<script src="/i18n/zh.js" defer></script>
 <script src="/script.js" defer></script>
+<script src="/guide.js" defer></script>
 </body>
 </html>
