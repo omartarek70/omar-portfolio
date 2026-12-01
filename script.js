@@ -221,7 +221,8 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   const GLYPHS = "{}</>;=()[]01+-*#$&".split("");
   const isMobile = window.matchMedia("(max-width: 720px)").matches;
   const MAX_DROPS = isMobile ? 26 : 60;
-  const GRAV = 1500; // px/s^2
+  const GRAV = 480; // px/s^2 (slow, gentle rain)
+  const SPLAT_GRAV = 900;
 
   let W = 0, H = 0, dpr = 1;
   let colliders = { portrait: null };
@@ -248,7 +249,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
     if (drops.length >= MAX_DROPS) return;
     drops.push({
       x: Math.random() * W, y: -20,
-      vx: (Math.random() - 0.5) * 30, vy: 120 + Math.random() * 160,
+      vx: (Math.random() - 0.5) * 30, vy: 40 + Math.random() * 70,
       r: 1.6 + Math.random() * 2.4
     });
   }
@@ -290,7 +291,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
     if (dt > 0.05) dt = 0.05;
     ctx.clearRect(0, 0, W, H);
 
-    if (Math.random() < (isMobile ? 0.4 : 0.8)) spawn();
+    if (Math.random() < (isMobile ? 0.16 : 0.32)) spawn();
 
     // falling drops: gravity, merging, impacts
     for (let i = drops.length - 1; i >= 0; i--) {
@@ -311,14 +312,14 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
       if (!hit && d.y > H - 8) hit = "floor";
       if (hit === "portrait") { splash(d.x, d.y, d.r); toGlyphs(d.x, d.y, 2, 14); drops.splice(i, 1); continue; }
       if (hit === "floor") {
-        if (d.r > 3.4 && d.vy > 500) { // one bounce for fat fast drops
+        if (d.r > 3.4 && d.vy > 380) { // one bounce for fat fast drops
           d.y = H - 8; d.vy = -d.vy * 0.32; d.vx *= 0.6; d.r *= 0.8;
           splash(d.x, H - 6, d.r * 0.6);
         } else { splash(d.x, H - 6, d.r); drops.splice(i, 1); }
         continue;
       }
       // streak render
-      const sp = Math.min(1, d.vy / 700);
+      const sp = Math.min(1, d.vy / 450);
       ctx.strokeStyle = themeInk(0.5 + sp * 0.3);
       ctx.lineWidth = d.r * 0.9; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(d.x, d.y - (9 + sp * 22)); ctx.lineTo(d.x, d.y); ctx.stroke();
@@ -331,7 +332,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
     // splatter particles
     for (let i = splats.length - 1; i >= 0; i--) {
       const s = splats[i];
-      s.vy += GRAV * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt * 2.2;
+      s.vy += SPLAT_GRAV * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt * 2.2;
       if (s.life <= 0 || s.y > H) { splats.splice(i, 1); continue; }
       ctx.fillStyle = themeInk(0.7 * s.life);
       const sr = s.r * s.life; if (sr > 0 && isFinite(sr)) { ctx.beginPath(); ctx.arc(s.x, s.y, sr, 0, Math.PI * 2); ctx.fill(); }
@@ -341,7 +342,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
     ctx.textAlign = "center";
     for (let i = glyphs.length - 1; i >= 0; i--) {
       const g = glyphs[i];
-      g.vy += 120 * dt; g.x += g.vx * dt; g.y += g.vy * dt; g.life -= dt * 0.55;
+      g.vy += 55 * dt; g.x += g.vx * dt; g.y += g.vy * dt; g.life -= dt * 0.55;
       if (g.life <= 0 || g.y > H - 4) { glyphs.splice(i, 1); continue; }
       if (Math.random() < 0.06) g.ch = GLYPHS[(Math.random() * GLYPHS.length) | 0];
       ctx.font = `600 ${g.size}px "JetBrains Mono", monospace`;

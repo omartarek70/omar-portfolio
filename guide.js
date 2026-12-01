@@ -81,25 +81,77 @@
   }
   if ("speechSynthesis" in window) window.speechSynthesis.getVoices(); // warm up
 
+  var stickyShown = false;
+  var speaking = false, speakToken = 0, keepAlive = null, deferred = null;
+  function splitChunks(text) {
+    var parts = String(text).match(/[^.!?؟۔。！？\n]+[.!?؟۔。！？]*/g) || [text];
+    var out = [], cur = "";
+    parts.forEach(function (p) {
+      p = p.trim(); if (!p) return;
+      if ((cur + " " + p).length < 110) cur = (cur ? cur + " " : "") + p;
+      else { if (cur) out.push(cur); cur = p; }
+    });
+    if (cur) out.push(cur);
+    // break any overlong piece at commas/spaces
+    var fin = [];
+    out.forEach(function (c) {
+      while (c.length > 160) {
+        var k = c.lastIndexOf(",", 150); if (k < 40) k = c.lastIndexOf(" ", 150); if (k < 40) k = 150;
+        fin.push(c.slice(0, k + 1).trim()); c = c.slice(k + 1).trim();
+      }
+      if (c) fin.push(c);
+    });
+    return fin;
+  }
+  function stopSpeech() {
+    speakToken++; speaking = false;
+    clearInterval(keepAlive); keepAlive = null;
+    if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    wrap.classList.remove("is-speaking");
+  }
+  function speechDone(token) {
+    if (token !== speakToken) return;
+    speaking = false; clearInterval(keepAlive); keepAlive = null;
+    wrap.classList.remove("is-speaking");
+    if (deferred) { var d = deferred; deferred = null; setTimeout(function () { show(d); }, 400); }
+    else if (!stickyShown) scheduleHide(2500);
+  }
   function speak(text) {
     if (muted || !unlocked || !("speechSynthesis" in window)) return;
     try {
-      window.speechSynthesis.cancel();
+      stopSpeech();
+      var token = speakToken;
       var lang = window.OT_I18N ? window.OT_I18N.lang : "en";
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = SPEECH_LANG[lang] || "en-US";
-      var v = pickVoice(lang);
-      if (v) u.voice = v;
-      u.rate = 1; u.pitch = 1.05;
-      u.onstart = function () { wrap.classList.add("is-speaking"); };
-      u.onend = u.onerror = function () { wrap.classList.remove("is-speaking"); };
-      window.speechSynthesis.speak(u);
-    } catch (e) {}
+      var chunks = splitChunks(text), idx = 0;
+      speaking = true;
+      wrap.classList.add("is-speaking");
+      function next() {
+        if (token !== speakToken) return;
+        if (idx >= chunks.length) { speechDone(token); return; }
+        var u = new SpeechSynthesisUtterance(chunks[idx++]);
+        u.lang = SPEECH_LANG[lang] || "en-US";
+        var v = pickVoice(lang);
+        if (v) u.voice = v;
+        u.rate = 1; u.pitch = 1.05;
+        u.onend = function () { next(); };
+        u.onerror = function (ev) { if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return; next(); };
+        window.speechSynthesis.speak(u);
+      }
+      // keep Chrome's synth from stalling on long speech
+      keepAlive = setInterval(function () {
+        if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+          window.speechSynthesis.pause(); window.speechSynthesis.resume();
+        }
+      }, 10000);
+      setTimeout(next, 80); // let cancel() settle before speaking
+    } catch (e) { speaking = false; }
   }
 
   /* ---------------- bubble ---------------- */
   function show(id, opts) {
     opts = opts || {};
+    // don't cut off the guide mid-sentence for an automatic scroll announcement
+    if (opts.auto && speaking) { deferred = id; return; }
     var msg = TT("g." + id, null);
     if (!msg) return;
     currentKey = id;
@@ -114,16 +166,24 @@
       wrap.classList.add("is-pop");
     }
     clearTimeout(hideTimer);
-    if (!opts.sticky) hideTimer = setTimeout(hideBubble, 9000);
+    stickyShown = !!opts.sticky;
+    if (!opts.sticky) scheduleHide(9000);
     if (unlocked) speak(msg);
     else pendingSpeak = msg;
   }
   var pendingSpeak = null;
+  function scheduleHide(ms) {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () {
+      if (speaking) { scheduleHide(1500); return; } // never hide while still talking
+      hideBubble();
+    }, ms);
+  }
   function hideBubble() {
     bubble.hidden = true;
     wrap.classList.remove("has-bubble");
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    wrap.classList.remove("is-speaking");
+    deferred = null;
+    stopSpeech();
   }
 
   closeBtn.addEventListener("click", function (e) { e.stopPropagation(); hideBubble(); });
@@ -135,7 +195,7 @@
     e.stopPropagation();
     muted = !muted;
     try { localStorage.setItem("ot-guide-mute", muted ? "1" : "0"); } catch (err) {}
-    if (muted && "speechSynthesis" in window) { window.speechSynthesis.cancel(); wrap.classList.remove("is-speaking"); }
+    if (muted) stopSpeech();
     refreshVoiceBtn();
     if (!muted && !bubble.hidden) speak(textEl.textContent);
   });
@@ -155,7 +215,7 @@
     var now = Date.now();
     if (announced[id] && now - announced[id] < REPEAT_AFTER) return;
     announced[id] = now;
-    show(id);
+    show(id, { auto: true });
   }
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -185,8 +245,7 @@
   document.addEventListener("ot-lang", function () {
     closeBtn.setAttribute("aria-label", TT("g.ui.close", "Close"));
     refreshVoiceBtn();
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    wrap.classList.remove("is-speaking");
+    stopSpeech();
     if (!bubble.hidden && currentKey) show(currentKey, { sticky: true });
   });
 
@@ -218,16 +277,7 @@
   loader.id = "qatra-loader";
   loader.innerHTML =
     '<div class="qatra-loader__inner">' +
-      '<svg viewBox="0 0 64 80" class="qatra-loader__drop" aria-hidden="true">' +
-        '<defs>' +
-          '<clipPath id="qclip"><path d="M32 4 C32 4 10 34 10 52 a22 22 0 0 0 44 0 C54 34 32 4 32 4 Z"/></clipPath>' +
-          '<linearGradient id="qlgrad" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0" stop-color="#ff5a4d"/><stop offset="1" stop-color="#a11810"/>' +
-          '</linearGradient>' +
-        '</defs>' +
-        '<path d="M32 4 C32 4 10 34 10 52 a22 22 0 0 0 44 0 C54 34 32 4 32 4 Z" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.5"/>' +
-        '<g clip-path="url(#qclip)"><rect class="qatra-loader__water" x="0" y="80" width="64" height="80" fill="url(#qlgrad)"/></g>' +
-      '</svg>' +
+      '<div class="qatra-loader__logo"><img class="qatra-loader__base" src="/assets/ot-mark.png" alt=""><img class="qatra-loader__fill" id="qatra-fill" src="/assets/ot-mark.png" alt=""></div>' +
       '<p class="qatra-loader__pct" id="qatra-pct">0%</p>' +
       '<p class="qatra-loader__word">OMAR TAREK</p>' +
     '</div>';
@@ -236,14 +286,14 @@
 
   var t0 = null, DURATION = 2100, finished = false;
   var pctEl = document.getElementById("qatra-pct");
-  var water = loader.querySelector(".qatra-loader__water");
+  var fillEl = document.getElementById("qatra-fill");
   function tick(ts) {
     if (finished) return;
     if (t0 === null) t0 = ts;
     var p = Math.min((ts - t0) / DURATION, 1);
     var eased = 1 - Math.pow(1 - p, 2);
     pctEl.textContent = Math.round(eased * 100) + "%";
-    water.setAttribute("y", String(80 - 80 * eased));
+    fillEl.style.clipPath = "inset(" + (100 - eased * 100).toFixed(1) + "% 0 0 0)";
     if (p < 1) requestAnimationFrame(tick);
     else finish();
   }

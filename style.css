@@ -847,3 +847,10 @@ html[data-theme="light"] .nav__mark-img{ filter: invert(0.88) brightness(0.55) s
 /* rain-to-code canvas */
 #hero-rain{ position:absolute; inset:0; z-index:3; pointer-events:none; }
 .hero{ position:relative; }
+
+/* loader: OT monogram that fills up */
+.qatra-loader__logo{ position:relative; width:150px; }
+.qatra-loader__logo img{ display:block; width:100%; height:auto; }
+.qatra-loader__base{ opacity:.22; }
+.qatra-loader__fill{ position:absolute; inset:0; clip-path: inset(100% 0 0 0); }
+html[data-theme="light"] .qatra-loader__logo img{ filter: invert(0.88) brightness(0.55) sepia(0.15); }
