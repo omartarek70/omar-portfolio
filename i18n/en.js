@@ -33,7 +33,7 @@ window.OT_DICT.en = {
   "home.about_more": "More about me",
   "home.looking_title": "What I'm Looking For",
   "home.look1_label": "Role", "home.look1_value": "Software Engineer", "home.look1_note": "Full-stack .NET: ASP.NET Core back ends with React, Angular or Next.js front ends.",
-  "home.look2_label": "Location", "home.look2_value": "Cairo, Giza or remote", "home.look2_note": "Onsite or hybrid in Cairo and Giza, remote from anywhere.",
+  "home.look2_label": "Location", "home.look2_value": "Remote or on-site",
   "home.look3_label": "Availability", "home.look3_value": "Available immediately", "home.look3_note": "Full-time, on a team that reviews code and ships.",
 
   "cta.eyebrow": "Let's work together",

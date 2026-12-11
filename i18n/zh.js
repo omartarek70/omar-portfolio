@@ -33,7 +33,7 @@ window.OT_DICT.zh = {
   "home.about_more": "更多关于我",
   "home.looking_title": "我在寻找什么",
   "home.look1_label": "职位", "home.look1_value": "软件工程师", "home.look1_note": "全栈 .NET：ASP.NET Core 后端搭配 React、Angular 或 Next.js 前端。",
-  "home.look2_label": "地点", "home.look2_value": "开罗、吉萨或远程", "home.look2_note": "开罗和吉萨现场或混合办公，也可从任何地方远程。",
+  "home.look2_label": "地点", "home.look2_value": "远程或现场",
   "home.look3_label": "到岗时间", "home.look3_value": "可立即到岗", "home.look3_note": "全职，在一个做代码评审并按时交付的团队。", 
 
   "cta.eyebrow": "让我们一起合作",

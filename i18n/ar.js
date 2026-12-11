@@ -33,7 +33,7 @@ window.OT_DICT.ar = {
   "home.about_more": "المزيد عنّي",
   "home.looking_title": "ما الذي أبحث عنه",
   "home.look1_label": "الدور", "home.look1_value": "مهندس برمجيات", "home.look1_note": "‎.NET متكامل: أنظمة خلفية ASP.NET Core مع واجهات React أو Angular أو Next.js.",
-  "home.look2_label": "المكان", "home.look2_value": "القاهرة أو الجيزة أو عن بُعد", "home.look2_note": "من المكتب أو هجين في القاهرة والجيزة، وعن بُعد من أي مكان.",
+  "home.look2_label": "المكان", "home.look2_value": "عن بُعد أو من الموقع",
   "home.look3_label": "التفرّغ", "home.look3_value": "متاح فورًا", "home.look3_note": "دوام كامل، في فريق يراجع الكود ويسلّم.",
 
   "cta.eyebrow": "خلّينا نشتغل مع بعض",

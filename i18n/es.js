@@ -33,7 +33,7 @@ window.OT_DICT.es = {
   "home.about_more": "Más sobre mí",
   "home.looking_title": "Lo que busco",
   "home.look1_label": "Puesto", "home.look1_value": "Ingeniero de software", "home.look1_note": ".NET full-stack: back-ends ASP.NET Core con frontales React, Angular o Next.js.",
-  "home.look2_label": "Lugar", "home.look2_value": "El Cairo, Giza o remoto", "home.look2_note": "Presencial o híbrido en El Cairo y Giza, remoto desde cualquier lugar.",
+  "home.look2_label": "Lugar", "home.look2_value": "En remoto o presencial",
   "home.look3_label": "Disponibilidad", "home.look3_value": "Disponible de inmediato", "home.look3_note": "Tiempo completo, en un equipo que revisa código y entrega.",
 
   "cta.eyebrow": "Trabajemos juntos",

@@ -33,7 +33,7 @@ window.OT_DICT.tr = {
   "home.about_more": "Hakkımda daha fazlası",
   "home.looking_title": "Ne Arıyorum",
   "home.look1_label": "Rol", "home.look1_value": "Yazılım Mühendisi", "home.look1_note": "Full-stack .NET: React, Angular veya Next.js ön yüzlü ASP.NET Core arka uçları.",
-  "home.look2_label": "Konum", "home.look2_value": "Kahire, Gize veya uzaktan", "home.look2_note": "Kahire ve Gize'de ofiste veya hibrit, her yerden uzaktan.",
+  "home.look2_label": "Konum", "home.look2_value": "Uzaktan veya yerinde",
   "home.look3_label": "Uygunluk", "home.look3_value": "Hemen başlayabilirim", "home.look3_note": "Tam zamanlı, kod inceleyen ve teslim eden bir takımda.",
 
   "cta.eyebrow": "Birlikte çalışalım",
