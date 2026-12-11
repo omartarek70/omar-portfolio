@@ -451,6 +451,14 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
   .contact-quick__item{ flex:1 1 220px; }
 }
 
+/* Hero: the three buttons stay on one row, phones included */
+@media (max-width: 700px){
+  .hero__cta{ flex-wrap:nowrap; gap:6px; }
+  .hero__cta .btn{ padding:10px 8px; font-size:.58rem; gap:4px; letter-spacing:0; min-height:44px; min-width:0; }
+  .hero__cta .btn svg{ width:10px; height:10px; flex-shrink:0; }
+  .hero__cta .btn span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+}
+
 /* ============================================================
    MULTI-PAGE SHELL — page heads, nav current state, CTA band
    ============================================================ */
