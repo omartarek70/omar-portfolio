@@ -23,7 +23,7 @@ window.OT_DICT.zh = {
   "home.role": "软件工程师<br>FULL-STACK .NET · REACT / ANGULAR<br>ASP.NET CORE · C# · SQL SERVER",
   "home.desc": "我是一名专注全栈 .NET 的软件工程师：从业务需求出发，先把需求转化为数据模型和系统设计，再动手写代码，然后用 React 或 Angular 前端对接 ASP.NET Core Web API 和 SQL Server。我已在生产环境上线一套多租户 CRM，目前正在深入学习 DevOps 和 DevSecOps。",
   "home.avail": "正在寻找软件工程师职位。开罗、吉萨或远程。",
-  "home.stat1": "数学<br>教育学士", "home.stat2": "公开<br>项目", "home.stat3": "认证证书<br>CCNA · AUC · ROUTE",
+  "home.stat1": "已毕业<br>数学教育学士", "home.stat2": "公开<br>项目", "home.stat3": "认证证书<br>CCNA · AUC · ROUTE",
   "home.work_title": "精选作品",
   "home.all": "全部项目",
   "home.about_eyebrow": "关于",

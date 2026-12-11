@@ -23,7 +23,7 @@ window.OT_DICT.tr = {
   "home.role": "YAZILIM MÜHENDİSİ<br>FULL-STACK .NET · REACT / ANGULAR<br>ASP.NET CORE · C# · SQL SERVER",
   "home.desc": "Full-stack .NET alanında çalışan bir yazılım mühendisiyim: iş gereksinimlerinden başlayıp kodu yazmadan önce bunları bir veri modeline ve sistem tasarımına dönüştürüyorum, ardından React veya Angular ön yüzünü ASP.NET Core Web API ve SQL Server üzerinde geliştiriyorum. Çok kiracılı bir CRM'i canlıya aldım ve şu anda DevOps ile DevSecOps'ta derinleşiyorum.",
   "home.avail": "Yazılım mühendisliği rollerine açığım. Kahire, Gize veya uzaktan.",
-  "home.stat1": "MATEMATİK<br>LİSANSI", "home.stat2": "AÇIK<br>PROJE", "home.stat3": "SERTİFİKA<br>CCNA · AUC · ROUTE",
+  "home.stat1": "MEZUN<br>MATEMATİK LİSANSI", "home.stat2": "AÇIK<br>PROJE", "home.stat3": "SERTİFİKA<br>CCNA · AUC · ROUTE",
   "home.work_title": "Seçili Çalışmalar",
   "home.all": "Tüm projeler",
   "home.about_eyebrow": "Hakkımda",

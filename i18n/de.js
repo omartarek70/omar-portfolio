@@ -23,7 +23,7 @@ window.OT_DICT.de = {
   "home.role": "SOFTWAREENTWICKLER<br>FULL-STACK .NET · REACT / ANGULAR<br>ASP.NET CORE · C# · SQL SERVER",
   "home.desc": "Ich bin Softwareentwickler im Full-Stack-.NET-Umfeld: Ich gehe von den fachlichen Anforderungen aus und übersetze sie in ein Datenmodell und ein Systemdesign, bevor ich Code schreibe, und baue dann das React- oder Angular-Frontend auf ASP.NET-Core-Web-APIs und SQL Server. Ich habe ein mandantenfähiges CRM live gebracht und vertiefe mich gerade in DevOps und DevSecOps.",
   "home.avail": "Offen für Stellen als Softwareentwickler. Kairo, Gizeh oder remote.",
-  "home.stat1": "B.ED.<br>MATHEMATIK", "home.stat2": "ÖFFENTLICHE<br>PROJEKTE", "home.stat3": "ZERTIFIKATE<br>CCNA · AUC · ROUTE",
+  "home.stat1": "ABSOLVENT<br>B.ED. MATHEMATIK", "home.stat2": "ÖFFENTLICHE<br>PROJEKTE", "home.stat3": "ZERTIFIKATE<br>CCNA · AUC · ROUTE",
   "home.work_title": "Ausgewählte Arbeiten",
   "home.all": "Alle Projekte",
   "home.about_eyebrow": "Über mich",

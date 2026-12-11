@@ -23,7 +23,7 @@ window.OT_DICT.ar = {
   "home.role": "مهندس برمجيات<br>FULL-STACK .NET · REACT / ANGULAR<br>ASP.NET CORE · C# · SQL SERVER",
   "home.desc": "أنا مهندس برمجيات أعمل على ‎.NET متكامل: أبدأ من متطلبات العمل وأحوّلها إلى نموذج بيانات وتصميم نظام قبل كتابة الكود، ثم أبني الواجهة بـ React أو Angular فوق ASP.NET Core Web API وقواعد بيانات SQL Server. أطلقت نظام CRM متعدد المستأجرين يعمل حاليًا، وأتعمق الآن في DevOps وDevSecOps.",
   "home.avail": "متاح لأدوار هندسة البرمجيات. القاهرة أو الجيزة أو عن بُعد.",
-  "home.stat1": "بكالوريوس تربية<br>رياضيات", "home.stat2": "مشروعًا<br>عامًا", "home.stat3": "شهادات<br>CCNA · AUC · ROUTE",
+  "home.stat1": "خريج<br>بكالوريوس رياضيات", "home.stat2": "مشروعًا<br>عامًا", "home.stat3": "شهادات<br>CCNA · AUC · ROUTE",
   "home.work_title": "أعمال مختارة",
   "home.all": "كل المشاريع",
   "home.about_eyebrow": "عنّي",

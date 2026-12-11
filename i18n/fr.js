@@ -23,7 +23,7 @@ window.OT_DICT.fr = {
   "home.role": "INGÉNIEUR LOGICIEL<br>FULL-STACK .NET · REACT / ANGULAR<br>ASP.NET CORE · C# · SQL SERVER",
   "home.desc": "Je suis ingénieur logiciel spécialisé .NET full-stack : je pars des besoins métier et les transforme en modèle de données et en conception système avant d'écrire du code, puis je construis le front-end React ou Angular sur des API Web ASP.NET Core et SQL Server. J'ai livré un CRM multi-tenant en production, et j'approfondis en ce moment DevOps et DevSecOps.",
   "home.avail": "Disponible pour des postes d'ingénieur logiciel. Le Caire, Gizeh ou à distance.",
-  "home.stat1": "LICENCE<br>MATHÉMATIQUES", "home.stat2": "PROJETS<br>PUBLICS", "home.stat3": "CERTIFICATIONS<br>CCNA · AUC · ROUTE",
+  "home.stat1": "DIPLÔMÉ<br>LICENCE MATHÉMATIQUES", "home.stat2": "PROJETS<br>PUBLICS", "home.stat3": "CERTIFICATIONS<br>CCNA · AUC · ROUTE",
   "home.work_title": "Projets choisis",
   "home.all": "Tous les projets",
   "home.about_eyebrow": "À propos",

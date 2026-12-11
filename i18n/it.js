@@ -23,7 +23,7 @@ window.OT_DICT.it = {
   "home.role": "INGEGNERE DEL SOFTWARE<br>FULL-STACK .NET · REACT / ANGULAR<br>ASP.NET CORE · C# · SQL SERVER",
   "home.desc": "Sono un ingegnere del software specializzato in .NET full-stack: parto dai requisiti di business e li trasformo in un modello dati e in un progetto di sistema prima di scrivere codice, poi costruisco il front-end in React o Angular su Web API ASP.NET Core e SQL Server. Ho portato in produzione un CRM multi-tenant, e ora approfondisco DevOps e DevSecOps.",
   "home.avail": "Disponibile per ruoli di ingegnere del software. Il Cairo, Giza o da remoto.",
-  "home.stat1": "LAUREA IN<br>MATEMATICA", "home.stat2": "PROGETTI<br>PUBBLICI", "home.stat3": "CERTIFICAZIONI<br>CCNA · AUC · ROUTE",
+  "home.stat1": "LAUREATO<br>MATEMATICA", "home.stat2": "PROGETTI<br>PUBBLICI", "home.stat3": "CERTIFICAZIONI<br>CCNA · AUC · ROUTE",
   "home.work_title": "Lavori selezionati",
   "home.all": "Tutti i progetti",
   "home.about_eyebrow": "Chi sono",
