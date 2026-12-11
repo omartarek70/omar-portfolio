@@ -61,7 +61,7 @@ window.OT_DICT.it = {
   "about.exp_b4": "Ho portato ogni progetto attraverso l'intero ciclo: requisiti, architettura, implementazione, test e rilascio.",
   "about.skills_label": "COMPETENZE",
   "about.langs_label": "LINGUE",
-  "about.langs_text": "Arabo, madrelingua. Inglese, fluente (C1).",
+  "about.langs_text": "Arabo, madrelingua. Inglese, intermedio.",
   "about.process_title": "Metodo di lavoro",
   "about.p1t": "Capire", "about.p1d": "Leggere il requisito con precisione prima di toccare un solo componente.",
   "about.p2t": "Pianificare e architettare", "about.p2d": "Schizzare il flusso dei dati e la struttura dei componenti dall'inizio alla fine.",

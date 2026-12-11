@@ -61,7 +61,7 @@ window.OT_DICT.zh = {
   "about.exp_b4": "让每个项目走完完整周期：需求、架构、实现、测试和部署。",
   "about.skills_label": "技能",
   "about.langs_label": "语言",
-  "about.langs_text": "阿拉伯语，母语。英语，流利（C1）。",
+  "about.langs_text": "阿拉伯语，母语。英语，中级。",
   "about.process_title": "工作流程",
   "about.p1t": "理解", "about.p1d": "在触碰任何组件之前，先精确地读懂需求。",
   "about.p2t": "规划与架构", "about.p2d": "端到端地勾画数据流和组件结构。",

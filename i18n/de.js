@@ -61,7 +61,7 @@ window.OT_DICT.de = {
   "about.exp_b4": "Führte jedes Projekt durch den ganzen Zyklus: Anforderungen, Architektur, Umsetzung, Tests und Deployment.",
   "about.skills_label": "FÄHIGKEITEN",
   "about.langs_label": "SPRACHEN",
-  "about.langs_text": "Arabisch, Muttersprache. Englisch, fließend (C1).",
+  "about.langs_text": "Arabisch, Muttersprache. Englisch, Mittelstufe.",
   "about.process_title": "Arbeitsweise",
   "about.p1t": "Verstehen", "about.p1d": "Die Anforderung genau lesen, bevor eine einzige Komponente angefasst wird.",
   "about.p2t": "Planen & Architektur", "about.p2d": "Datenfluss und Komponentenstruktur von Anfang bis Ende skizzieren.",

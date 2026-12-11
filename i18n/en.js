@@ -61,7 +61,7 @@ window.OT_DICT.en = {
   "about.exp_b4": "Took each project through the full cycle: requirements, architecture, implementation, testing, and deployment.",
   "about.skills_label": "SKILLS",
   "about.langs_label": "LANGUAGES",
-  "about.langs_text": "Arabic, native. English, fluent (C1).",
+  "about.langs_text": "Arabic, native. English, intermediate.",
   "about.process_title": "Work Process",
   "about.p1t": "Understand", "about.p1d": "Read the requirement precisely before touching a single component.",
   "about.p2t": "Plan & Architect", "about.p2d": "Sketch the data flow and component structure end to end.",

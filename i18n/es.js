@@ -61,7 +61,7 @@ window.OT_DICT.es = {
   "about.exp_b4": "Llevé cada proyecto por el ciclo completo: requisitos, arquitectura, implementación, pruebas y despliegue.",
   "about.skills_label": "HABILIDADES",
   "about.langs_label": "IDIOMAS",
-  "about.langs_text": "Árabe, nativo. Inglés, fluido (C1).",
+  "about.langs_text": "Árabe, nativo. Inglés, intermedio.",
   "about.process_title": "Proceso de trabajo",
   "about.p1t": "Entender", "about.p1d": "Leer el requisito con precisión antes de tocar un solo componente.",
   "about.p2t": "Planificar y arquitectar", "about.p2d": "Esquematizar el flujo de datos y la estructura de componentes de principio a fin.",

@@ -61,7 +61,7 @@ window.OT_DICT.fr = {
   "about.exp_b4": "Conduite de chaque projet sur tout le cycle : besoins, architecture, implémentation, tests et déploiement.",
   "about.skills_label": "COMPÉTENCES",
   "about.langs_label": "LANGUES",
-  "about.langs_text": "Arabe, langue maternelle. Anglais, courant (C1).",
+  "about.langs_text": "Arabe, langue maternelle. Anglais, intermédiaire.",
   "about.process_title": "Méthode de travail",
   "about.p1t": "Comprendre", "about.p1d": "Lire le besoin précisément avant de toucher le moindre composant.",
   "about.p2t": "Planifier et architecturer", "about.p2d": "Esquisser le flux de données et la structure des composants de bout en bout.",

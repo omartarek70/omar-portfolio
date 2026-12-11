@@ -61,7 +61,7 @@ window.OT_DICT.tr = {
   "about.exp_b4": "Her projeyi tüm döngüden geçirdim: gereksinimler, mimari, uygulama, test ve dağıtım.",
   "about.skills_label": "BECERİLER",
   "about.langs_label": "DİLLER",
-  "about.langs_text": "Arapça, ana dil. İngilizce, akıcı (C1).",
+  "about.langs_text": "Arapça, ana dil. İngilizce, orta seviye.",
   "about.process_title": "Çalışma Süreci",
   "about.p1t": "Anla", "about.p1d": "Tek bir bileşene dokunmadan önce gereksinimi tam olarak oku.",
   "about.p2t": "Planla ve Mimariyi Kur", "about.p2d": "Veri akışını ve bileşen yapısını baştan sona çiz.",
