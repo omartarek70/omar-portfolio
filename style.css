@@ -862,3 +862,27 @@ html[data-theme="light"] .nav__mark-img{ filter: invert(0.88) brightness(0.55) s
 .qatra-loader__base{ opacity:.22; }
 .qatra-loader__fill{ position:absolute; inset:0; clip-path: inset(100% 0 0 0); }
 html[data-theme="light"] .qatra-loader__logo img{ filter: invert(0.88) brightness(0.55) sepia(0.15); }
+
+/* ============================================================
+   HERO MOTION FALLBACK — when WebGL is unavailable (older phone,
+   blocked CDN, lost context) the glow behind the portrait keeps
+   breathing, so the hero still moves instead of sitting dead.
+   Nothing here runs while the 3D scene is up.
+   ============================================================ */
+#hero-3d.is-3d-fallback::after{
+  content:""; position:absolute; inset:16% 12% 10%; border-radius:50%;
+  background: radial-gradient(closest-side, var(--red-glow-strong), transparent 76%);
+  animation: hero-fallback 7s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes hero-fallback{
+  0%,100%{ transform: scale(.94) rotate(0deg); opacity:.5; }
+  50%{ transform: scale(1.06) rotate(7deg); opacity:.92; }
+}
+@media (prefers-reduced-motion: reduce){
+  #hero-3d.is-3d-fallback::after{ animation:none; opacity:.6; }
+}
+
+/* Qatra's bob stays on the compositor, so it keeps moving on a phone
+   while the page is doing other work. */
+.qatra__body{ will-change: transform; }

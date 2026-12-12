@@ -9,6 +9,15 @@ const body = document.body;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pageVisible = () => document.visibilityState === "visible";
 
+/* ---------- DEVICE PROFILE ----------
+   A phone gets the same motion at a lower cost: fewer particles, a capped
+   pixel ratio and a 30fps ceiling. Without this the hero drops to a
+   slideshow on a phone GPU and reads as "the animation is broken". */
+const isPhone = window.matchMedia("(max-width: 760px)").matches;
+const lowPower = isPhone || window.matchMedia("(pointer: coarse)").matches;
+const DPR_CAP = lowPower ? 1.5 : 2;
+const FRAME_GAP = lowPower ? 1000 / 30 : 0; // 0 = draw every frame
+
 /* ---------- THEME TOGGLE ---------- */
 const TT = (k, f) => (window.OT_I18N ? (window.OT_I18N.t(k) || f) : f);
 const themeToggle = document.getElementById("theme-toggle");
@@ -80,17 +89,31 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   const mount = document.getElementById("hero-3d");
   if (!mount) return;
 
+  // WebGL can be missing or refused (old phone, blocker, lost context).
+  // The CSS fallback keeps the hero moving instead of leaving it dead.
+  function noWebGL() {
+    mount.classList.add("is-3d-fallback");
+  }
+
   function start() {
-    if (typeof THREE === "undefined") return;
+    if (typeof THREE === "undefined") { noWebGL(); return; }
     const w = mount.clientWidth || 400, h = mount.clientHeight || 500;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
     camera.position.set(0, 0, 6);
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !lowPower, powerPreference: "high-performance" });
+    } catch (err) {
+      noWebGL();
+      return;
+    }
+    if (!renderer || !renderer.getContext()) { noWebGL(); return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, DPR_CAP));
     renderer.setSize(w, h);
     mount.appendChild(renderer.domElement);
+    renderer.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); noWebGL(); }, false);
 
     const group = new THREE.Group();
     scene.add(group);
@@ -125,15 +148,16 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
     });
     // floating "code blocks"
     const cubes = [];
-    for (let i = 0; i < 14; i++) {
+    const CUBE_COUNT = lowPower ? 8 : 14;
+    for (let i = 0; i < CUBE_COUNT; i++) {
       const m = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.22),
         new THREE.MeshStandardMaterial({ color: i % 3 === 0 ? RED : 0x2a2a2a, metalness: 0.6, roughness: 0.35 }));
-      const ang = (i / 14) * Math.PI * 2, rad = 2.9 + (i % 4) * 0.28;
+      const ang = (i / CUBE_COUNT) * Math.PI * 2, rad = 2.9 + (i % 4) * 0.28;
       m.userData = { ang, rad, y: (Math.random() - 0.5) * 3.2, sp: 0.15 + Math.random() * 0.25 };
       group.add(m); cubes.push(m);
     }
     // particle halo
-    const N = 260, pos = new Float32Array(N * 3);
+    const N = lowPower ? 120 : 260, pos = new Float32Array(N * 3);
     for (let i = 0; i < N; i++) {
       const u = Math.random() * 2 - 1, t = Math.random() * Math.PI * 2, r = 3.8 + Math.random() * 1.6;
       const q = Math.sqrt(1 - u * u);
@@ -149,10 +173,14 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
     }, { passive: true });
     window.addEventListener("scroll", () => { sy = Math.min(window.scrollY / 800, 1.5); }, { passive: true });
 
-    let raf = null, inView = true;
+    let raf = null, inView = true, lastDraw = 0;
 
-    function frame() {
+    function frame(now) {
       raf = null;
+      now = now || 0;
+      // 30fps ceiling on phones: same motion, half the GPU and battery.
+      if (FRAME_GAP && now - lastDraw < FRAME_GAP - 1) { raf = requestAnimationFrame(frame); return; }
+      lastDraw = now;
       if (!reduceMotion) {
         clock += 0.016;
         px += (tx - px) * 0.05; py += (ty - py) * 0.05;
@@ -170,7 +198,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
         const sc = 0.62 * (1 - Math.min(sy, 1) * 0.12); group.scale.set(sc, sc, sc);
       }
       renderer.render(scene, camera);
-      if (inView && pageVisible()) raf = requestAnimationFrame(frame);
+      if (!reduceMotion && inView && pageVisible()) raf = requestAnimationFrame(frame);
     }
     function play() {
       if (raf === null && inView && pageVisible()) raf = requestAnimationFrame(frame);
@@ -198,7 +226,16 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
     setTimeout(start, 200);
   } else {
     // three.js is deferred; wait for it without blocking the page.
-    window.addEventListener("load", () => setTimeout(start, 300));
+    window.addEventListener("load", () => {
+      if (typeof THREE !== "undefined") { setTimeout(start, 300); return; }
+      // The CDN did not deliver (slow phone network, blocker). Try a second
+      // source once; if that fails too the CSS fallback takes over.
+      const s = document.createElement("script");
+      s.src = "https://unpkg.com/three@0.128.0/build/three.min.js";
+      s.onload = () => setTimeout(start, 60);
+      s.onerror = noWebGL;
+      document.head.appendChild(s);
+    });
   }
 })();
 
@@ -219,8 +256,9 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   const ctx = canvas.getContext("2d");
 
   const GLYPHS = "{}</>;=()[]01+-*#$&".split("");
-  const isMobile = window.matchMedia("(max-width: 720px)").matches;
-  const MAX_DROPS = isMobile ? 26 : 60;
+  const MAX_DROPS = lowPower ? 22 : 60;
+  const SPAWN_RATE = lowPower ? 0.16 : 0.32;
+  const RAIN_DPR = lowPower ? 1.25 : 2;
   const GRAV = 480; // px/s^2 (slow, gentle rain)
   const SPLAT_GRAV = 900;
 
@@ -228,7 +266,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   let colliders = { portrait: null };
 
   function measure() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, RAIN_DPR);
     W = hero.clientWidth; H = hero.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     canvas.style.width = W + "px"; canvas.style.height = H + "px";
@@ -261,6 +299,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   function red(a) { return `rgba(226,52,43,${a})`; }
 
   function toGlyphs(x, y, n, spread) {
+    if (lowPower) n = Math.max(1, Math.round(n * 0.5));
     for (let i = 0; i < n; i++) {
       glyphs.push({
         x: x + (Math.random() - 0.5) * (spread || 10), y: y,
@@ -287,11 +326,13 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   function frame(now) {
     requestAnimationFrame(frame);
     if (!running || document.hidden) { last = now; return; }
+    // 30fps ceiling on phones, so the rain never fights the 3D scene for the GPU.
+    if (FRAME_GAP && now - last < FRAME_GAP - 1) return;
     let dt = (now - last) / 1000; last = now;
     if (dt > 0.05) dt = 0.05;
     ctx.clearRect(0, 0, W, H);
 
-    if (Math.random() < (isMobile ? 0.16 : 0.32)) spawn();
+    if (Math.random() < SPAWN_RATE) spawn();
 
     // falling drops: gravity, merging, impacts
     for (let i = drops.length - 1; i >= 0; i--) {
@@ -340,12 +381,14 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
 
     // code glyphs fall on and fade
     ctx.textAlign = "center";
+    let fontKey = "";
     for (let i = glyphs.length - 1; i >= 0; i--) {
       const g = glyphs[i];
       g.vy += 55 * dt; g.x += g.vx * dt; g.y += g.vy * dt; g.life -= dt * 0.55;
       if (g.life <= 0 || g.y > H - 4) { glyphs.splice(i, 1); continue; }
       if (Math.random() < 0.06) g.ch = GLYPHS[(Math.random() * GLYPHS.length) | 0];
-      ctx.font = `600 ${g.size}px "JetBrains Mono", monospace`;
+      const size = lowPower ? 12 : Math.round(g.size);
+      if (size !== fontKey) { ctx.font = `600 ${size}px "JetBrains Mono", monospace`; fontKey = size; }
       ctx.fillStyle = red(Math.min(0.95, g.life * 1.2));
       ctx.fillText(g.ch, g.x, g.y);
     }
@@ -365,7 +408,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   let W, H, DPR;
 
   function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = Math.min(window.devicePixelRatio || 1, lowPower ? 1 : 2);
     W = canvas.width = window.innerWidth * DPR;
     H = canvas.height = window.innerHeight * DPR;
     canvas.style.width = window.innerWidth + "px";
@@ -374,7 +417,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   resize();
   window.addEventListener("resize", resize);
 
-  const COUNT = 46;
+  const COUNT = lowPower ? 24 : 46;
   const dots = Array.from({ length: COUNT }, () => ({
     x: Math.random(), y: Math.random(),
     r: 0.6 + Math.random() * 1.4,
