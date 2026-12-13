@@ -44,7 +44,7 @@ window.OT_DICT.en = {
   "cta.send": "Send a message",
 
   "projects.eyebrow": "Portfolio",
-  "projects.lede": "Nineteen public builds: a Next.js storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular storefront demo and an Angular tutoring site, a nutrition app, and five multi-page brand sites. Every card links to the code and to a live demo. Seven of the SaaS demos run on an in-browser mock of their API; PropertyHub, FleetFlow and ServiceDesk run a demo API deployed with the site, ported from their ASP.NET Core backend. Each card says which.",
+  "projects.lede": "Twenty public builds: a Next.js storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular storefront demo and an Angular tutoring site, a nutrition app, a travel agency site, and five multi-page brand sites. Every card links to the code and to a live demo. Seven of the SaaS demos run on an in-browser mock of their API; PropertyHub, FleetFlow and ServiceDesk run a demo API deployed with the site, ported from their ASP.NET Core backend. Each card says which.",
   "projects.more": "More on GitHub",
 
   "about.title": "Full-Stack,<br>End To End",
@@ -110,6 +110,11 @@ window.OT_DICT.en = {
   "notes.n2_p4": "The honest cost is up-front work. Modeling relationships before you have a UI feels slow, and it is slower for the first week. It pays back the first time a requirement changes and you find the change lives in one table and one endpoint instead of five screens.",
 
   "proj.freshcart.tag": "Retail",
+  "proj.travella.tag": "Static site",
+  "case.travella.challenge": "A travel agency site: a carousel hero, destinations behind a region filter, priced packages, a gallery and a booking form. It is a static build on Bootstrap 5, plain HTML, CSS and JavaScript with no build step, published on GitHub Pages. It reads well on a desktop and falls apart on a phone: the open menu showed an empty blue block, the filter buttons ran off the screen, and the destination photos were squeezed into narrow slivers.",
+  "case.travella.s1": "Mobile menu: the stylesheet's own .active background rule landed on the current link as soon as the menu opened, which painted the blank blue block. Scoped it to phones, so the menu now starts at its first link.",
+  "case.travella.s2": "Hero copy: the paragraph was placeholder text on all three slides. Each slide now carries one sentence on what the trip price covers.",
+  "case.travella.s3": "Layout: the filter pills wrap onto two rows instead of one row that overflowed the screen, and below tablet width the destination grid drops to one card per row at a fixed image height, so the photos read properly.",
   "proj.apexprints.tag": "Front-end demo",
   "proj.freshcart.desc": "Grocery storefront in Next.js and Tailwind: products, categories, brands, cart, checkout, orders, and login and registration.",
   "proj.gympulse.tag": "SaaS demo",

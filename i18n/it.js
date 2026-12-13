@@ -44,7 +44,7 @@ window.OT_DICT.it = {
   "cta.send": "Invia un messaggio",
 
   "projects.eyebrow": "Portfolio",
-  "projects.lede": "Diciannove progetti pubblici: un negozio in Next.js, dieci demo SaaS (palestra, ristorante, cassa retail, clinica, manutenzione sul campo, immobili, logistica, HR e paghe, autonoleggio, scuola e formazione), un sito di lezioni in Angular, un'app di nutrizione e cinque siti di brand multipagina. Ogni scheda rimanda al codice e a una demo live. Sette delle demo SaaS girano su una simulazione della loro API nel browser; PropertyHub, FleetFlow e ServiceDesk girano su un'API demo distribuita con il sito, portata dal loro backend ASP.NET Core. Ogni scheda dice quale.",
+  "projects.lede": "Venti progetti pubblici: un negozio in Next.js, dieci demo SaaS (palestra, ristorante, cassa retail, clinica, manutenzione sul campo, immobili, logistica, HR e paghe, autonoleggio, scuola e formazione), un sito di lezioni in Angular, un'app di nutrizione, un sito di agenzia viaggi e cinque siti di brand multipagina. Ogni scheda rimanda al codice e a una demo live. Sette delle demo SaaS girano su una simulazione della loro API nel browser; PropertyHub, FleetFlow e ServiceDesk girano su un'API demo distribuita con il sito, portata dal loro backend ASP.NET Core. Ogni scheda dice quale.",
   "projects.more": "Altro su GitHub",
 
   "about.title": "Full-Stack,<br>Dall'Inizio Alla Fine",
