@@ -44,7 +44,7 @@ window.OT_DICT.en = {
   "cta.send": "Send a message",
 
   "projects.eyebrow": "Portfolio",
-  "projects.lede": "Eighteen public builds: a Next.js storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular tutoring site, a nutrition app, and five multi-page brand sites. Every card links to the code and to a live demo; the SaaS demos run on a mock of their API, and each card says so.",
+  "projects.lede": "Nineteen public builds: a Next.js storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular storefront demo and an Angular tutoring site, a nutrition app, and five multi-page brand sites. Every card links to the code and to a live demo; the SaaS demos run on a mock of their API, and each card says so.",
   "projects.more": "More on GitHub",
 
   "about.title": "Full-Stack,<br>End To End",
@@ -110,6 +110,7 @@ window.OT_DICT.en = {
   "notes.n2_p4": "The honest cost is up-front work. Modeling relationships before you have a UI feels slow, and it is slower for the first week. It pays back the first time a requirement changes and you find the change lives in one table and one endpoint instead of five screens.",
 
   "proj.freshcart.tag": "Retail",
+  "proj.apexprints.tag": "Front-end demo",
   "proj.freshcart.desc": "Grocery storefront in Next.js and Tailwind: products, categories, brands, cart, checkout, orders, and login and registration.",
   "proj.gympulse.tag": "SaaS demo",
   "proj.gympulse.desc": "Gym and fitness management: front desk check-in, memberships, freezes, class booking with a waitlist and retention reports. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.",
@@ -152,7 +153,7 @@ window.OT_DICT.en = {
   "g.about_teaser": "A quick summary of who Omar is. The full story lives on the About page.",
   "g.looking": "What Omar is looking for: a software engineering role, remote or on-site, starting immediately.",
   "g.cta": "This is the contact strip — email or WhatsApp, and Omar usually replies the same day.",
-  "g.projects_head": "You're on the projects page — eighteen public builds, each with code and a live demo. Click any card and I'll explain it.",
+  "g.projects_head": "You're on the projects page — nineteen public builds, each with code and a live demo. Click any card and I'll explain it.",
   "g.about_head": "You're on the About page — Omar's experience, education, certifications, and what he's learning now.",
   "g.about_exp": "Experience and skills: a year of self-directed full-stack projects, from the database to the UI.",
   "g.about_process": "How Omar works: understand, plan, design, build, deploy — five steps, every time.",
@@ -191,6 +192,10 @@ window.OT_DICT.en = {
   "case.freshcart.s1": "Catalogue with categories, brands and search, so a shopper narrows 12 products the way they would in an aisle.",
   "case.freshcart.s2": "Cart, checkout and order history with a clear total before paying, and no surprise step at the end.",
   "case.freshcart.s3": "Sign-in and registration kept to the fields the order actually needs.",
+  "case.apexprints.challenge": "A print shop lives or dies on how quickly a shopper finds the one design they want. This build had to carry a full catalogue, working search and filters with no backend at all, and still hold together on a phone.",
+  "case.apexprints.s1": "One typed catalogue of 14 prints, each with its own artwork file instead of a reused placeholder.",
+  "case.apexprints.s2": "Search and three filters that combine instead of replacing each other, driving a computed result list in Angular signals.",
+  "case.apexprints.s3": "JDM, Off-Road and Wheel pages share one grid component, and the build prerenders every route to static HTML.",
   "case.gympulse.challenge": "A gym front desk runs on speed: the member is at the counter, the class starts in five minutes, and a renewal or a freeze is done mid-conversation. Paper cards and spreadsheets lose the arrears and the waiting list.",
   "case.gympulse.s1": "Front desk check-in by name or phone, with renewal and freeze on the same screen.",
   "case.gympulse.s2": "Memberships and class booking with a real waitlist instead of a notebook.",
