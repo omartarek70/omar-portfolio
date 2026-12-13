@@ -44,7 +44,7 @@ window.OT_DICT.zh = {
   "cta.send": "发送消息",
 
   "projects.eyebrow": "作品集",
-  "projects.lede": "二十三个公开项目：一个 Next.js 商城、十个 SaaS 演示（健身房、餐厅、零售收银、诊所、现场维修、房产、物流、人力资源与薪资、租车、学校和培训）、一个 Angular 家教网站、一个营养应用、一个旅行社网站、一个天气页面、一个货币换算器、一个笑话页面，以及五个多页面品牌网站。每张卡片都链接到代码和在线演示。七个 SaaS 演示运行在浏览器内的 API 模拟之上；PropertyHub、FleetFlow 和 ServiceDesk 则运行随站点一起部署的演示 API，由它们的 ASP.NET Core 后端移植而来。每张卡片会说明属于哪一种。",
+  "projects.lede": "二十四个公开项目：一个 Next.js 商城、十个 SaaS 演示（健身房、餐厅、零售收银、诊所、现场维修、房产、物流、人力资源与薪资、租车、学校和培训）、一个 Angular 家教网站、一个营养应用、一个旅行社网站、一个城市指南网站、一个天气页面、一个货币换算器、一个笑话页面，以及五个多页面品牌网站。每张卡片都链接到代码和在线演示。七个 SaaS 演示运行在浏览器内的 API 模拟之上；PropertyHub、FleetFlow 和 ServiceDesk 则运行随站点一起部署的演示 API，由它们的 ASP.NET Core 后端移植而来。每张卡片会说明属于哪一种。",
   "projects.more": "GitHub 上的更多内容",
 
   "about.title": "全栈，<br>端到端",
@@ -152,7 +152,7 @@ window.OT_DICT.zh = {
   "g.about_teaser": "这是关于 Omar 的快速简介。完整故事在“关于”页面。",
   "g.looking": "Omar 正在寻找：软件工程师职位，远程或现场，可立即到岗。",
   "g.cta": "这里是联系栏——邮箱或 WhatsApp，Omar 通常当天回复。",
-  "g.projects_head": "你在项目页面——二十三个公开项目，每一个都有代码和在线演示。点击任意卡片，我来解释。",
+  "g.projects_head": "你在项目页面——二十四个公开项目，每一个都有代码和在线演示。点击任意卡片，我来解释。",
   "g.about_head": "你在“关于”页面——Omar 的经验、教育、认证，以及他正在学习的内容。",
   "g.about_exp": "经验与技能：一年自主全栈项目，从数据库到界面。",
   "g.about_process": "Omar 的工作方式：理解、规划、设计、构建、部署——五个步骤，每次都如此。",

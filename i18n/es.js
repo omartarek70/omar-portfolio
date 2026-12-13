@@ -44,7 +44,7 @@ window.OT_DICT.es = {
   "cta.send": "Enviar un mensaje",
 
   "projects.eyebrow": "Portafolio",
-  "projects.lede": "Veintitrés proyectos públicos: una tienda en Next.js, diez demos SaaS (gimnasio, restaurante, caja de retail, clínica, servicio de campo, propiedades, logística, RRHH y nómina, alquiler de coches, escuela y formación), un sitio de clases en Angular, una app de nutrición, un sitio de agencia de viajes, una página del tiempo, un conversor de divisas, una página de chistes y cinco sitios de marca multipágina. Cada tarjeta enlaza al código y a una demo en vivo. Siete de las demos SaaS funcionan sobre una simulación de su API en el navegador; PropertyHub, FleetFlow y ServiceDesk usan una API de demo desplegada con el sitio, portada desde su backend ASP.NET Core. Cada tarjeta indica cuál.",
+  "projects.lede": "Veinticuatro proyectos públicos: una tienda en Next.js, diez demos SaaS (gimnasio, restaurante, caja de retail, clínica, servicio de campo, propiedades, logística, RRHH y nómina, alquiler de coches, escuela y formación), un sitio de clases en Angular, una app de nutrición, un sitio de agencia de viajes, una guía de ciudades, una página del tiempo, un conversor de divisas, una página de chistes y cinco sitios de marca multipágina. Cada tarjeta enlaza al código y a una demo en vivo. Siete de las demos SaaS funcionan sobre una simulación de su API en el navegador; PropertyHub, FleetFlow y ServiceDesk usan una API de demo desplegada con el sitio, portada desde su backend ASP.NET Core. Cada tarjeta indica cuál.",
   "projects.more": "Más en GitHub",
 
   "about.title": "Full-Stack,<br>De Principio A Fin",
@@ -152,7 +152,7 @@ window.OT_DICT.es = {
   "g.about_teaser": "Un resumen rápido de quién es Omar. La historia completa está en la página Sobre mí.",
   "g.looking": "Lo que Omar busca: un puesto de ingeniero de software, en remoto o presencial, para empezar de inmediato.",
   "g.cta": "Esta es la banda de contacto: correo o WhatsApp, y Omar suele responder el mismo día.",
-  "g.projects_head": "Estás en la página de proyectos: veintitrés proyectos públicos, cada uno con código y demo en vivo. Haz clic en cualquier tarjeta y la explico.",
+  "g.projects_head": "Estás en la página de proyectos: veinticuatro proyectos públicos, cada uno con código y demo en vivo. Haz clic en cualquier tarjeta y la explico.",
   "g.about_head": "Estás en la página Sobre mí: la experiencia de Omar, su formación, certificaciones y lo que está aprendiendo ahora.",
   "g.about_exp": "Experiencia y habilidades: un año de proyectos full-stack autodirigidos, de la base de datos a la UI.",
   "g.about_process": "Cómo trabaja Omar: entender, planificar, diseñar, construir, desplegar. Cinco pasos, siempre.",

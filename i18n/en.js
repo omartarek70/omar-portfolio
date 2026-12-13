@@ -44,7 +44,7 @@ window.OT_DICT.en = {
   "cta.send": "Send a message",
 
   "projects.eyebrow": "Portfolio",
-  "projects.lede": "Twenty-three public builds: a Next.js storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular storefront demo and an Angular tutoring site, a nutrition app, a travel agency site, a weather page, a currency converter, a joke page, and five multi-page brand sites. Every card links to the code and to a live demo. Seven of the SaaS demos run on an in-browser mock of their API; PropertyHub, FleetFlow and ServiceDesk run a demo API deployed with the site, ported from their ASP.NET Core backend. Each card says which.",
+  "projects.lede": "Twenty-four public builds: a Next.js storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular storefront demo and an Angular tutoring site, a nutrition app, a travel agency site, a city guide site, a weather page, a currency converter, a joke page, and five multi-page brand sites. Every card links to the code and to a live demo. Seven of the SaaS demos run on an in-browser mock of their API; PropertyHub, FleetFlow and ServiceDesk run a demo API deployed with the site, ported from their ASP.NET Core backend. Each card says which.",
   "projects.more": "More on GitHub",
 
   "about.title": "Full-Stack,<br>End To End",
@@ -179,7 +179,7 @@ window.OT_DICT.en = {
   "g.about_teaser": "A quick summary of who Omar is. The full story lives on the About page.",
   "g.looking": "What Omar is looking for: a software engineering role, remote or on-site, starting immediately.",
   "g.cta": "This is the contact strip — email or WhatsApp, and Omar usually replies the same day.",
-  "g.projects_head": "You're on the projects page — twenty-three public builds, each with code and a live demo. Click any card and I'll explain it.",
+  "g.projects_head": "You're on the projects page — twenty-four public builds, each with code and a live demo. Click any card and I'll explain it.",
   "g.about_head": "You're on the About page — Omar's experience, education, certifications, and what he's learning now.",
   "g.about_exp": "Experience and skills: a year of self-directed full-stack projects, from the database to the UI.",
   "g.about_process": "How Omar works: understand, plan, design, build, deploy — five steps, every time.",

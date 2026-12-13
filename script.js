@@ -5,6 +5,31 @@
    ============================================================ */
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- PUBLIC PROJECT COUNT ----------
+   The home stat is not typed in: it is the number of project cards on
+   /projects/, read from that page, so adding a card raises the number with
+   no other edit. Cached per session so a repeat visit paints instantly. */
+(function projectCount() {
+  const target = document.querySelector("[data-stat-projects]");
+  if (!target) return;
+  const KEY = "ot-project-count";
+  try {
+    const cached = sessionStorage.getItem(KEY);
+    if (cached) target.textContent = cached;
+  } catch (e) {}
+  fetch("/projects/", { credentials: "same-origin" })
+    .then((res) => (res.ok ? res.text() : Promise.reject(new Error("projects page " + res.status))))
+    .then((html) => {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const count = doc.querySelectorAll(".case-list .case").length;
+      if (!count) return;
+      target.textContent = String(count);
+      try { sessionStorage.setItem(KEY, String(count)); } catch (e) {}
+    })
+    .catch((err) => console.warn("project count unavailable:", err));
+})();
+
 const body = document.body;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pageVisible = () => document.visibilityState === "visible";
