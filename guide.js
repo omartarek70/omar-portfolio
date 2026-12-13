@@ -322,3 +322,21 @@
   requestAnimationFrame(tick);
   setTimeout(finish, 2600); // hard cap, always under 3s
 })();
+
+/* Keep the speech bubble off the case cards on small screens: while a case card is
+   on screen, the bubble hides itself (the droplet and its voice button stay). */
+(function () {
+  var wrap = document.getElementById("qatra");
+  var cases = document.querySelectorAll(".case");
+  if (!wrap || !cases.length || !("IntersectionObserver" in window)) return;
+  var mq = window.matchMedia("(max-width: 760px)");
+  var onScreen = new Set();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target); });
+    wrap.classList.toggle("qatra--behind", onScreen.size > 0);
+  }, { threshold: 0.04 });
+  Array.prototype.forEach.call(cases, function (c) { io.observe(c); });
+  mq.addEventListener("change", function () {
+    if (!mq.matches) { onScreen.clear(); wrap.classList.remove("qatra--behind"); }
+  });
+})();

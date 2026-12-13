@@ -908,16 +908,16 @@ html[data-theme="light"] .qatra-loader__logo img{ filter: invert(0.88) brightnes
   box-shadow: 0 40px 90px -60px rgba(0,0,0,.9);
 }
 .case__tag{
-  position:absolute; top: clamp(14px, 1.6vw, 22px); inset-inline-start: clamp(14px, 1.6vw, 22px);
+  display:block; margin:0 0 clamp(8px, 1.2vw, 16px);
   font-family: var(--font-mono); font-size:.64rem; letter-spacing:.14em; text-transform:uppercase;
-  color: var(--ink-faint); z-index:3;
+  color: var(--ink-faint);
 }
 
 /* three screenshots fanned out: centre in front, two behind, rotated */
 .case__fan{
   position:relative; display:flex; align-items:center; justify-content:center;
   height: clamp(230px, 33vw, 460px);
-  margin: 6px auto 0;
+  margin: 0 auto;
 }
 .case__shot{
   border-radius: clamp(8px, .9vw, 14px);
@@ -1006,4 +1006,9 @@ html[data-theme="light"] .qatra-loader__logo img{ filter: invert(0.88) brightnes
   .case__hero{ max-height: 300px; }
   .case__hero img{ max-height:300px; }
   .case__links{ gap:18px; flex-wrap:wrap; }
+}
+
+/* the guide's bubble must not cover the case cards on a phone */
+@media (max-width: 760px){
+  #qatra.qatra--behind .qatra__bubble{ display:none !important; }
 }
