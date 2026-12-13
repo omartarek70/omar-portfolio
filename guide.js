@@ -323,20 +323,22 @@
   setTimeout(finish, 2600); // hard cap, always under 3s
 })();
 
-/* Keep the speech bubble off the case cards on small screens: while the bubble's
-   own area overlaps a case card, it steps aside (the droplet and voice button stay). */
+/* Keep the speech bubble off the case cards at every width: while the bubble's own
+   area would cover a screenshot, a project name or a link, it steps aside and leaves
+   the droplet and the voice button. On wide screens the card list leaves it a lane,
+   so this only fires on the widths in between. */
 (function () {
   var wrap = document.getElementById("qatra");
   if (!wrap) return;
   var bubble = document.getElementById("qatra-bubble");
-  var cards = document.querySelectorAll(".case__card");
-  if (!bubble || !cards.length) return;
-  var mq = window.matchMedia("(max-width: 760px)");
+  if (!bubble) return;
+  var cards = document.querySelectorAll(".case__card, .case__hero, .case__name, .case__demo, .case__repo");
+  if (!cards.length) return;
   var queued = false;
   function overlaps(a, b) { return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom); }
   function check() {
     queued = false;
-    if (!mq.matches || bubble.hidden) { wrap.classList.remove("qatra--behind"); return; }
+    if (bubble.hidden) { wrap.classList.remove("qatra--behind"); return; }
     var r = bubble.getBoundingClientRect();
     var hit = false;
     for (var i = 0; i < cards.length; i++) {
@@ -349,7 +351,6 @@
   function queue() { if (!queued) { queued = true; requestAnimationFrame(check); } }
   window.addEventListener("scroll", queue, { passive: true });
   window.addEventListener("resize", queue);
-  mq.addEventListener("change", queue);
   var mo = new MutationObserver(function () {
     requestAnimationFrame(function () { check(); setTimeout(check, 140); });
   });

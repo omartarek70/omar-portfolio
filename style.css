@@ -846,6 +846,13 @@ html[lang="ar"] .learn__num, html[lang="ar"] .process-item__num, html[lang="ar"]
 html{ scrollbar-width:none; -ms-overflow-style:none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar{ display:none; width:0; height:0; }
 
+/* Wide screens: the projects page leaves the guide its own lane, so the bubble sits
+   beside the case cards instead of over a screenshot, a name or a link. */
+@media (min-width:1200px){
+  body:has(.case-list) .case-list{ padding-inline-end: 220px; }
+  body:has(.case-list) .qatra__bubble{ width: 260px; }
+}
+
 @media (max-width:640px){
   #qatra{ bottom:14px; inset-inline-end:14px; }
   .qatra__body{ width:52px; height:65px; }
@@ -1016,7 +1023,5 @@ html[data-theme="light"] .qatra-loader__logo img{ filter: invert(0.88) brightnes
   .case__links{ gap:18px; flex-wrap:wrap; }
 }
 
-/* the guide's bubble must not cover the case cards on a phone */
-@media (max-width: 760px){
-  #qatra.qatra--behind .qatra__bubble{ visibility:hidden !important; pointer-events:none !important; }
-}
+/* the guide's bubble must never cover a screenshot, a project name or a link */
+#qatra.qatra--behind .qatra__bubble{ visibility:hidden !important; pointer-events:none !important; }
