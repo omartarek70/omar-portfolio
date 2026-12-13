@@ -1025,3 +1025,9 @@ html[data-theme="light"] .qatra-loader__logo img{ filter: invert(0.88) brightnes
 
 /* the guide's bubble must never cover a screenshot, a project name or a link */
 #qatra.qatra--behind .qatra__bubble{ visibility:hidden !important; pointer-events:none !important; }
+
+/* Keep the projects page's "More on GitHub" link clear of the fixed Qatra
+   guide bubble, which sat on top of it at desktop widths. */
+@media (min-width: 1100px){
+  .section__head--bare{ padding-inline-end: 300px; }
+}
