@@ -44,7 +44,7 @@ window.OT_DICT.es = {
   "cta.send": "Enviar un mensaje",
 
   "projects.eyebrow": "Portafolio",
-  "projects.lede": "Dieciocho proyectos públicos: una tienda en Next.js, diez demos SaaS (gimnasio, restaurante, caja de retail, clínica, servicio de campo, propiedades, logística, RRHH y nómina, alquiler de coches, escuela y formación), un sitio de clases en Angular, una app de nutrición y cinco sitios de marca multipágina. Cada tarjeta enlaza al código y a una demo en vivo; las demos SaaS funcionan sobre una simulación de su API, y cada tarjeta lo indica.",
+  "projects.lede": "Dieciocho proyectos públicos: una tienda en Next.js, diez demos SaaS (gimnasio, restaurante, caja de retail, clínica, servicio de campo, propiedades, logística, RRHH y nómina, alquiler de coches, escuela y formación), un sitio de clases en Angular, una app de nutrición y cinco sitios de marca multipágina. Cada tarjeta enlaza al código y a una demo en vivo. Siete de las demos SaaS funcionan sobre una simulación de su API en el navegador; PropertyHub, FleetFlow y ServiceDesk usan una API de demo desplegada con el sitio, portada desde su backend ASP.NET Core. Cada tarjeta indica cuál.",
   "projects.more": "Más en GitHub",
 
   "about.title": "Full-Stack,<br>De Principio A Fin",
@@ -120,11 +120,11 @@ window.OT_DICT.es = {
   "proj.cliniccare.tag": "Demo SaaS",
   "proj.cliniccare.desc": "Gestión de clínicas: citas con registro, historiales de pacientes, facturación y recordatorios. Frontal React; la demo en vivo corre sobre una simulación TypeScript de la API ASP.NET Core con datos semilla.",
   "proj.servicedesk.tag": "Demo SaaS",
-  "proj.servicedesk.desc": "Operaciones de mantenimiento: solicitudes de clientes, asignación por un coordinador, visitas de técnicos con piezas y firma del cliente para cerrar el trabajo. Frontal React; la demo en vivo corre sobre una simulación TypeScript de la API ASP.NET Core con datos semilla.",
+  "proj.servicedesk.desc": "Operaciones de mantenimiento: solicitudes de clientes, asignación por un coordinador, visitas de técnicos con piezas y firma del cliente para cerrar el trabajo. Frontal React; la demo en vivo corre sobre una API de demo desplegada con el sitio, portada desde el backend ASP.NET Core, con datos semilla.",
   "proj.propertyhub.tag": "Demo SaaS",
-  "proj.propertyhub.desc": "Gestión de propiedades: unidades, contratos con renovaciones, cobro de alquileres con morosidad, solicitudes de mantenimiento y estados de cuenta del propietario. Frontal Angular; la demo en vivo corre sobre una simulación TypeScript de la API con datos semilla.",
+  "proj.propertyhub.desc": "Gestión de propiedades: unidades, contratos con renovaciones, cobro de alquileres con morosidad, solicitudes de mantenimiento y estados de cuenta del propietario. Frontal Angular; la demo en vivo corre sobre una API de demo desplegada con el sitio, portada desde el backend ASP.NET Core, con datos semilla.",
   "proj.fleetflow.tag": "Demo SaaS",
-  "proj.fleetflow.desc": "Espacio de trabajo logístico: envíos con transiciones de estado forzadas, asignación de conductores y vehículos con control de capacidad, panel en vivo y seguimiento público. Frontal Angular; la demo en vivo corre sobre una simulación TypeScript de la API con datos semilla.",
+  "proj.fleetflow.desc": "Espacio de trabajo logístico: envíos con transiciones de estado forzadas, asignación de conductores y vehículos con control de capacidad, panel en vivo y seguimiento público. Frontal Angular; la demo en vivo corre sobre una API de demo desplegada con el sitio, portada desde el backend ASP.NET Core, con datos semilla.",
   "proj.peopledesk.tag": "Demo SaaS",
   "proj.peopledesk.desc": "RRHH y nómina: registros de empleados, solicitudes de permisos con saldos y aprobaciones, asistencia y cierres mensuales de nómina que producen recibos. Frontal React; la demo en vivo corre sobre una simulación TypeScript de la API con datos semilla, y sus tramos fiscales son valores de demostración.",
   "proj.rentride.tag": "Demo SaaS",

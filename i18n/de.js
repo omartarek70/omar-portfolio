@@ -44,7 +44,7 @@ window.OT_DICT.de = {
   "cta.send": "Nachricht senden",
 
   "projects.eyebrow": "Portfolio",
-  "projects.lede": "Achtzehn öffentliche Projekte: eine Next.js-Boutique, zehn SaaS-Demos (Fitnessstudio, Restaurant, Einzelhandelskasse, Klinik, Außendienst, Immobilien, Logistik, HR und Gehalt, Autovermietung, Schule und Training), eine Angular-Nachhilfeseite, eine Ernährungs-App und fünf mehrseitige Markenseiten. Jede Karte verlinkt auf den Code und eine Live-Demo; die SaaS-Demos laufen auf einer API-Simulation, und jede Karte sagt das auch.",
+  "projects.lede": "Achtzehn öffentliche Projekte: eine Next.js-Boutique, zehn SaaS-Demos (Fitnessstudio, Restaurant, Einzelhandelskasse, Klinik, Außendienst, Immobilien, Logistik, HR und Gehalt, Autovermietung, Schule und Training), eine Angular-Nachhilfeseite, eine Ernährungs-App und fünf mehrseitige Markenseiten. Jede Karte verlinkt auf den Code und eine Live-Demo. Sieben der SaaS-Demos laufen auf einer API-Simulation im Browser; PropertyHub, FleetFlow und ServiceDesk laufen auf einer Demo-API, die mit der Seite ausgeliefert und aus ihrem ASP.NET-Core-Backend portiert ist. Jede Karte sagt, was zutrifft.",
   "projects.more": "Mehr auf GitHub",
 
   "about.title": "Full-Stack,<br>Von Anfang Bis Ende",
@@ -120,11 +120,11 @@ window.OT_DICT.de = {
   "proj.cliniccare.tag": "SaaS-Demo",
   "proj.cliniccare.desc": "Klinikverwaltung: Termine mit Check-in, Patientenakten, Abrechnung und Erinnerungen. React-Frontend; die Live-Demo läuft auf einem TypeScript-Mock der ASP.NET-Core-API mit Seed-Daten.",
   "proj.servicedesk.tag": "SaaS-Demo",
-  "proj.servicedesk.desc": "Instandhaltungsbetrieb: Kundenanfragen, Disponentenzuteilung, Technikerbesuche mit Teilen und eine Kundenunterschrift zum Abschluss. React-Frontend; die Live-Demo läuft auf einem TypeScript-Mock der ASP.NET-Core-API mit Seed-Daten.",
+  "proj.servicedesk.desc": "Instandhaltungsbetrieb: Kundenanfragen, Disponentenzuteilung, Technikerbesuche mit Teilen und eine Kundenunterschrift zum Abschluss. React-Frontend; die Live-Demo läuft auf einem Demo-API, die mit der Seite ausgeliefert und aus dem ASP.NET-Core-Backend portiert ist, mit Seed-Daten.",
   "proj.propertyhub.tag": "SaaS-Demo",
-  "proj.propertyhub.desc": "Immobilienverwaltung: Einheiten, Mietverträge mit Verlängerungen, Mieteinzug mit Rückständen, Wartungsanfragen und Eigentümerabrechnungen. Angular-Frontend; die Live-Demo läuft auf einem TypeScript-Mock der API mit Seed-Daten.",
+  "proj.propertyhub.desc": "Immobilienverwaltung: Einheiten, Mietverträge mit Verlängerungen, Mieteinzug mit Rückständen, Wartungsanfragen und Eigentümerabrechnungen. Angular-Frontend; die Live-Demo läuft auf einem Demo-API, die mit der Seite ausgeliefert und aus dem ASP.NET-Core-Backend portiert ist, mit Seed-Daten.",
   "proj.fleetflow.tag": "SaaS-Demo",
-  "proj.fleetflow.desc": "Logistik-Arbeitsplatz: Sendungen mit erzwungenen Statusübergängen, Fahrer- und Fahrzeugzuteilung mit Kapazitätsprüfung, ein Live-Dashboard und öffentliches Tracking. Angular-Frontend; die Live-Demo läuft auf einem TypeScript-Mock der API mit Seed-Daten.",
+  "proj.fleetflow.desc": "Logistik-Arbeitsplatz: Sendungen mit erzwungenen Statusübergängen, Fahrer- und Fahrzeugzuteilung mit Kapazitätsprüfung, ein Live-Dashboard und öffentliches Tracking. Angular-Frontend; die Live-Demo läuft auf einem Demo-API, die mit der Seite ausgeliefert und aus dem ASP.NET-Core-Backend portiert ist, mit Seed-Daten.",
   "proj.peopledesk.tag": "SaaS-Demo",
   "proj.peopledesk.desc": "HR und Gehalt: Mitarbeiterakten, Urlaubsanträge mit Salden und Genehmigungen, Anwesenheit und monatliche Gehaltsläufe, die Abrechnungen erzeugen. React-Frontend; die Live-Demo läuft auf einem TypeScript-Mock der API mit Seed-Daten, und ihre Steuerklassen sind Demo-Werte.",
   "proj.rentride.tag": "SaaS-Demo",

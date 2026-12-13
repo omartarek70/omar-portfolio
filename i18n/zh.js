@@ -44,7 +44,7 @@ window.OT_DICT.zh = {
   "cta.send": "发送消息",
 
   "projects.eyebrow": "作品集",
-  "projects.lede": "十八个公开项目：一个 Next.js 商城、十个 SaaS 演示（健身房、餐厅、零售收银、诊所、现场维修、房产、物流、人力资源与薪资、租车、学校和培训）、一个 Angular 家教网站、一个营养应用，以及五个多页面品牌网站。每张卡片都链接到代码和在线演示；SaaS 演示运行在其 API 的模拟之上，每张卡片都会注明。",
+  "projects.lede": "十八个公开项目：一个 Next.js 商城、十个 SaaS 演示（健身房、餐厅、零售收银、诊所、现场维修、房产、物流、人力资源与薪资、租车、学校和培训）、一个 Angular 家教网站、一个营养应用，以及五个多页面品牌网站。每张卡片都链接到代码和在线演示。七个 SaaS 演示运行在浏览器内的 API 模拟之上；PropertyHub、FleetFlow 和 ServiceDesk 则运行随站点一起部署的演示 API，由它们的 ASP.NET Core 后端移植而来。每张卡片会说明属于哪一种。",
   "projects.more": "GitHub 上的更多内容",
 
   "about.title": "全栈，<br>端到端",
@@ -120,11 +120,11 @@ window.OT_DICT.zh = {
   "proj.cliniccare.tag": "SaaS 演示",
   "proj.cliniccare.desc": "诊所管理：带签到的预约、患者档案、账单和提醒。React 前端；在线演示运行在带种子数据的 ASP.NET Core API 的 TypeScript 模拟之上。",
   "proj.servicedesk.tag": "SaaS 演示",
-  "proj.servicedesk.desc": "维修运营：客户请求、调度员派单、带配件的技师上门，以及客户签字完工。React 前端；在线演示运行在带种子数据的 ASP.NET Core API 的 TypeScript 模拟之上。",
+  "proj.servicedesk.desc": "维修运营：客户请求、调度员派单、带配件的技师上门，以及客户签字完工。React 前端；在线演示运行在随站点部署的演示 API 上，由 ASP.NET Core 后端移植而来，带种子数据。",
   "proj.propertyhub.tag": "SaaS 演示",
-  "proj.propertyhub.desc": "物业管理：单元、可续租的租约、带欠款的租金收缴、维修请求和业主对账单。Angular 前端；在线演示运行在带种子数据的 API 的 TypeScript 模拟之上。",
+  "proj.propertyhub.desc": "物业管理：单元、可续租的租约、带欠款的租金收缴、维修请求和业主对账单。Angular 前端；在线演示运行在随站点部署的演示 API 上，由 ASP.NET Core 后端移植而来，带种子数据。",
   "proj.fleetflow.tag": "SaaS 演示",
-  "proj.fleetflow.desc": "物流工作台：带强制状态流转的货运、带容量检查的司机与车辆分配、实时仪表盘和公开追踪。Angular 前端；在线演示运行在带种子数据的 API 的 TypeScript 模拟之上。",
+  "proj.fleetflow.desc": "物流工作台：带强制状态流转的货运、带容量检查的司机与车辆分配、实时仪表盘和公开追踪。Angular 前端；在线演示运行在随站点部署的演示 API 上，由 ASP.NET Core 后端移植而来，带种子数据。",
   "proj.peopledesk.tag": "SaaS 演示",
   "proj.peopledesk.desc": "人力资源与薪资：员工档案、带余额和审批的请假、考勤，以及生成工资单的月度发薪。React 前端；在线演示运行在带种子数据的 API 的 TypeScript 模拟之上，其税档为演示数据。",
   "proj.rentride.tag": "SaaS 演示",

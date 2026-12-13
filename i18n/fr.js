@@ -44,7 +44,7 @@ window.OT_DICT.fr = {
   "cta.send": "Envoyer un message",
 
   "projects.eyebrow": "Portfolio",
-  "projects.lede": "Dix-huit réalisations publiques : une boutique Next.js, dix démos SaaS (salle de sport, restaurant, caisse de détail, clinique, maintenance, immobilier, logistique, RH et paie, location de voitures, école et formation), un site de cours en Angular, une application nutrition et cinq sites de marque multi-pages. Chaque carte mène au code et à une démo en ligne ; les démos SaaS tournent sur une simulation de leur API, et chaque carte le précise.",
+  "projects.lede": "Dix-huit réalisations publiques : une boutique Next.js, dix démos SaaS (salle de sport, restaurant, caisse de détail, clinique, maintenance, immobilier, logistique, RH et paie, location de voitures, école et formation), un site de cours en Angular, une application nutrition et cinq sites de marque multi-pages. Chaque carte mène au code et à une démo en ligne. Sept des démos SaaS tournent sur une simulation de leur API dans le navigateur ; PropertyHub, FleetFlow et ServiceDesk tournent sur une API de démo déployée avec le site, portée depuis leur backend ASP.NET Core. Chaque carte précise laquelle.",
   "projects.more": "Plus sur GitHub",
 
   "about.title": "Full-Stack,<br>De Bout En Bout",
@@ -120,11 +120,11 @@ window.OT_DICT.fr = {
   "proj.cliniccare.tag": "Démo SaaS",
   "proj.cliniccare.desc": "Gestion de clinique : rendez-vous avec enregistrement, dossiers patients, facturation et rappels. Frontal React ; la démo en ligne tourne sur une simulation TypeScript de l'API ASP.NET Core avec données d'amorçage.",
   "proj.servicedesk.tag": "Démo SaaS",
-  "proj.servicedesk.desc": "Opérations de maintenance : demandes clients, affectation par un répartiteur, visites de techniciens avec pièces, et signature du client pour clôturer. Frontal React ; la démo en ligne tourne sur une simulation TypeScript de l'API ASP.NET Core avec données d'amorçage.",
+  "proj.servicedesk.desc": "Opérations de maintenance : demandes clients, affectation par un répartiteur, visites de techniciens avec pièces, et signature du client pour clôturer. Frontal React ; la démo en ligne tourne sur une API de démo déployée avec le site, portée depuis le backend ASP.NET Core, avec données d'amorçage.",
   "proj.propertyhub.tag": "Démo SaaS",
-  "proj.propertyhub.desc": "Gestion immobilière : unités, baux avec renouvellements, encaissement des loyers avec arriérés, demandes de maintenance et relevés des propriétaires. Frontal Angular ; la démo en ligne tourne sur une simulation TypeScript de l'API avec données d'amorçage.",
+  "proj.propertyhub.desc": "Gestion immobilière : unités, baux avec renouvellements, encaissement des loyers avec arriérés, demandes de maintenance et relevés des propriétaires. Frontal Angular ; la démo en ligne tourne sur une API de démo déployée avec le site, portée depuis le backend ASP.NET Core, avec données d'amorçage.",
   "proj.fleetflow.tag": "Démo SaaS",
-  "proj.fleetflow.desc": "Espace logistique : expéditions avec transitions d'état imposées, affectation chauffeurs et véhicules avec contrôle de capacité, tableau de bord en direct et suivi public. Frontal Angular ; la démo en ligne tourne sur une simulation TypeScript de l'API avec données d'amorçage.",
+  "proj.fleetflow.desc": "Espace logistique : expéditions avec transitions d'état imposées, affectation chauffeurs et véhicules avec contrôle de capacité, tableau de bord en direct et suivi public. Frontal Angular ; la démo en ligne tourne sur une API de démo déployée avec le site, portée depuis le backend ASP.NET Core, avec données d'amorçage.",
   "proj.peopledesk.tag": "Démo SaaS",
   "proj.peopledesk.desc": "RH et paie : dossiers employés, demandes de congés avec soldes et validations, présence, et cycles de paie mensuels qui produisent les bulletins. Frontal React ; la démo en ligne tourne sur une simulation TypeScript de l'API avec données d'amorçage, et ses tranches d'imposition sont des valeurs de démo.",
   "proj.rentride.tag": "Démo SaaS",

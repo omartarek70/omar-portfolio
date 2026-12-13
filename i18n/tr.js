@@ -44,7 +44,7 @@ window.OT_DICT.tr = {
   "cta.send": "Mesaj gönder",
 
   "projects.eyebrow": "Portföy",
-  "projects.lede": "On sekiz açık proje: bir Next.js mağazası, on SaaS demosu (spor salonu, restoran, perakende kasası, klinik, saha servisi, emlak, lojistik, İK ve bordro, araç kiralama, okul ve eğitim), bir Angular özel ders sitesi, bir beslenme uygulaması ve beş çok sayfalı marka sitesi. Her kart koda ve canlı demoya bağlanır; SaaS demolari API'lerinin bir simülasyonunda çalışır ve her kart bunu belirtir.",
+  "projects.lede": "On sekiz açık proje: bir Next.js mağazası, on SaaS demosu (spor salonu, restoran, perakende kasası, klinik, saha servisi, emlak, lojistik, İK ve bordro, araç kiralama, okul ve eğitim), bir Angular özel ders sitesi, bir beslenme uygulaması ve beş çok sayfalı marka sitesi. Her kart koda ve canlı demoya bağlanır. SaaS demolardan yedisi API'lerinin tarayıcı içi simülasyonunda çalışır; PropertyHub, FleetFlow ve ServiceDesk ise sitenin yanında yayınlanan, ASP.NET Core arka ucundan taşınmış bir demo API üzerinde çalışır. Her kart hangisinin geçerli olduğunu söyler.",
   "projects.more": "GitHub'da daha fazlası",
 
   "about.title": "Full-Stack,<br>Baştan Sona",
@@ -120,11 +120,11 @@ window.OT_DICT.tr = {
   "proj.cliniccare.tag": "SaaS demosu",
   "proj.cliniccare.desc": "Klinik yönetimi: giriş kayıtlı randevular, hasta dosyaları, faturalandırma ve hatırlatıcılar. React ön yüzü; canlı demo, başlangıç verili ASP.NET Core API'sinin bir TypeScript simülasyonunda çalışır.",
   "proj.servicedesk.tag": "SaaS demosu",
-  "proj.servicedesk.desc": "Bakım operasyonları: müşteri talepleri, dağıtıcı ataması, parçalı teknisyen ziyaretleri ve işi kapatmak için müşteri imzası. React ön yüzü; canlı demo, başlangıç verili ASP.NET Core API'sinin bir TypeScript simülasyonunda çalışır.",
+  "proj.servicedesk.desc": "Bakım operasyonları: müşteri talepleri, dağıtıcı ataması, parçalı teknisyen ziyaretleri ve işi kapatmak için müşteri imzası. React ön yüzü; canlı demo, sitenin yanında yayınlanan ve ASP.NET Core arka ucundan taşınmış bir demo API üzerinde, başlangıç verisiyle çalışır.",
   "proj.propertyhub.tag": "SaaS demosu",
-  "proj.propertyhub.desc": "Emlak yönetimi: birimler, yenilemeli kira sözleşmeleri, gecikmeli kira tahsilatı, bakım talepleri ve malik hesap özetleri. Angular ön yüzü; canlı demo, başlangıç verili API'nin bir TypeScript simülasyonunda çalışır.",
+  "proj.propertyhub.desc": "Emlak yönetimi: birimler, yenilemeli kira sözleşmeleri, gecikmeli kira tahsilatı, bakım talepleri ve malik hesap özetleri. Angular ön yüzü; canlı demo, sitenin yanında yayınlanan ve ASP.NET Core arka ucundan taşınmış bir demo API üzerinde, başlangıç verisiyle çalışır.",
   "proj.fleetflow.tag": "SaaS demosu",
-  "proj.fleetflow.desc": "Lojistik çalışma alanı: zorunlu durum geçişli sevkiyatlar, kapasite kontrollü sürücü ve araç ataması, canlı panel ve herkese açık takip. Angular ön yüzü; canlı demo, başlangıç verili API'nin bir TypeScript simülasyonunda çalışır.",
+  "proj.fleetflow.desc": "Lojistik çalışma alanı: zorunlu durum geçişli sevkiyatlar, kapasite kontrollü sürücü ve araç ataması, canlı panel ve herkese açık takip. Angular ön yüzü; canlı demo, sitenin yanında yayınlanan ve ASP.NET Core arka ucundan taşınmış bir demo API üzerinde, başlangıç verisiyle çalışır.",
   "proj.peopledesk.tag": "SaaS demosu",
   "proj.peopledesk.desc": "İK ve bordro: personel kayıtları, bakiye ve onaylı izin talepleri, devam takibi ve bordro fişleri üreten aylık bordro çalıştırmaları. React ön yüzü; canlı demo, başlangıç verili API'nin bir TypeScript simülasyonunda çalışır ve vergi dilimleri demo değerleridir.",
   "proj.rentride.tag": "SaaS demosu",

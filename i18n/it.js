@@ -44,7 +44,7 @@ window.OT_DICT.it = {
   "cta.send": "Invia un messaggio",
 
   "projects.eyebrow": "Portfolio",
-  "projects.lede": "Diciotto progetti pubblici: un negozio in Next.js, dieci demo SaaS (palestra, ristorante, cassa retail, clinica, manutenzione sul campo, immobili, logistica, HR e paghe, autonoleggio, scuola e formazione), un sito di lezioni in Angular, un'app di nutrizione e cinque siti di brand multipagina. Ogni scheda rimanda al codice e a una demo live; le demo SaaS girano su una simulazione della loro API, e ogni scheda lo dichiara.",
+  "projects.lede": "Diciotto progetti pubblici: un negozio in Next.js, dieci demo SaaS (palestra, ristorante, cassa retail, clinica, manutenzione sul campo, immobili, logistica, HR e paghe, autonoleggio, scuola e formazione), un sito di lezioni in Angular, un'app di nutrizione e cinque siti di brand multipagina. Ogni scheda rimanda al codice e a una demo live. Sette delle demo SaaS girano su una simulazione della loro API nel browser; PropertyHub, FleetFlow e ServiceDesk girano su un'API demo distribuita con il sito, portata dal loro backend ASP.NET Core. Ogni scheda dice quale.",
   "projects.more": "Altro su GitHub",
 
   "about.title": "Full-Stack,<br>Dall'Inizio Alla Fine",
@@ -120,11 +120,11 @@ window.OT_DICT.it = {
   "proj.cliniccare.tag": "Demo SaaS",
   "proj.cliniccare.desc": "Gestione di cliniche: appuntamenti con check-in, cartelle pazienti, fatturazione e promemoria. Front-end React; la demo live gira su una simulazione TypeScript dell'API ASP.NET Core con dati di esempio.",
   "proj.servicedesk.tag": "Demo SaaS",
-  "proj.servicedesk.desc": "Operazioni di manutenzione: richieste dei clienti, assegnazione da parte del coordinatore, visite dei tecnici con ricambi e firma del cliente per chiudere il lavoro. Front-end React; la demo live gira su una simulazione TypeScript dell'API ASP.NET Core con dati di esempio.",
+  "proj.servicedesk.desc": "Operazioni di manutenzione: richieste dei clienti, assegnazione da parte del coordinatore, visite dei tecnici con ricambi e firma del cliente per chiudere il lavoro. Front-end React; la demo live gira su una API demo distribuita con il sito, portata dal backend ASP.NET Core, con dati di esempio.",
   "proj.propertyhub.tag": "Demo SaaS",
-  "proj.propertyhub.desc": "Gestione immobiliare: unità, contratti con rinnovi, riscossione affitti con arretrati, richieste di manutenzione ed estratti conto per i proprietari. Front-end Angular; la demo live gira su una simulazione TypeScript dell'API con dati di esempio.",
+  "proj.propertyhub.desc": "Gestione immobiliare: unità, contratti con rinnovi, riscossione affitti con arretrati, richieste di manutenzione ed estratti conto per i proprietari. Front-end Angular; la demo live gira su una API demo distribuita con il sito, portata dal backend ASP.NET Core, con dati di esempio.",
   "proj.fleetflow.tag": "Demo SaaS",
-  "proj.fleetflow.desc": "Area di lavoro logistica: spedizioni con transizioni di stato vincolate, assegnazione di autisti e veicoli con controlli di capacità, dashboard live e tracciamento pubblico. Front-end Angular; la demo live gira su una simulazione TypeScript dell'API con dati di esempio.",
+  "proj.fleetflow.desc": "Area di lavoro logistica: spedizioni con transizioni di stato vincolate, assegnazione di autisti e veicoli con controlli di capacità, dashboard live e tracciamento pubblico. Front-end Angular; la demo live gira su una API demo distribuita con il sito, portata dal backend ASP.NET Core, con dati di esempio.",
   "proj.peopledesk.tag": "Demo SaaS",
   "proj.peopledesk.desc": "HR e paghe: anagrafiche dipendenti, richieste di ferie con saldi e approvazioni, presenze e paghe mensili che producono i cedolini. Front-end React; la demo live gira su una simulazione TypeScript dell'API con dati di esempio, e gli scaglioni fiscali sono valori dimostrativi.",
   "proj.rentride.tag": "Demo SaaS",

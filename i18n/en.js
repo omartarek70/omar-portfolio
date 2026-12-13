@@ -44,7 +44,7 @@ window.OT_DICT.en = {
   "cta.send": "Send a message",
 
   "projects.eyebrow": "Portfolio",
-  "projects.lede": "Nineteen public builds: a Next.js storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular storefront demo and an Angular tutoring site, a nutrition app, and five multi-page brand sites. Every card links to the code and to a live demo; the SaaS demos run on a mock of their API, and each card says so.",
+  "projects.lede": "Nineteen public builds: a Next.js storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular storefront demo and an Angular tutoring site, a nutrition app, and five multi-page brand sites. Every card links to the code and to a live demo. Seven of the SaaS demos run on an in-browser mock of their API; PropertyHub, FleetFlow and ServiceDesk run a demo API deployed with the site, ported from their ASP.NET Core backend. Each card says which.",
   "projects.more": "More on GitHub",
 
   "about.title": "Full-Stack,<br>End To End",
@@ -121,11 +121,11 @@ window.OT_DICT.en = {
   "proj.cliniccare.tag": "SaaS demo",
   "proj.cliniccare.desc": "Clinic management: appointments with check-in, patient files, billing and reminders. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.",
   "proj.servicedesk.tag": "SaaS demo",
-  "proj.servicedesk.desc": "Maintenance operations: customer requests, dispatcher assignment, technician visits with parts, and a customer signature to close the job. React front end; the live demo runs on a TypeScript mock of the ASP.NET Core API with seeded data.",
+  "proj.servicedesk.desc": "Maintenance operations: customer requests, dispatcher assignment, technician visits with parts, and a customer signature to close the job. React front end; the live demo runs on a demo API deployed with the site, ported from the ASP.NET Core backend, with seeded data.",
   "proj.propertyhub.tag": "SaaS demo",
-  "proj.propertyhub.desc": "Property management: units, leases with renewals, rent collection with arrears, maintenance requests and owner statements. Angular front end; the live demo runs on a TypeScript mock of the API with seeded data.",
+  "proj.propertyhub.desc": "Property management: units, leases with renewals, rent collection with arrears, maintenance requests and owner statements. Angular front end; the live demo runs on a demo API deployed with the site, ported from the ASP.NET Core backend, with seeded data.",
   "proj.fleetflow.tag": "SaaS demo",
-  "proj.fleetflow.desc": "Logistics workspace: shipments with enforced status transitions, driver and vehicle assignment with capacity checks, a live dashboard and public tracking. Angular front end; the live demo runs on a TypeScript mock of the API with seeded data.",
+  "proj.fleetflow.desc": "Logistics workspace: shipments with enforced status transitions, driver and vehicle assignment with capacity checks, a live dashboard and public tracking. Angular front end; the live demo runs on a demo API deployed with the site, ported from the ASP.NET Core backend, with seeded data.",
   "proj.peopledesk.tag": "SaaS demo",
   "proj.peopledesk.desc": "HR and payroll: employee records, leave requests with balances and approvals, attendance, and monthly payroll runs that produce payslips. React front end; the live demo runs on a TypeScript mock of the API with seeded data, and its tax brackets are demo values.",
   "proj.rentride.tag": "SaaS demo",
