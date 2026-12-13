@@ -24,6 +24,7 @@
   --font-script: "Caveat", cursive;
 
   --edge: clamp(20px, 6vw, 80px);
+  --nav-h: 88px;
   --ease: cubic-bezier(.16,.8,.24,1);
 }
 
@@ -102,12 +103,19 @@ main, header, footer, section{ position:relative; z-index:2; }
 .nav__burger span{ width:14px; height:1.5px; background: var(--ink); }
 .mobile-menu{
   position:fixed; inset:0; z-index:49; background: var(--bg);
-  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:22px; padding:0 var(--edge);
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start;
+  gap:22px;
+  /* the drawer starts below the fixed header, so the first item is never under it */
+  padding: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 16px) var(--edge)
+           calc(28px + env(safe-area-inset-bottom, 0px));
+  overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
   transform: translateY(-100%); visibility:hidden;
   transition: transform .5s var(--ease), visibility .5s;
 }
 .mobile-menu.open{ transform: translateY(0); visibility:visible; }
-.mobile-menu a{ font-family: var(--font-display); font-size:2rem; }
+.mobile-menu a{ font-family: var(--font-display); font-size:2rem; flex:0 0 auto; }
+/* the guide keeps out of the open drawer */
+body.menu-open #qatra{ display:none; }
 
 /* ============================================================
    HERO
@@ -721,7 +729,7 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
 .lang__menu button:hover{ background: var(--red-soft); color: var(--ink); }
 .lang__menu button[aria-pressed="true"]{ color: var(--red-text); }
 .lang__menu .lang__tag{ font-family:var(--font-mono); font-size:.62rem; letter-spacing:.08em; opacity:.6; }
-.mobile-menu__langs{ display:flex; flex-wrap:wrap; gap:10px; margin-top:34px; }
+.mobile-menu__langs{ display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; padding-top:34px; }
 .mobile-menu__langs button{
   border:1px solid var(--line-strong); border-radius:16px; padding:7px 13px;
   font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em; color:var(--ink-dim);

@@ -43,6 +43,7 @@ const mobileMenu = document.getElementById("mobile-menu");
 
 function setMenu(open) {
   mobileMenu.classList.toggle("open", open);
+  document.body.classList.toggle("menu-open", open);
   burger.setAttribute("aria-expanded", open ? "true" : "false");
   burger.setAttribute("aria-label", open ? TT("misc.menu_close", "Close menu") : TT("misc.menu", "Open menu"));
   if (open) {
