@@ -1010,5 +1010,5 @@ html[data-theme="light"] .qatra-loader__logo img{ filter: invert(0.88) brightnes
 
 /* the guide's bubble must not cover the case cards on a phone */
 @media (max-width: 760px){
-  #qatra.qatra--behind .qatra__bubble{ display:none !important; }
+  #qatra.qatra--behind .qatra__bubble{ visibility:hidden !important; pointer-events:none !important; }
 }
