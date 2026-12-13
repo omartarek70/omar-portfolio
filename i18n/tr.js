@@ -44,7 +44,7 @@ window.OT_DICT.tr = {
   "cta.send": "Mesaj gönder",
 
   "projects.eyebrow": "Portföy",
-  "projects.lede": "Yirmi açık proje: bir Next.js mağazası, on SaaS demosu (spor salonu, restoran, perakende kasası, klinik, saha servisi, emlak, lojistik, İK ve bordro, araç kiralama, okul ve eğitim), bir Angular özel ders sitesi, bir beslenme uygulaması, bir seyahat acentesi sitesi ve beş çok sayfalı marka sitesi. Her kart koda ve canlı demoya bağlanır. SaaS demolardan yedisi API'lerinin tarayıcı içi simülasyonunda çalışır; PropertyHub, FleetFlow ve ServiceDesk ise sitenin yanında yayınlanan, ASP.NET Core arka ucundan taşınmış bir demo API üzerinde çalışır. Her kart hangisinin geçerli olduğunu söyler.",
+  "projects.lede": "On dokuz açık proje: bir Next.js mağazası, on SaaS demosu (spor salonu, restoran, perakende kasası, klinik, saha servisi, emlak, lojistik, İK ve bordro, araç kiralama, okul ve eğitim), bir Angular özel ders sitesi, bir beslenme uygulaması ve beş çok sayfalı marka sitesi. Her kart koda ve canlı demoya bağlanır. SaaS demolardan yedisi API'lerinin tarayıcı içi simülasyonunda çalışır; PropertyHub, FleetFlow ve ServiceDesk ise sitenin yanında yayınlanan, ASP.NET Core arka ucundan taşınmış bir demo API üzerinde çalışır. Her kart hangisinin geçerli olduğunu söyler.",
   "projects.more": "GitHub'da daha fazlası",
 
   "about.title": "Full-Stack,<br>Baştan Sona",

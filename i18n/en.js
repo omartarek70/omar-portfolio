@@ -44,7 +44,7 @@ window.OT_DICT.en = {
   "cta.send": "Send a message",
 
   "projects.eyebrow": "Portfolio",
-  "projects.lede": "Twenty public builds: a Next.js storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular storefront demo and an Angular tutoring site, a nutrition app, a travel agency site, and five multi-page brand sites. Every card links to the code and to a live demo. Seven of the SaaS demos run on an in-browser mock of their API; PropertyHub, FleetFlow and ServiceDesk run a demo API deployed with the site, ported from their ASP.NET Core backend. Each card says which.",
+  "projects.lede": "Nineteen public builds: a Next.js storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular storefront demo and an Angular tutoring site, a nutrition app, and five multi-page brand sites. Every card links to the code and to a live demo. Seven of the SaaS demos run on an in-browser mock of their API; PropertyHub, FleetFlow and ServiceDesk run a demo API deployed with the site, ported from their ASP.NET Core backend. Each card says which.",
   "projects.more": "More on GitHub",
 
   "about.title": "Full-Stack,<br>End To End",
@@ -196,11 +196,6 @@ window.OT_DICT.en = {
   "case.apexprints.s1": "One typed catalogue of 14 prints, each with its own artwork file instead of a reused placeholder.",
   "case.apexprints.s2": "Search and three filters that combine instead of replacing each other, driving a computed result list in Angular signals.",
   "case.apexprints.s3": "JDM, Off-Road and Wheel pages share one grid component, and the build prerenders every route to static HTML.",
-  "proj.travella.tag": "Front-end demo",
-  "case.travella.challenge": "A travel site has to answer three questions before anyone books: where, how much, and what is included. The build it started from answered none of them — placeholder copy, placeholder prices, a booking form that did nothing, and links to pages that did not exist.",
-  "case.travella.s1": "Every section rewritten with real copy: eight services, eight destinations behind a working region filter, and four packages that state the price, the nights and what each one covers.",
-  "case.travella.s2": "The missing pages built: a booking form that checks the name, the email, that the travel date is not in the past and that the return date follows it, then shows exactly what would be sent. Plus a 404 that routes back into the site.",
-  "case.travella.s3": "The template's design and photography kept and credited in the footer and the README, so the page claims nothing it did not do.",
   "case.gympulse.challenge": "A gym front desk runs on speed: the member is at the counter, the class starts in five minutes, and a renewal or a freeze is done mid-conversation. Paper cards and spreadsheets lose the arrears and the waiting list.",
   "case.gympulse.s1": "Front desk check-in by name or phone, with renewal and freeze on the same screen.",
   "case.gympulse.s2": "Memberships and class booking with a real waitlist instead of a notebook.",
