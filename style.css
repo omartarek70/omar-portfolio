@@ -886,3 +886,124 @@ html[data-theme="light"] .qatra-loader__logo img{ filter: invert(0.88) brightnes
 /* Qatra's bob stays on the compositor, so it keeps moving on a phone
    while the page is doing other work. */
 .qatra__body{ will-change: transform; }
+
+/* ============================================================
+   CASE CARDS — agency-style project presentation (/projects/)
+   Layout only. Colours come from tokens, so a palette change is a
+   token change here and nowhere else.
+   ============================================================ */
+.case-list{ display:flex; flex-direction:column; gap: clamp(70px, 9vw, 130px); }
+
+.case{ display:flex; flex-direction:column; align-items:center; }
+
+/* the big rounded card holding the three fanned screenshots */
+.case__card{
+  position:relative; width:100%; border-radius: clamp(20px, 2.4vw, 34px);
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--red-soft) 0%, transparent 62%),
+    linear-gradient(180deg, var(--bg-raised) 0%, var(--bg-card) 100%);
+  border:1px solid var(--line);
+  padding: clamp(26px, 4.4vw, 64px) clamp(18px, 3.4vw, 54px) clamp(30px, 4vw, 58px);
+  overflow:hidden;
+  box-shadow: 0 40px 90px -60px rgba(0,0,0,.9);
+}
+.case__tag{
+  position:absolute; top: clamp(14px, 1.6vw, 22px); inset-inline-start: clamp(14px, 1.6vw, 22px);
+  font-family: var(--font-mono); font-size:.64rem; letter-spacing:.14em; text-transform:uppercase;
+  color: var(--ink-faint); z-index:3;
+}
+
+/* three screenshots fanned out: centre in front, two behind, rotated */
+.case__fan{
+  position:relative; display:flex; align-items:center; justify-content:center;
+  height: clamp(230px, 33vw, 460px);
+  margin: 6px auto 0;
+}
+.case__shot{
+  border-radius: clamp(8px, .9vw, 14px);
+  border:1px solid var(--line-strong);
+  box-shadow: 0 26px 60px -34px rgba(0,0,0,.95), 0 2px 0 rgba(255,255,255,.03) inset;
+  object-fit: cover; object-position: top center;
+  background: var(--bg);
+}
+.case__shot--c{
+  position:relative; z-index:2;
+  width: clamp(190px, 30vw, 430px);
+  height: 100%;
+  transform: translateY(-2%);
+}
+.case__shot--l,
+.case__shot--r{
+  position:absolute; top:8%; z-index:1;
+  width: clamp(150px, 23vw, 330px);
+  height: 84%;
+  opacity:.95;
+}
+.case__shot--l{ left: 2%; transform: rotate(-5deg); transform-origin: bottom right; object-position: center 32%; }
+.case__shot--r{ right: 2%; transform: rotate(5deg); transform-origin: bottom left; object-position: center 68%; }
+.case__card:hover .case__shot--c{ transform: translateY(-3.5%); }
+.case__shot{ transition: transform .6s var(--ease); }
+.case__card:hover .case__shot--l{ transform: rotate(-6.5deg) translateX(-4px); }
+.case__card:hover .case__shot--r{ transform: rotate(6.5deg) translateX(4px); }
+
+/* project name, large, centred under the card */
+.case__name{
+  margin: clamp(20px, 2.6vw, 34px) 0 0; text-align:center;
+  font-family: var(--font-display); font-weight:400; letter-spacing:.01em;
+  font-size: clamp(1.9rem, 5.2vw, 3.9rem); line-height:1.02;
+}
+.case__name a{ transition: color .25s var(--ease); }
+.case__name a:hover{ color: var(--red-text); }
+
+/* case study block */
+.case__body{
+  width:100%; max-width: 980px; margin: clamp(28px, 4vw, 52px) auto 0;
+  padding-top: clamp(22px, 3vw, 34px); border-top:1px solid var(--line);
+}
+.case__hero{
+  margin:0 0 clamp(24px, 3vw, 40px); border-radius: clamp(12px, 1.4vw, 20px); overflow:hidden;
+  border:1px solid var(--line); background: var(--bg-raised);
+  max-height: 460px;
+}
+.case__hero img{ width:100%; height:100%; max-height:460px; object-fit:cover; object-position: top center; }
+.case__label{
+  font-family: var(--font-mono); font-weight:500; font-size: clamp(.72rem, .95vw, .84rem);
+  letter-spacing:.18em; text-transform:uppercase; color: var(--red-text);
+  margin: clamp(18px, 2.4vw, 30px) 0 10px;
+}
+.case__text{
+  font-size: clamp(1rem, 1.35vw, 1.16rem); line-height:1.72; color: var(--ink-dim);
+  margin:0; max-width: 74ch;
+}
+.case__list{ margin: 6px 0 0; display:flex; flex-direction:column; gap:10px; max-width: 74ch; }
+.case__list li{
+  position:relative; padding-inline-start: 22px;
+  font-size: clamp(.95rem, 1.25vw, 1.06rem); line-height:1.66; color: var(--ink-dim);
+}
+.case__list li::before{
+  content:""; position:absolute; inset-inline-start:0; top:.62em;
+  width:8px; height:8px; border-radius:50%; background: var(--red); opacity:.85;
+}
+.case__links{ display:flex; align-items:center; gap:26px; margin-top: clamp(22px, 2.6vw, 34px); }
+.case__demo, .case__repo{
+  display:inline-flex; align-items:center; gap:7px; font-family: var(--font-mono);
+  font-size:.78rem; letter-spacing:.06em; text-transform:uppercase;
+  padding-bottom:4px; border-bottom:1px solid var(--line-strong); color: var(--ink);
+  transition: color .25s var(--ease), border-color .25s var(--ease);
+}
+.case__demo:hover, .case__repo:hover{ color: var(--red-text); border-color: currentColor; }
+.case__demo svg, .case__repo svg{ width:12px; height:12px; }
+
+[dir="rtl"] .case__demo svg, [dir="rtl"] .case__repo svg{ transform: scaleX(-1); }
+
+@media (max-width: 760px){
+  .case__fan{ height: clamp(190px, 46vw, 300px); }
+  .case__shot--c{ width: 56vw; }
+  .case__shot--l, .case__shot--r{ width: 40vw; top:12%; height:76%; }
+  .case__shot--l{ left:-4%; }
+  .case__shot--r{ right:-4%; }
+  .case__card{ padding: 40px 14px 30px; }
+  .case__hero{ max-height: 300px; }
+  .case__hero img{ max-height:300px; }
+  .case__links{ gap:18px; flex-wrap:wrap; }
+}
