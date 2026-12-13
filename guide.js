@@ -334,7 +334,7 @@
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target); });
     wrap.classList.toggle("qatra--behind", onScreen.size > 0);
-  }, { threshold: 0.04 });
+  }, { threshold: 0, rootMargin: "0px 0px -30% 0px" });
   Array.prototype.forEach.call(cases, function (c) { io.observe(c); });
   mq.addEventListener("change", function () {
     if (!mq.matches) { onScreen.clear(); wrap.classList.remove("qatra--behind"); }
