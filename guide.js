@@ -350,7 +350,10 @@
   window.addEventListener("scroll", queue, { passive: true });
   window.addEventListener("resize", queue);
   mq.addEventListener("change", queue);
-  var mo = new MutationObserver(queue);
+  var mo = new MutationObserver(function () {
+    requestAnimationFrame(function () { check(); setTimeout(check, 140); });
+  });
   mo.observe(bubble, { attributes: true, attributeFilter: ["hidden"] });
   queue();
+  setTimeout(check, 200);
 })();
