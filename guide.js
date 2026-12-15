@@ -332,7 +332,7 @@
   if (!wrap) return;
   var bubble = document.getElementById("qatra-bubble");
   if (!bubble) return;
-  var cards = document.querySelectorAll(".case__card, .case__hero, .case__name, .case__demo, .case__repo");
+  var cards = document.querySelectorAll(".case__card, .case__hero, .case__name, .case__demo, .case__repo, .feature__frame, .feature__phone, .feature__detail, .feature__title, .feature__cta");
   if (!cards.length) return;
   var queued = false;
   function overlaps(a, b) { return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom); }
