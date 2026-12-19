@@ -44,7 +44,7 @@ window.OT_DICT.zh = {
   "cta.send": "发送消息",
 
   "projects.eyebrow": "作品集",
-  "projects.lede": "二十四个公开项目：一个 Next.js 商城、十个 SaaS 演示（健身房、餐厅、零售收银、诊所、现场维修、房产、物流、人力资源与薪资、租车、学校和培训）、一个 Angular 家教网站、一个营养应用、一个旅行社网站、一个城市指南网站、一个天气页面、一个货币换算器、一个笑话页面，以及五个多页面品牌网站。每张卡片都链接到代码和在线演示。七个 SaaS 演示运行在浏览器内的 API 模拟之上；PropertyHub、FleetFlow 和 ServiceDesk 则运行随站点一起部署的演示 API，由它们的 ASP.NET Core 后端移植而来。每张卡片会说明属于哪一种。",
+  "projects.lede": "二十五个公开项目：一个 Next.js 商城、十个 SaaS 演示（健身房、餐厅、零售收银、诊所、现场维修、房产、物流、人力资源与薪资、租车、学校和培训）、一个 Angular 家教网站、一个营养应用、一个旅行社网站、一个城市指南网站、一个服装商店、一个天气页面、一个货币换算器、一个笑话页面，以及五个多页面品牌网站。每张卡片都链接到代码和在线演示。七个 SaaS 演示运行在浏览器内的 API 模拟之上；PropertyHub、FleetFlow 和 ServiceDesk 则运行随站点一起部署的演示 API，由它们的 ASP.NET Core 后端移植而来。每张卡片会说明属于哪一种。",
   "projects.more": "GitHub 上的更多内容",
 
   "about.title": "全栈，<br>端到端",
@@ -110,6 +110,7 @@ window.OT_DICT.zh = {
   "notes.n2_p4": "诚实的代价是前期投入。在还没有界面时建模关系感觉很慢，第一周确实更慢。但当需求第一次变化，而你发现改动只存在于一张表和一个端点、而不是五个界面时，回报就来了。",
 
   "proj.freshcart.tag": "零售",
+  "proj.morestore.tag": "在线商店",
   "proj.freshcart.desc": "用 Next.js 和 Tailwind 构建的杂货商城：商品、分类、品牌、购物车、结账、订单，以及登录和注册。",
   "proj.gympulse.tag": "SaaS 演示",
   "proj.gympulse.desc": "健身房与健身管理：前台签到、会员、冻结、带等待名单的课程预约和留存报告。React 前端；在线演示运行在带种子数据的 ASP.NET Core API 的 TypeScript 模拟之上。",
@@ -145,6 +146,10 @@ window.OT_DICT.zh = {
   "proj.solenne.desc": "高级珠宝品牌，重建为完整的 Next.js 16 多页面网站：20 个页面，四个系列各有一个页面、带注解的主戒指、工坊、定制、日志和预约联系页。原创品牌、文案和代码。",
   "proj.daydrift.tag": "多页面网站",
   "proj.daydrift.desc": "平静的日程规划应用，重建为完整的 Next.js 16 多页面网站：14 个页面，四个功能各有一个页面、工作原理、定价、日志文章、帮助与联系，另有动画常见问题和可用的联系表单布局。原创品牌、文案和代码。",
+  "case.morestore.challenge": "一个小服装品牌想要自己的商店：手机上要快，订单能到店主手里，产品不用开发者也能改。",
+  "case.morestore.s1": "分类、季节和产品页面，可选颜色和尺码，购物袋按真实订单的方式工作。",
+  "case.morestore.s2": "店主后台管理产品、照片、颜色、尺码和订单，登录后才能进入。",
+  "case.morestore.s3": "在 Vercel 上用单个 serverless 函数同时提供商店和后台，价格为埃及镑，发货前电话确认配送。",
 
   "g.intro": "你好！我是 Qatra，一滴小水珠，也是你在这里的向导。往下滚动，我会告诉你 Omar 是谁、他在做什么。随时点我一下，就能听到语音讲解。",
   "g.hero": "这位是 Omar Tarek——软件工程师，全栈 .NET。他在 ASP.NET Core 和 SQL Server 之上构建 React、Angular 和 Next.js 前端。",
@@ -152,7 +157,7 @@ window.OT_DICT.zh = {
   "g.about_teaser": "这是关于 Omar 的快速简介。完整故事在“关于”页面。",
   "g.looking": "Omar 正在寻找：软件工程师职位，远程或现场，可立即到岗。",
   "g.cta": "这里是联系栏——邮箱或 WhatsApp，Omar 通常当天回复。",
-  "g.projects_head": "你在项目页面——二十四个公开项目，每一个都有代码和在线演示。点击任意卡片，我来解释。",
+  "g.projects_head": "你在项目页面——二十五个公开项目，每一个都有代码和在线演示。点击任意卡片，我来解释。",
   "g.about_head": "你在“关于”页面——Omar 的经验、教育、认证，以及他正在学习的内容。",
   "g.about_exp": "经验与技能：一年自主全栈项目，从数据库到界面。",
   "g.about_process": "Omar 的工作方式：理解、规划、设计、构建、部署——五个步骤，每次都如此。",

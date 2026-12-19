@@ -44,7 +44,7 @@ window.OT_DICT.it = {
   "cta.send": "Invia un messaggio",
 
   "projects.eyebrow": "Portfolio",
-  "projects.lede": "Ventiquattro progetti pubblici: un negozio in Next.js, dieci demo SaaS (palestra, ristorante, cassa retail, clinica, manutenzione sul campo, immobili, logistica, HR e paghe, autonoleggio, scuola e formazione), un sito di lezioni in Angular, un'app di nutrizione, un sito di agenzia viaggi, una guida cittadina, una pagina meteo, un convertitore di valute, una pagina di barzellette e cinque siti di brand multipagina. Ogni scheda rimanda al codice e a una demo live. Sette delle demo SaaS girano su una simulazione della loro API nel browser; PropertyHub, FleetFlow e ServiceDesk girano su un'API demo distribuita con il sito, portata dal loro backend ASP.NET Core. Ogni scheda dice quale.",
+  "projects.lede": "Venticinque progetti pubblici: un negozio in Next.js, dieci demo SaaS (palestra, ristorante, cassa retail, clinica, manutenzione sul campo, immobili, logistica, HR e paghe, autonoleggio, scuola e formazione), un sito di lezioni in Angular, un'app di nutrizione, un sito di agenzia viaggi, una guida cittadina, un negozio di abbigliamento, una pagina meteo, un convertitore di valute, una pagina di barzellette e cinque siti di brand multipagina. Ogni scheda rimanda al codice e a una demo live. Sette delle demo SaaS girano su una simulazione della loro API nel browser; PropertyHub, FleetFlow e ServiceDesk girano su un'API demo distribuita con il sito, portata dal loro backend ASP.NET Core. Ogni scheda dice quale.",
   "projects.more": "Altro su GitHub",
 
   "about.title": "Full-Stack,<br>Dall'Inizio Alla Fine",
@@ -110,6 +110,7 @@ window.OT_DICT.it = {
   "notes.n2_p4": "Il costo onesto è il lavoro anticipato. Modellare le relazioni prima di avere una UI sembra lento, ed è più lento la prima settimana. Ma ripaga la prima volta che un requisito cambia e scopri che il cambiamento vive in una tabella e un endpoint invece che in cinque schermate.",
 
   "proj.freshcart.tag": "Retail",
+  "proj.morestore.tag": "Negozio online",
   "proj.freshcart.desc": "Negozio di alimentari in Next.js e Tailwind: prodotti, categorie, brand, carrello, pagamento, ordini, e login e registrazione.",
   "proj.gympulse.tag": "Demo SaaS",
   "proj.gympulse.desc": "Gestione di palestre e fitness: check-in alla reception, abbonamenti, sospensioni, prenotazione dei corsi con lista d'attesa e report sulla retention. Front-end React; la demo live gira su una simulazione TypeScript dell'API ASP.NET Core con dati di esempio.",
@@ -145,6 +146,10 @@ window.OT_DICT.it = {
   "proj.solenne.desc": "Maison di alta gioielleria, rifatta come sito Next.js 16 multipagina completo: 20 pagine, con una pagina per ciascuna delle quattro collezioni, l'anello centrale annotato, l'atelier, le commissioni su misura, un journal e una pagina contatti con appuntamento. Brand, testi e codice originali.",
   "proj.daydrift.tag": "Sito multipagina",
   "proj.daydrift.desc": "App di pianificazione quotidiana rilassante, rifatta come sito Next.js 16 multipagina completo: 14 pagine, con una pagina per ciascuna delle quattro funzionalità, come funziona, prezzi, articoli del journal, aiuto e contatti, più una fisarmonica FAQ animata e un layout di modulo contatti funzionante. Brand, testi e codice originali.",
+  "case.morestore.challenge": "Un piccolo marchio di abbigliamento voleva il proprio negozio: veloce sul telefono, ordini che arrivano al titolare e prodotti che può cambiare senza uno sviluppatore.",
+  "case.morestore.s1": "Pagine categoria, stagione e prodotto con scelta di colore e taglia, e un carrello che si comporta come un ordine vero.",
+  "case.morestore.s2": "Una dashboard per il titolare con prodotti, foto, colori, taglie e ordini, dietro un accesso.",
+  "case.morestore.s3": "Una sola funzione serverless su Vercel che serve negozio e dashboard, con prezzi in EGP e consegna confermata per telefono prima della spedizione.",
 
   "g.intro": "Ciao! Sono Qatra, una piccola goccia d'acqua e la tua guida qui. Scorri, e ti racconterò chi è Omar e cosa costruisce. Toccami in qualsiasi momento per sentirlo ad alta voce.",
   "g.hero": "Questo è Omar Tarek: ingegnere del software, .NET full-stack. Costruisce front-end React, Angular e Next.js su ASP.NET Core e SQL Server.",
@@ -152,7 +157,7 @@ window.OT_DICT.it = {
   "g.about_teaser": "Un riassunto veloce di chi è Omar. La storia completa è nella pagina Chi sono.",
   "g.looking": "Cosa cerca Omar: un ruolo di ingegnere del software, da remoto o in sede, per iniziare subito.",
   "g.cta": "Questa è la fascia contatti: email o WhatsApp, e Omar di solito risponde lo stesso giorno.",
-  "g.projects_head": "Sei nella pagina dei progetti: ventiquattro progetti pubblici, ognuno con codice e demo live. Clicca una scheda e la spiego.",
+  "g.projects_head": "Sei nella pagina dei progetti: venticinque progetti pubblici, ognuno con codice e demo live. Clicca una scheda e la spiego.",
   "g.about_head": "Sei nella pagina Chi sono: esperienza di Omar, formazione, certificazioni e cosa sta imparando ora.",
   "g.about_exp": "Esperienza e competenze: un anno di progetti full-stack autogestiti, dal database alla UI.",
   "g.about_process": "Come lavora Omar: capire, pianificare, progettare, costruire, rilasciare. Cinque passi, ogni volta.",
