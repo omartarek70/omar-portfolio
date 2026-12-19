@@ -9,25 +9,43 @@ document.getElementById("year").textContent = new Date().getFullYear();
 /* ---------- PUBLIC PROJECT COUNT ----------
    The home stat is not typed in: it is the number of project cards on
    /projects/, read from that page, so adding a card raises the number with
-   no other edit. Cached per session so a repeat visit paints instantly. */
+   no other edit. The last good number is kept in localStorage so a repeat
+   visit paints instantly and a weak phone connection never leaves the stat
+   blank, and the fetch is retried once before giving up. */
 (function projectCount() {
   const target = document.querySelector("[data-stat-projects]");
   if (!target) return;
   const KEY = "ot-project-count";
-  try {
-    const cached = sessionStorage.getItem(KEY);
-    if (cached) target.textContent = cached;
-  } catch (e) {}
-  fetch("/projects/", { credentials: "same-origin" })
-    .then((res) => (res.ok ? res.text() : Promise.reject(new Error("projects page " + res.status))))
-    .then((html) => {
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      const count = doc.querySelectorAll(".case-list .case").length;
-      if (!count) return;
-      target.textContent = String(count);
-      try { sessionStorage.setItem(KEY, String(count)); } catch (e) {}
-    })
-    .catch((err) => console.warn("project count unavailable:", err));
+
+  const remembered = () => {
+    try { return localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || ""; } catch (e) { return ""; }
+  };
+  const remember = (value) => {
+    try { localStorage.setItem(KEY, value); } catch (e) {}
+    try { sessionStorage.setItem(KEY, value); } catch (e) {}
+  };
+
+  const cached = remembered();
+  if (cached) target.textContent = cached;
+
+  const readCount = (attempt) =>
+    fetch("/projects/", { credentials: "same-origin" })
+      .then((res) => (res.ok ? res.text() : Promise.reject(new Error("projects page " + res.status))))
+      .then((html) => {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const count = doc.querySelectorAll(".case-list .case").length;
+        if (!count) throw new Error("no project cards found");
+        target.textContent = String(count);
+        remember(String(count));
+      })
+      .catch((err) => {
+        if (attempt === 1) {
+          return new Promise((resolve) => setTimeout(resolve, 1500)).then(() => readCount(2));
+        }
+        if (!cached) console.warn("project count unavailable:", err);
+      });
+
+  readCount(1);
 })();
 
 const body = document.body;
