@@ -44,7 +44,7 @@ window.OT_DICT.en = {
   "cta.send": "Send a message",
 
   "projects.eyebrow": "Portfolio",
-  "projects.lede": "Twenty-five public builds: a Next.js storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular storefront demo and an Angular tutoring site, a nutrition app, a travel agency site, a city guide site, a clothing storefront, a weather page, a currency converter, a joke page, and five multi-page brand sites. Every card links to the code and to a live demo. Seven of the SaaS demos run on an in-browser mock of their API; PropertyHub, FleetFlow and ServiceDesk run a demo API deployed with the site, ported from their ASP.NET Core backend. Each card says which.",
+  "projects.lede": "Twenty-six public builds: a services marketplace, a Next.js storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular storefront demo and an Angular tutoring site, a nutrition app, a travel agency site, a city guide site, a clothing storefront, a weather page, a currency converter, a joke page, and five multi-page brand sites. Every card links to the code and to a live demo. Seven of the SaaS demos run on an in-browser mock of their API; PropertyHub, FleetFlow and ServiceDesk run a demo API deployed with the site, ported from their ASP.NET Core backend. Each card says which.",
   "projects.more": "More on GitHub",
 
   "about.title": "Full-Stack,<br>End To End",
@@ -111,6 +111,7 @@ window.OT_DICT.en = {
 
   "proj.freshcart.tag": "Retail",
   "proj.morestore.tag": "Online store",
+  "proj.morework.tag": "Services marketplace",
       "proj.town.tag": "Angular site",
   "case.town.challenge": "A one-page Angular site: a fixed photo hero, a parallax photograph, three feature blocks, a photo grid and a contact footer, each its own component, with plain CSS and no framework in the build. It was 2028px wide at every screen size, the footer component was never wired in, and several sections still carried the template's lorem.",
   "case.town.s1": "Width: the intro photo sat at its natural 1920px and the hero had a fixed width, so the page scrolled sideways on every screen; the layout now fits the viewport at 1440, 390 and 360 with no sideways scroll.",
@@ -180,7 +181,7 @@ window.OT_DICT.en = {
   "g.about_teaser": "A quick summary of who Omar is. The full story lives on the About page.",
   "g.looking": "What Omar is looking for: a software engineering role, remote or on-site, starting immediately.",
   "g.cta": "This is the contact strip — email or WhatsApp, and Omar usually replies the same day.",
-  "g.projects_head": "You're on the projects page — twenty-five public builds, each with code and a live demo. Click any card and I'll explain it.",
+  "g.projects_head": "You're on the projects page — twenty-six public builds, each with code and a live demo. Click any card and I'll explain it.",
   "g.about_head": "You're on the About page — Omar's experience, education, certifications, and what he's learning now.",
   "g.about_exp": "Experience and skills: a year of self-directed full-stack projects, from the database to the UI.",
   "g.about_process": "How Omar works: understand, plan, design, build, deploy — five steps, every time.",
@@ -295,6 +296,10 @@ window.OT_DICT.en = {
   "case.morestore.s1": "Category, season and product pages with colour and size choice, and a bag that behaves like a real order.",
   "case.morestore.s2": "An owner dashboard for products, photos, colours, sizes and orders, behind a sign-in.",
   "case.morestore.s3": "One serverless function on Vercel serving both the shop and the dashboard, with EGP prices and delivery confirmed by phone before dispatch.",
+  "case.morework.challenge": "A services marketplace has to serve two people who want opposite things: someone selling a service, and someone with a job that needs doing. Providers cannot simply appear on the site, requests need answers a visitor can compare, and the whole thing has to run for nothing: no framework, no build step and no server bill.",
+  "case.morework.s1": "Two ways in on the same site: a provider joins with their own services and prices, or someone posts a request that providers answer with proposals.",
+  "case.morework.s2": "Provider accounts wait for the owner's approval, and the admin dashboard carries sub-admins with their own permissions, so moderation never sits with one person.",
+  "case.morework.s3": "Built on Python's standard library alone: a small HTTP server with a WSGI adapter, SQLite, server-rendered HTML with hand-written CSS and inline SVG, HttpOnly cookie sessions with PBKDF2-hashed passwords and Google sign-in through OAuth 2.0, hosted free on PythonAnywhere.",
   "case.challenge": "The challenge",
   "case.solutions": "Solutions",
   "case.live": "Live demo",
