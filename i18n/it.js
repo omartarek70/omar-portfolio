@@ -44,7 +44,7 @@ window.OT_DICT.it = {
   "cta.send": "Invia un messaggio",
 
   "projects.eyebrow": "Portfolio",
-  "projects.lede": "Venticinque progetti pubblici: un negozio in Next.js, dieci demo SaaS (palestra, ristorante, cassa retail, clinica, manutenzione sul campo, immobili, logistica, HR e paghe, autonoleggio, scuola e formazione), un sito di lezioni in Angular, un'app di nutrizione, un sito di agenzia viaggi, una guida cittadina, un negozio di abbigliamento, una pagina meteo, un convertitore di valute, una pagina di barzellette e cinque siti di brand multipagina. Ogni scheda rimanda al codice e a una demo live. Sette delle demo SaaS girano su una simulazione della loro API nel browser; PropertyHub, FleetFlow e ServiceDesk girano su un'API demo distribuita con il sito, portata dal loro backend ASP.NET Core. Ogni scheda dice quale.",
+  "projects.lede": "Ventisei progetti pubblici: un marketplace di servizi, un negozio in Next.js, dieci demo SaaS (palestra, ristorante, cassa retail, clinica, manutenzione sul campo, immobili, logistica, HR e paghe, autonoleggio, scuola e formazione), un sito di lezioni in Angular, un'app di nutrizione, un sito di agenzia viaggi, una guida cittadina, un negozio di abbigliamento, una pagina meteo, un convertitore di valute, una pagina di barzellette e cinque siti di brand multipagina. Ogni scheda rimanda al codice e a una demo live. Sette delle demo SaaS girano su una simulazione della loro API nel browser; PropertyHub, FleetFlow e ServiceDesk girano su un'API demo distribuita con il sito, portata dal loro backend ASP.NET Core. Ogni scheda dice quale.",
   "projects.more": "Altro su GitHub",
 
   "about.title": "Full-Stack,<br>Dall'Inizio Alla Fine",
@@ -111,6 +111,7 @@ window.OT_DICT.it = {
 
   "proj.freshcart.tag": "Retail",
   "proj.morestore.tag": "Negozio online",
+  "proj.morework.tag": "Marketplace di servizi",
   "proj.freshcart.desc": "Negozio di alimentari in Next.js e Tailwind: prodotti, categorie, brand, carrello, pagamento, ordini, e login e registrazione.",
   "proj.gympulse.tag": "Demo SaaS",
   "proj.gympulse.desc": "Gestione di palestre e fitness: check-in alla reception, abbonamenti, sospensioni, prenotazione dei corsi con lista d'attesa e report sulla retention. Front-end React; la demo live gira su una simulazione TypeScript dell'API ASP.NET Core con dati di esempio.",
@@ -157,7 +158,7 @@ window.OT_DICT.it = {
   "g.about_teaser": "Un riassunto veloce di chi è Omar. La storia completa è nella pagina Chi sono.",
   "g.looking": "Cosa cerca Omar: un ruolo di ingegnere del software, da remoto o in sede, per iniziare subito.",
   "g.cta": "Questa è la fascia contatti: email o WhatsApp, e Omar di solito risponde lo stesso giorno.",
-  "g.projects_head": "Sei nella pagina dei progetti: venticinque progetti pubblici, ognuno con codice e demo live. Clicca una scheda e la spiego.",
+  "g.projects_head": "Sei nella pagina dei progetti: ventisei progetti pubblici, ognuno con codice e demo live. Clicca una scheda e la spiego.",
   "g.about_head": "Sei nella pagina Chi sono: esperienza di Omar, formazione, certificazioni e cosa sta imparando ora.",
   "g.about_exp": "Esperienza e competenze: un anno di progetti full-stack autogestiti, dal database alla UI.",
   "g.about_process": "Come lavora Omar: capire, pianificare, progettare, costruire, rilasciare. Cinque passi, ogni volta.",

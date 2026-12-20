@@ -44,7 +44,7 @@ window.OT_DICT.tr = {
   "cta.send": "Mesaj gönder",
 
   "projects.eyebrow": "Portföy",
-  "projects.lede": "Yirmi beş açık proje: bir Next.js mağazası, on SaaS demosu (spor salonu, restoran, perakende kasası, klinik, saha servisi, emlak, lojistik, İK ve bordro, araç kiralama, okul ve eğitim), bir Angular özel ders sitesi, bir beslenme uygulaması, bir seyahat acentesi sitesi, bir şehir rehberi sitesi, bir giyim mağazası, bir hava durumu sayfası, bir döviz çevirici, bir şaka sayfası ve beş çok sayfalı marka sitesi. Her kart koda ve canlı demoya bağlanır. SaaS demolardan yedisi API'lerinin tarayıcı içi simülasyonunda çalışır; PropertyHub, FleetFlow ve ServiceDesk ise sitenin yanında yayınlanan, ASP.NET Core arka ucundan taşınmış bir demo API üzerinde çalışır. Her kart hangisinin geçerli olduğunu söyler.",
+  "projects.lede": "Yirmi altı açık proje: bir hizmet pazaryeri, bir Next.js mağazası, on SaaS demosu (spor salonu, restoran, perakende kasası, klinik, saha servisi, emlak, lojistik, İK ve bordro, araç kiralama, okul ve eğitim), bir Angular özel ders sitesi, bir beslenme uygulaması, bir seyahat acentesi sitesi, bir şehir rehberi sitesi, bir giyim mağazası, bir hava durumu sayfası, bir döviz çevirici, bir şaka sayfası ve beş çok sayfalı marka sitesi. Her kart koda ve canlı demoya bağlanır. SaaS demolardan yedisi API'lerinin tarayıcı içi simülasyonunda çalışır; PropertyHub, FleetFlow ve ServiceDesk ise sitenin yanında yayınlanan, ASP.NET Core arka ucundan taşınmış bir demo API üzerinde çalışır. Her kart hangisinin geçerli olduğunu söyler.",
   "projects.more": "GitHub'da daha fazlası",
 
   "about.title": "Full-Stack,<br>Baştan Sona",
@@ -111,6 +111,7 @@ window.OT_DICT.tr = {
 
   "proj.freshcart.tag": "Perakende",
   "proj.morestore.tag": "Online mağaza",
+  "proj.morework.tag": "Hizmet pazaryeri",
   "proj.freshcart.desc": "Next.js ve Tailwind ile market sitesi: ürünler, kategoriler, markalar, sepet, ödeme, siparişler ve giriş ile kayıt.",
   "proj.gympulse.tag": "SaaS demosu",
   "proj.gympulse.desc": "Spor salonu ve fitness yönetimi: resepsiyonda giriş, üyelikler, dondurmalar, bekleme listeli ders rezervasyonu ve elde tutma raporları. React ön yüzü; canlı demo, başlangıç verili ASP.NET Core API'sinin bir TypeScript simülasyonunda çalışır.",
@@ -157,7 +158,7 @@ window.OT_DICT.tr = {
   "g.about_teaser": "Omar'ın kim olduğuna dair hızlı bir özet. Tam hikaye Hakkımda sayfasında.",
   "g.looking": "Omar'ın aradığı: uzaktan veya yerinde, hemen başlayabileceği bir yazılım mühendisliği rolü.",
   "g.cta": "Burası iletişim şeridi — e-posta veya WhatsApp, Omar genellikle aynı gün yanıtlar.",
-  "g.projects_head": "Projeler sayfasındasın — her biri kodu ve canlı demosuyla yirmi beş açık proje. Bir karta tıkla, açıklayayım.",
+  "g.projects_head": "Projeler sayfasındasın — her biri kodu ve canlı demosuyla yirmi altı açık proje. Bir karta tıkla, açıklayayım.",
   "g.about_head": "Hakkımda sayfasındasın — Omar'ın deneyimi, eğitimi, sertifikaları ve şu anda öğrendikleri.",
   "g.about_exp": "Deneyim ve beceriler: veritabanından arayüze, bir yıllık kendi kendine full-stack projeler.",
   "g.about_process": "Omar nasıl çalışır: anla, planla, tasarla, geliştir, yayınla — beş adım, her seferinde.",
