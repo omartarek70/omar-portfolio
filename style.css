@@ -1129,3 +1129,19 @@ html[data-theme="light"] .qatra-loader__logo img{ filter: invert(0.88) brightnes
   .feature__title{ font-size: clamp(2.6rem, 15vw, 3.4rem); }
   .feature__lower{ grid-template-columns: minmax(0, .36fr) minmax(0, .64fr); }
 }
+
+/* ==== SPACING PASS: header backdrop, jump row, guide size, head gap ==== */
+.nav{ transition: background-color .3s var(--ease); }
+.nav.is-scrolled{ background: var(--bg); }
+@media (max-width: 640px){
+  .jump{ scroll-snap-type: x proximity; scroll-padding-inline: var(--edge);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }
+  .jump a{ scroll-snap-align: start; }
+  body #qatra{ bottom: 12px; inset-inline-end: 12px; }
+  body .qatra__body{ width: 46px; height: 58px; }
+}
+@media (min-width: 1024px){
+  .page-head + .jump{ margin-top: 0; }
+  .page-head + .section{ padding-top: 20px; }
+}
