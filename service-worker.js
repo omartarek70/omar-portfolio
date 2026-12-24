@@ -1,4 +1,4 @@
-const CACHE_NAME = 'omar-portfolio-pwa-v3';
+const CACHE_NAME = 'omar-portfolio-pwa-v4';
 const APP_SHELL = [
   '/manifest.webmanifest',
   '/pwa-register.js',
