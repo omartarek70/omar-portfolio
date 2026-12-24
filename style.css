@@ -1157,3 +1157,9 @@ html[data-theme="light"] .qatra-loader__logo img{ filter: invert(0.88) brightnes
   #about,#process,#education,#certifications,#learning{ scroll-margin-top: calc(78px + var(--safe-top)); }
   body #qatra{ bottom: calc(12px + var(--safe-bottom)); }
 }
+
+/* ==== INSTALLED APP: solid bar, no bleed under the header ==== */
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui){
+  .nav{ background: var(--bg); }
+  .hero__bgtext{ margin-top: var(--safe-top); }
+}
