@@ -1,5 +1,5 @@
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/service-worker.js', { scope: '/' }).catch(() => {});
+    navigator.serviceWorker.register('/service-worker.js?v=2', { scope: '/' }).catch(() => {});
   }, { once: true });
 }
