@@ -1145,3 +1145,15 @@ html[data-theme="light"] .qatra-loader__logo img{ filter: invert(0.88) brightnes
   .page-head + .jump{ margin-top: 0; }
   .page-head + .section{ padding-top: 20px; }
 }
+
+/* ==== STANDALONE / NOTCH: safe-area insets ==== */
+:root{ --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
+.nav{ padding-top: calc(22px + var(--safe-top)); }
+.hero{ padding-top: calc(96px + var(--safe-top)); }
+.page-head{ padding-top: calc(170px + var(--safe-top)); }
+#qatra{ bottom: calc(20px + var(--safe-bottom)); }
+#about,#process,#education,#certifications,#learning{ scroll-margin-top: calc(92px + var(--safe-top)); }
+@media (max-width: 640px){
+  #about,#process,#education,#certifications,#learning{ scroll-margin-top: calc(78px + var(--safe-top)); }
+  body #qatra{ bottom: calc(12px + var(--safe-bottom)); }
+}
