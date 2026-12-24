@@ -615,3 +615,12 @@ if (jumpLinks.length) {
     });
   });
 })();
+
+/* header backdrop once the page scrolls */
+(function(){
+  var nav = document.querySelector(".nav");
+  if(!nav) return;
+  function upd(){ nav.classList.toggle("is-scrolled", window.scrollY > 40); }
+  upd();
+  window.addEventListener("scroll", upd, {passive:true});
+})();
