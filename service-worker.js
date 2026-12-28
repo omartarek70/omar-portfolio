@@ -1,4 +1,4 @@
-const CACHE_NAME = 'omar-portfolio-pwa-v7';
+const CACHE_NAME = 'omar-portfolio-pwa-v8';
 const APP_SHELL = [
   '/manifest.webmanifest',
   '/pwa-register.js',
@@ -8,6 +8,7 @@ const APP_SHELL = [
   '/projects/',
   '/notes/',
   '/contact/',
+  '/more/',
   '/404.html',
   '/style.css',
   '/script.js',
@@ -22,6 +23,8 @@ const APP_SHELL = [
   '/i18n/tr.js',
   '/i18n/zh.js',
   '/i18n/more.js',
+  '/i18n/update-dec.js',
+  '/i18n/case-more.js',
   '/assets/ot-mark.png',
   '/assets/favicon.png',
   '/assets/favicon-32.png',
@@ -33,11 +36,10 @@ const APP_SHELL = [
   '/assets/og-cover.png',
   '/assets/omar-photo-cutout.png',
   '/assets/4458b498-f843-4ae6-ad00-b07b93acf466.jpg',
-  '/assets/972b6925-7cdd-4470-8eb2-c7c4708e7125.png',
   '/assets/vb.png',
   '/assets/vb.webp',
   '/assets/WhatsApp%20Image%202026-08-14%20at%209.05.34%20PM.jpeg',
-  '/assets/Omar-Tarek-CV.pdf'
+  '/assets/Omar-Tarek-CV-ATS.pdf'
 ];
 
 self.addEventListener('install', (event) => {

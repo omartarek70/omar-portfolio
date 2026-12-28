@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Projects | Omar Tarek — Software Engineer</title>
-<meta name="description" content="Public projects by Omar Tarek: a Next.js grocery storefront, ten SaaS demos (gym, restaurant, retail POS, clinic, field service, property, logistics, HR and payroll, car rental, school and training), an Angular storefront demo and an Angular tutoring site, a nutrition app, a travel agency site, a city guide site, a clothing storefront, a weather page, a currency converter, a joke page, and five multi-page brand sites.">
+<title>Projects | Omar Tarek — Software Engineer, .NET</title>
+<meta name="description" content="Public projects by Omar Tarek, led by More, a live multi-tenant CRM: a Next.js storefront, ten SaaS products for gyms, restaurants, retail POS, clinics, field service, property, logistics, HR and payroll, car rental, schools and training, an Angular storefront, an Angular tutoring site, a nutrition app, a travel agency site, a city guide, a clothing store, and five multi-page brand sites.">
 <meta name="author" content="Omar Tarek">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f2ede2" media="(prefers-color-scheme: light)">
@@ -100,18 +100,35 @@
   </header>
 
   <section class="section feature-section" id="featured">
-    <article class="feature reveal" data-guide="more_feature">
+    <article class="feature reveal" id="more" data-guide="more_feature">
       <div class="feature__copy">
         <p class="feature__eyebrow" data-i18n="more.eyebrow">Featured · live product</p>
-        <h2 class="feature__title"><a href="https://leadflow.runasp.net" target="_blank" rel="noopener">More</a></h2>
+        <h2 class="feature__title" data-i18n-html="more.title_html">More CRM<br>From Lead to Instalment</h2>
         <p class="feature__sub" data-i18n="more.sub">Multi-tenant SaaS CRM for real-estate marketing companies</p>
-        <p class="feature__lede" data-i18n="more.lede">More is a product I designed, built and run end to end. Facebook and Instagram leads land in one place, get assigned to a salesperson, and every first response and follow-up is timed, so no lead goes cold. Each company signs up on its own and sees only its own data.</p>
+        <p class="feature__lede" data-i18n="more.lede">More is a multi-tenant CRM for real-estate marketing companies: every lead gets an owner, every first response is timed, and each company sees only its own data. I designed it, built it and run it.</p>
         <ul class="feature__list">
-          <li data-i18n="more.f1">Five roles with their own permissions: platform owner, company manager, HR, team leader and sales.</li>
-          <li data-i18n="more.f2">Lead tracking with assignment, first-response time, follow-up and closing, plus the manager's daily report.</li>
-          <li data-i18n="more.f3">A 3D view of the unit for the sales conversation, with a flat-interest installment calculator beside it.</li>
-          <li data-i18n="more.f4">A platform-owner dashboard: every company, its accounts, its plan, and activation or suspension from one screen.</li>
+          <li data-i18n="more.b1">Leads from ads, forms or entered by hand arrive in one queue with their source, project and owner, and the ones past their response window come first.</li>
+          <li data-i18n="more.b2">Follow-up runs as a step sequence per lead, and a missed step escalates the lead to a team leader instead of going quiet.</li>
+          <li data-i18n="more.b3">Five roles with their own permissions: platform owner, company manager, HR, team leader and sales.</li>
+          <li data-i18n="more.b4">Units with a 3D view and an instalment calculator, then an instalment schedule and a collections screen that records each payment against a receipt number.</li>
+          <li data-i18n="more.b5">Campaign drafts built from the approved project and reviewed by a manager; nothing is published from the system.</li>
+          <li data-i18n="more.b6">A platform-owner dashboard: every company, its accounts, plan and trial, with features switched on or off per company.</li>
         </ul>
+        <div class="feature__stats">
+          <div class="feature__stat">
+            <span class="feature__stat-num" aria-hidden="true">[ ]</span>
+            <span class="feature__stat-label" data-i18n="more.stat1_label">Companies activated</span>
+          </div>
+          <div class="feature__stat">
+            <span class="feature__stat-num" aria-hidden="true">[ ]</span>
+            <span class="feature__stat-label" data-i18n="more.stat2_label">Leads processed</span>
+          </div>
+          <div class="feature__stat">
+            <span class="feature__stat-num" aria-hidden="true">[ ]</span>
+            <span class="feature__stat-label" data-i18n="more.stat3_label">Average first response</span>
+          </div>
+        </div>
+        <p class="feature__stats-note" data-i18n="more.blank_label">Figure not yet published</p>
         <ul class="feature__stack">
           <li class="feature__chip">ASP.NET Core</li>
           <li class="feature__chip">SQL Server</li>
@@ -121,19 +138,21 @@
         <div class="feature__actions">
           <a class="feature__cta" href="https://leadflow.runasp.net" target="_blank" rel="noopener"><span data-i18n="more.cta">Open the live product</span>
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <span class="feature__note" data-i18n="more.note">Live since December 2026 · source is private</span>
+          <a class="feature__case" href="/more/"><span data-i18n="more.case_link">Read the case study</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <span class="feature__note" data-i18n="more.note">Live since December 2026 · source is private · screenshots show the demo company</span>
         </div>
       </div>
       <div class="feature__visual">
         <figure class="feature__frame">
-          <img src="/assets/case/more-dashboard.webp" alt="More — platform-owner dashboard with companies, accounts, leads and plan distribution" width="1600" height="813" decoding="async">
+          <img src="/assets/case/more-leads.webp" alt="More — the company lead queue, with late leads flagged and each lead's stage" width="1280" height="720" decoding="async">
         </figure>
-        <div class="feature__lower">
-          <figure class="feature__phone">
-            <img src="/assets/case/more-unit.webp" alt="More — unit page with the 3D unit view and the installment calculator" width="780" height="1688" loading="lazy" decoding="async">
+        <div class="feature__lower feature__lower--even">
+          <figure class="feature__detail">
+            <img src="/assets/case/more-lead.webp" alt="More — one lead with its first-response time, an overdue instalment and the AI qualification draft" width="1280" height="720" loading="lazy" decoding="async">
           </figure>
           <figure class="feature__detail">
-            <img src="/assets/case/more-kpi.webp" alt="More — company and lead counters on a phone" width="1480" height="1062" loading="lazy" decoding="async">
+            <img src="/assets/case/more-collections.webp" alt="More — collections screen with outstanding, overdue and collected totals" width="1280" height="720" loading="lazy" decoding="async">
           </figure>
         </div>
       </div>
@@ -369,7 +388,7 @@
           </div>
         </div>
       </article>
-      <article class="case reveal" id="case-freshcart" data-guide="p_freshcart">
+      <article class="case case--compact reveal" id="case-freshcart" data-guide="p_freshcart">
         <div class="case__card">
           <span class="case__tag" data-i18n="proj.freshcart.tag">Retail</span>
           <div class="case__fan" aria-hidden="true">
@@ -385,10 +404,7 @@
           </figure>
           <h3 class="case__label" data-i18n="case.challenge">The challenge</h3>
           <p class="case__text" data-i18n="case.freshcart.challenge">Shoppers decide in seconds, and a storefront that hides stock, delivery terms or the return policy loses them to the next tab. The build had to carry a full catalogue, a working cart and a checkout a buyer can trust on a phone.</p>
-          <h3 class="case__label" data-i18n="case.solutions">Solutions</h3>
-          <ul class="case__list" data-i18n-list>
-            <li data-i18n="case.freshcart.s1">Catalogue with categories, brands and search, so a shopper narrows 12 products the way they would in an aisle.</li><li data-i18n="case.freshcart.s2">Cart, checkout and order history with a clear total before paying, and no surprise step at the end.</li><li data-i18n="case.freshcart.s3">Sign-in and registration kept to the fields the order actually needs.</li>
-          </ul>
+          <ul class="case__stack"><li class="case__chip">Next.js</li><li class="case__chip">Tailwind</li></ul>
           <div class="case__links">
             <a class="case__demo" href="https://omar-tareq.vercel.app" target="_blank" rel="noopener"><span data-i18n="case.live">Live demo</span>
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -397,7 +413,7 @@
           </div>
         </div>
       </article>
-      <article class="case reveal" id="case-gympulse" data-guide="p_gympulse">
+      <article class="case case--compact reveal" id="case-gympulse" data-guide="p_gympulse">
         <div class="case__card">
           <span class="case__tag" data-i18n="proj.gympulse.tag">SaaS demo</span>
           <div class="case__fan" aria-hidden="true">
@@ -413,10 +429,7 @@
           </figure>
           <h3 class="case__label" data-i18n="case.challenge">The challenge</h3>
           <p class="case__text" data-i18n="case.gympulse.challenge">A gym front desk runs on speed: the member is at the counter, the class starts in five minutes, and a renewal or a freeze is done mid-conversation. Paper cards and spreadsheets lose the arrears and the waiting list.</p>
-          <h3 class="case__label" data-i18n="case.solutions">Solutions</h3>
-          <ul class="case__list" data-i18n-list>
-            <li data-i18n="case.gympulse.s1">Front desk check-in by name or phone, with renewal and freeze on the same screen.</li><li data-i18n="case.gympulse.s2">Memberships and class booking with a real waitlist instead of a notebook.</li><li data-i18n="case.gympulse.s3">Retention and revenue reports, so the owner sees who stopped coming before they cancel.</li>
-          </ul>
+          <ul class="case__stack"><li class="case__chip">ASP.NET Core</li><li class="case__chip">React</li><li class="case__chip">TypeScript</li></ul>
           <div class="case__links">
             <a class="case__demo" href="https://gympulse-green.vercel.app" target="_blank" rel="noopener"><span data-i18n="case.live">Live demo</span>
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -425,7 +438,7 @@
           </div>
         </div>
       </article>
-      <article class="case reveal" id="case-dinedesk" data-guide="p_dinedesk">
+      <article class="case case--compact reveal" id="case-dinedesk" data-guide="p_dinedesk">
         <div class="case__card">
           <span class="case__tag" data-i18n="proj.dinedesk.tag">SaaS demo</span>
           <div class="case__fan" aria-hidden="true">
@@ -441,10 +454,7 @@
           </figure>
           <h3 class="case__label" data-i18n="case.challenge">The challenge</h3>
           <p class="case__text" data-i18n="case.dinedesk.challenge">On a busy night the floor, the kitchen and the till have to agree. Orders written on paper reach the kitchen late, split bills go wrong, and the owner cannot tell which table or dish actually earns.</p>
-          <h3 class="case__label" data-i18n="case.solutions">Solutions</h3>
-          <ul class="case__list" data-i18n-list>
-            <li data-i18n="case.dinedesk.s1">Floor plan and table orders that go straight to a kitchen display.</li><li data-i18n="case.dinedesk.s2">Reservations and split bills handled inside the same order, not on a separate pad.</li><li data-i18n="case.dinedesk.s3">Owner reports on covers and sales per day and per shift.</li>
-          </ul>
+          <ul class="case__stack"><li class="case__chip">ASP.NET Core</li><li class="case__chip">React</li><li class="case__chip">TypeScript</li></ul>
           <div class="case__links">
             <a class="case__demo" href="https://dinedesk-tau.vercel.app" target="_blank" rel="noopener"><span data-i18n="case.live">Live demo</span>
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -914,7 +924,7 @@
       <p class="footer__col-title" data-i18n="foot.direct">Direct</p>
       <a href="mailto:omartarek2166@gmail.com">omartarek2166@gmail.com</a>
       <a href="https://wa.me/201012608454" target="_blank" rel="noopener">+20 101 260 8454 — WhatsApp</a>
-      <a href="/assets/Omar-Tarek-CV.pdf" target="_blank" rel="noopener" download data-i18n="misc.cv">Download CV</a>
+      <a href="/assets/Omar-Tarek-CV-ATS.pdf" target="_blank" rel="noopener" download data-i18n="misc.cv">Download CV</a>
       <p class="footer__loc" data-i18n="foot.loc">Beni Suef, Egypt</p>
     </div>
     <div class="footer__col">
@@ -952,6 +962,7 @@
 <script src="/i18n/tr.js" defer></script>
 <script src="/i18n/zh.js" defer></script>
 <script src="/i18n/more.js" defer></script>
+<script src="/i18n/update-dec.js" defer></script>
 <script src="/script.js" defer></script>
 <script src="/guide.js" defer></script>
 <script src="/pwa-register.js"></script>

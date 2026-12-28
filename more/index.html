@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>More CRM — From Lead to Instalment | Omar Tarek, Case Study</title>
+<meta name="description" content="Case study: More, a multi-tenant CRM for real-estate marketing companies. Lead queue with first-response timing, follow-up engine, instalments and collections, plans and feature flags. Built and run by Omar Tarek.">
+<meta name="author" content="Omar Tarek">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2ede2" media="(prefers-color-scheme: light)">
+<meta name="google-site-verification" content="V5SGjXXRrb2TFNhkaFvxrTcFkFrPlDNboLu8UUaGyCE">
+<link rel="canonical" href="https://omar-portfolio-self-nu.vercel.app/more/">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omar Tarek">
+<meta property="og:title" content="More CRM — From Lead to Instalment | Omar Tarek, Case Study">
+<meta property="og:description" content="Case study: More, a multi-tenant CRM for real-estate marketing companies. Lead queue with first-response timing, follow-up engine, instalments and collections, plans and feature flags. Built and run by Omar Tarek.">
+<meta property="og:url" content="https://omar-portfolio-self-nu.vercel.app/more/">
+<meta property="og:image" content="https://omar-portfolio-self-nu.vercel.app/assets/case/more-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Omar Tarek, Software Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="More CRM — From Lead to Instalment | Omar Tarek, Case Study">
+<meta name="twitter:description" content="Case study: More, a multi-tenant CRM for real-estate marketing companies. Lead queue with first-response timing, follow-up engine, instalments and collections, plans and feature flags. Built and run by Omar Tarek.">
+<meta name="twitter:image" content="https://omar-portfolio-self-nu.vercel.app/assets/case/more-og.png">
+
+<script>
+  try {
+    var t = localStorage.getItem("ot-theme");
+    if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+
+<script>
+  try {
+    var L = localStorage.getItem("ot-lang");
+    if (!L) { var n = (navigator.language || "en").slice(0,2).toLowerCase(); L = ["ar","en","fr","de","es","it","tr","zh"].indexOf(n) >= 0 ? n : "en"; }
+    document.documentElement.setAttribute("lang", L);
+    document.documentElement.setAttribute("dir", L === "ar" ? "rtl" : "ltr");
+    if (L === "ar") {
+      var f = document.createElement("link"); f.rel = "stylesheet";
+      f.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap";
+      document.head.appendChild(f);
+    }
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/pwa-180.png">
+<meta name="apple-mobile-web-app-title" content="Omar Tarek">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
+<body data-theme="dark">
+
+<a class="skip-link" href="#main" data-i18n="misc.skip">Skip to content</a>
+
+<div class="noise-overlay" aria-hidden="true"></div>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a href="/" class="nav__mark" aria-label="Omar Tarek - home"><img src="/assets/ot-mark.png" alt="OT" class="nav__mark-img"></a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="/" data-i18n="nav.home">Home</a>
+    <a href="/projects/" data-i18n="nav.work">Work</a>
+    <a href="/about/" data-i18n="nav.about">About</a>
+    <a href="/notes/" data-i18n="nav.writing">Writing</a>
+    <a href="/contact/" data-i18n="nav.contact">Contact</a>
+  </nav>
+  <div class="nav__actions">
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light mode" data-i18n-aria="misc.theme" aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="nav__burger" id="nav-burger" aria-label="Open menu" data-i18n-aria="misc.menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" inert>
+  <a href="/" data-i18n="nav.home">Home</a>
+  <a href="/projects/" data-i18n="nav.work">Work</a>
+  <a href="/about/" data-i18n="nav.about">About</a>
+  <a href="/notes/" data-i18n="nav.writing">Writing</a>
+  <a href="/contact/" data-i18n="nav.contact">Contact</a>
+</div>
+
+
+<main id="main">
+
+  <header class="page-head" data-guide="more_case_head">
+    <p class="page-head__eyebrow" data-i18n="cs.eyebrow">Case study · live product</p>
+    <h1 class="page-head__title" data-i18n-html="cs.title_html">More CRM<br>From Lead to Instalment</h1>
+    <p class="page-head__lede" data-i18n="cs.lede">A multi-tenant CRM for real-estate marketing companies, built and run end to end: React and Angular front ends on an ASP.NET Core Web API and SQL Server, live at leadflow.runasp.net.</p>
+  </header>
+
+  <section class="section section--tight">
+    <div class="cs-meta">
+      <div class="cs-meta__item">
+        <span class="cs-meta__label" data-i18n="cs.meta_role_l">Role</span>
+        <span class="cs-meta__value" data-i18n="cs.meta_role_v">Designed, built and run by me</span>
+      </div>
+      <div class="cs-meta__item">
+        <span class="cs-meta__label" data-i18n="cs.meta_stack_l">Stack</span>
+        <span class="cs-meta__value" data-i18n="cs.meta_stack_v">ASP.NET Core · SQL Server · React · Angular</span>
+      </div>
+      <div class="cs-meta__item">
+        <span class="cs-meta__label" data-i18n="cs.meta_status_l">Status</span>
+        <span class="cs-meta__value" data-i18n="cs.meta_status_v">Live, self-serve signup</span>
+      </div>
+      <div class="cs-meta__item cs-meta__item--link">
+        <a class="feature__cta" href="https://leadflow.runasp.net" target="_blank" rel="noopener"><span data-i18n="cs.open_live">Open the live product</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+
+    <div class="cs-body">
+      <h2 class="cs-h" data-i18n="cs.h_problem">The problem</h2>
+      <p class="cs-p" data-i18n="cs.problem1">Real-estate marketing companies buy leads from Facebook and Instagram ads, then lose them. A lead arrives in a spreadsheet or a WhatsApp group, gets forwarded to a salesperson, and nobody can say who answered it, how fast, or which lead was never followed up. The manager finds out at the end of the month, when the ad budget is already spent.</p>
+      <p class="cs-p" data-i18n="cs.problem2">The unit and its payment plan live in a separate file, so the salesperson quotes from memory, and the instalment due this week is tracked on paper.</p>
+
+      <figure class="cs-figure">
+        <img src="/assets/case/more-leads.webp" alt="More — the company lead queue, with late leads flagged and each lead's stage" width="1280" height="720" loading="lazy" decoding="async">
+        <figcaption data-i18n="cs.caption_demo">Screenshot from the demo company</figcaption>
+      </figure>
+
+      <h2 class="cs-h" data-i18n="cs.h_built">What I built</h2>
+      <p class="cs-p" data-i18n="cs.built1">More gives every company its own space and its own team. Leads arrive with their source and project, get assigned to a salesperson, and are timed from arrival to first response. Follow-up runs as a step sequence, and a missed step escalates the lead to a team leader. Units carry a 3D view and an instalment calculator; a sale becomes an instalment schedule that the collections screen tracks against a receipt number. Above all of it sits a platform owner with plans, trials and per-company features.</p>
+
+      <figure class="cs-figure">
+        <img src="/assets/case/more-lead.webp" alt="More — one lead with its first-response time, an overdue instalment and the AI qualification draft" width="1280" height="720" loading="lazy" decoding="async">
+        <figcaption data-i18n="cs.caption_demo">Screenshot from the demo company</figcaption>
+      </figure>
+
+      <h2 class="cs-h" data-i18n="cs.h_decisions">Technical decisions</h2>
+
+      <h3 class="cs-h3" data-i18n="cs.d1_t">Tenant isolation is enforced on the server</h3>
+      <p class="cs-p" data-i18n="cs.d1">Every row that belongs to a company carries its company id, and every query is scoped by the signed-in account rather than by a filter in the page. An isolation suite runs the app as each role and tries to read another company's lead, unit and report; it has to fail every time before a release goes out.</p>
+
+      <h3 class="cs-h3" data-i18n="cs.d2_t">The follow-up engine is data, not a cron script</h3>
+      <p class="cs-p" data-i18n="cs.d2">Each lead holds its own step sequence with due times. A background service inside the app advances the steps, so a missed step shows up as a late lead in the queue instead of disappearing, and escalation is a rule on the lead rather than a message someone has to remember to send.</p>
+
+      <h3 class="cs-h3" data-i18n="cs.d3_t">Plans and features are checked on every request</h3>
+      <p class="cs-p" data-i18n="cs.d3">A plan is data: a set of feature flags. The server checks the flag on the request, so switching a feature off for one company changes what its users can do, not only what they see. A trial carries its own end date and locks itself.</p>
+
+      <h3 class="cs-h3" data-i18n="cs.d4_t">The AI writes drafts, never decisions</h3>
+      <p class="cs-p" data-i18n="cs.d4">Everything the AI produces is marked as a draft and sits behind a manager's approval; nothing is published or sent from the system. No real company text goes to an outside AI provider without a written data agreement, so the AI runs on the demo company's data.</p>
+
+      <figure class="cs-figure">
+        <img src="/assets/case/more-campaign.webp" alt="More — a generated campaign draft for a project, marked as demo data, waiting for a manager" width="1280" height="720" loading="lazy" decoding="async">
+        <figcaption data-i18n="cs.caption_demo">Screenshot from the demo company</figcaption>
+      </figure>
+
+      <h2 class="cs-h" data-i18n="cs.h_challenges">Two things that were harder than they look</h2>
+
+      <h3 class="cs-h3" data-i18n="cs.c1_t">Meta's WhatsApp rules</h3>
+      <p class="cs-p" data-i18n="cs.c1">The WhatsApp Cloud API needs a business number and a payment method, and a number that started free became paid. Until that is paid for, the product runs on Meta's test number, so the WhatsApp button is wired but not open to real clients. Publishing to Meta needs app review for each permission, so campaigns stop at an approved draft.</p>
+
+      <h3 class="cs-h3" data-i18n="cs.c2_t">Running on cheap hosting</h3>
+      <p class="cs-p" data-i18n="cs.c2">The app runs on a free .NET host with 256 MB of memory, and the host sleeps when nobody uses it: the first request after a quiet period can take tens of seconds, and one request during that wake-up came back as a 503. The answer is a keep-alive ping and a small footprint, with the follow-up service running inside the app instead of on a separate job server. A paid tier of a couple of dollars a month removes the problem, and that is the first thing a paying client's money buys.</p>
+
+      <figure class="cs-figure">
+        <img src="/assets/case/more-collections.webp" alt="More — collections screen with outstanding, overdue and collected totals" width="1280" height="720" loading="lazy" decoding="async">
+        <figcaption data-i18n="cs.caption_demo">Screenshot from the demo company</figcaption>
+      </figure>
+
+      <h2 class="cs-h" data-i18n="cs.h_status">What is live, and what is not</h2>
+      <div class="cs-status">
+        <div class="cs-status__col cs-status__col--live">
+          <p class="cs-status__title" data-i18n="cs.status_live_t">Live</p>
+          <p class="cs-p cs-p--tight" data-i18n="cs.status_live">Company signup and tenant isolation · five roles and their permissions · lead queue with first-response timing and late flags · follow-up steps and escalation · units with 3D view and instalment calculator · instalment schedule and collections with receipt number · campaign drafts with manager approval · platform-owner dashboard with plans, trial and feature flags · daily manager report.</p>
+        </div>
+        <div class="cs-status__col">
+          <p class="cs-status__title" data-i18n="cs.status_demo_t">Demo data only</p>
+          <p class="cs-p cs-p--tight" data-i18n="cs.status_demo">AI lead qualification and the AI lead assistant run on the demo company's data. Campaign drafts fall back to templates when the AI quota runs out.</p>
+        </div>
+        <div class="cs-status__col cs-status__col--off">
+          <p class="cs-status__title" data-i18n="cs.status_not_t">Not wired yet</p>
+          <p class="cs-p cs-p--tight" data-i18n="cs.status_not">A real WhatsApp number, until Meta's number is paid for · publishing to Meta · online payment and wallet auto-debit · InstaPay receipts.</p>
+        </div>
+      </div>
+
+      <h2 class="cs-h" data-i18n="cs.h_result">Result</h2>
+      <p class="cs-p" data-i18n="cs.result_note">More is live and self-serve, running on the demo company's data. The figures below stay blank until they come from the product itself.</p>
+      <div class="cs-blanks">
+        <div class="cs-blank">
+          <span class="cs-blank__num" aria-hidden="true">[ ]</span>
+          <span class="cs-blank__label" data-i18n="cs.blank1">Companies activated</span>
+        </div>
+        <div class="cs-blank">
+          <span class="cs-blank__num" aria-hidden="true">[ ]</span>
+          <span class="cs-blank__label" data-i18n="cs.blank2">Leads processed</span>
+        </div>
+        <div class="cs-blank">
+          <span class="cs-blank__num" aria-hidden="true">[ ]</span>
+          <span class="cs-blank__label" data-i18n="cs.blank3">Average first response</span>
+        </div>
+      </div>
+      <p class="feature__stats-note" data-i18n="cs.blank_label">Figure not yet published</p>
+
+      <div class="cs-actions">
+        <a class="feature__cta" href="https://leadflow.runasp.net" target="_blank" rel="noopener"><span data-i18n="cs.open_live">Open the live product</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="feature__case" href="/projects/"><span data-i18n="cs.back">All projects</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer footer--compact">
+  <div class="footer__grid">
+    <div class="footer__col">
+      <p class="footer__col-title" data-i18n="foot.direct">Direct</p>
+      <a href="mailto:omartarek2166@gmail.com">omartarek2166@gmail.com</a>
+      <a href="https://wa.me/201012608454" target="_blank" rel="noopener">+20 101 260 8454 — WhatsApp</a>
+      <a href="/assets/Omar-Tarek-CV-ATS.pdf" target="_blank" rel="noopener" download data-i18n="misc.cv">Download CV</a>
+      <p class="footer__loc" data-i18n="foot.loc">Beni Suef, Egypt</p>
+    </div>
+    <div class="footer__col">
+      <p class="footer__col-title" data-i18n="foot.elsewhere">Elsewhere</p>
+      <a href="https://github.com/omartarek70" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/omar-tarek-b2413a223" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/omar_elsappaq" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@omar_elsappaq" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/share/1DYjX2455V/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <div class="footer__col">
+      <p class="footer__col-title" data-i18n="foot.site">Site</p>
+      <a href="/projects/" data-i18n="nav.work">Work</a>
+      <a href="/about/" data-i18n="nav.about">About</a>
+      <a href="/about/#certifications" data-i18n="foot.creds">Credentials</a>
+      <a href="/notes/" data-i18n="nav.writing">Writing</a>
+      <a href="/contact/" data-i18n="nav.contact">Contact</a>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© <span id="year"></span> Omar Tarek Elsappaq</span>
+    <span class="footer__coords">29.0661° N, 31.0994° E</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="/i18n/core.js" defer></script>
+<script src="/i18n/en.js" defer></script>
+<script src="/i18n/ar.js" defer></script>
+<script src="/i18n/fr.js" defer></script>
+<script src="/i18n/de.js" defer></script>
+<script src="/i18n/es.js" defer></script>
+<script src="/i18n/it.js" defer></script>
+<script src="/i18n/tr.js" defer></script>
+<script src="/i18n/zh.js" defer></script>
+<script src="/i18n/update-dec.js" defer></script>
+<script src="/i18n/case-more.js" defer></script>
+<script src="/script.js" defer></script>
+<script src="/guide.js" defer></script>
+<script src="/pwa-register.js"></script>
+</body>
+</html>
