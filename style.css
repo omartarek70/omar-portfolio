@@ -462,8 +462,8 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
 
 /* Hero: the three buttons stay on one row, phones included */
 @media (max-width: 700px){
-  .hero__cta{ flex-wrap:nowrap; gap:8px; justify-content:center; }
-  .hero__cta .btn{ padding:11px 10px; font-size:.62rem; gap:4px; letter-spacing:0; min-height:44px; min-width:0; flex:1 1 0; overflow:hidden; }
+  .hero__cta{ flex-wrap:nowrap; gap:8px; justify-content:center; margin-inline:-9px; }
+  .hero__cta .btn{ padding:11px 2px; font-size:clamp(.5rem,2.35vw,.56rem); gap:4px; letter-spacing:0; min-height:44px; min-width:0; flex:1 1 0; overflow:hidden; }
   /* the CV button is centred when it stands alone, which leaves a gap in this row */
   .hero__cta .btn--cv{ margin-left:0; margin-right:0; }
   .hero__cta .btn svg{ display:none; }
