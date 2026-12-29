@@ -1257,3 +1257,8 @@ html[data-theme="light"] .qatra-loader__logo img{ filter: invert(0.88) brightnes
 @media (min-width: 701px){
   html[lang="ar"] .hero__cta .btn--cv{ font-family: var(--font-body); }
 }
+
+
+@media (min-width: 1280px){
+  html[lang="ar"] .hero__cta{ min-width:458px; }
+}
